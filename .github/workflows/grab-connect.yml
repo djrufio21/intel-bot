@@ -22,12 +22,14 @@ jobs:
           GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
           GRAB_PLACES: ${{ secrets.GRAB_PLACES }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+          GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
         run: |
           [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ] && {
             echo "::error::TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID secrets are needed. See the README setup."; exit 1; }
 
           payload=$(python3 -c 'import json, os
-          keys = ("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "ANTHROPIC_API_KEY", "GOOGLE_TTS_KEY", "GRAB_PLACES", "GEMINI_API_KEY")
+          keys = ("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "ANTHROPIC_API_KEY", "GOOGLE_TTS_KEY", "GRAB_PLACES", "GEMINI_API_KEY", "GOOGLE_OAUTH_CLIENT_ID", "GOOGLE_OAUTH_CLIENT_SECRET")
           print(json.dumps({k: os.environ[k] for k in keys if os.environ.get(k)}))')
           result=$(curl -sS -X POST "$GRAB_WORKER_URL/setup" -H 'Content-Type: application/json' -d "$payload")
           echo "Grab helper: $result"
@@ -45,6 +47,7 @@ jobs:
           curl -fsS "$api/setMyCommands" -H 'Content-Type: application/json' -d '{"commands": [
             {"command": "app", "description": "Open the talking Jarvis app"},
             {"command": "brief", "description": "Your briefing, now"},
+            {"command": "google", "description": "Connect Gmail and Calendar (read only)"},
             {"command": "mrt", "description": "Next MRT trains, Mutiara Damansara and TRX"},
             {"command": "help", "description": "What Jarvis can do"},
             {"command": "places", "description": "Your saved places"},

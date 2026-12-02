@@ -62,7 +62,7 @@ The link from `/app` carries a private key that unlocks the app on that phone. K
 * Reads your briefing whenever you ask: "my briefing", "headlines", or `/brief` in Telegram. It uses the same picks as the 7 AM message, read fresh from your three projects.
 * Tells you the next MRT Kajang Line trains: "next train" gives Mutiara Damansara ↔ TRX both ways, or name stations ("train from Bukit Bintang to Kajang"), or `/mrt` in Telegram. Times are estimated from Rapid KL's published timetable, not live positions, and need no AI, so they work with the allowance spent. Add "holiday" on public holidays for the Sunday timetable.
 * Prepares Grab rides and food (below). The app shows the **Open in Grab** button.
-* He cannot yet read email or your calendar or look up live information, and says so when asked.
+* Reads your Gmail and Google Calendar once connected (read only: he can never send, delete or change anything). Send `/google` in Telegram to connect, `/google off` to disconnect.
 
 Telegram still works too: type to the bot, or send a voice note and get a voice note back.
 
@@ -90,6 +90,12 @@ Telegram still works too: type to the bot, or send a voice note and get a voice 
 4. In Google Cloud **Billing → Budgets & alerts**, add a small budget alert as a second guard.
 
 The Worker stops using Google for the month at `TTS_MONTHLY_CHAR_CAP` characters (set in `grab/wrangler.toml`, below Google's free allowance). Change the voice with `TTS_VOICE`.
+
+### Connect Gmail and Calendar (one time)
+1. In Google Cloud, project **Jarvis**: enable the **Gmail API** and **Google Calendar API**.
+2. Set up the OAuth consent screen (External), and set it to **In production**.
+3. Create an OAuth client ID (Web application) with redirect URI `https://intel-bot-grab.raj-intel.workers.dev/google/callback`.
+4. Add secrets `GOOGLE_OAUTH_CLIENT_ID` and `GOOGLE_OAUTH_CLIENT_SECRET`, run **Connect Grab helper**, then send `/google` to the bot.
 
 ### Updates go live by themselves
 The **Deploy Jarvis** workflow puts any change in `grab/` live on Cloudflare. It needs one secret, set once:
