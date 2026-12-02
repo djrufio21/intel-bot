@@ -90,6 +90,12 @@ Telegram still works too: type to the bot, or send a voice note and get a voice 
 
 The Worker stops using Google for the month at `TTS_MONTHLY_CHAR_CAP` characters (set in `grab/wrangler.toml`, below Google's free allowance). Change the voice with `TTS_VOICE`.
 
+### Updates go live by themselves
+The **Deploy Jarvis** workflow puts any change in `grab/` live on Cloudflare. It needs one secret, set once:
+1. In Cloudflare, **My Profile → API Tokens → Create Token**, use the **Edit Cloudflare Workers** template, pick your account, and create it.
+2. Add it as a repository secret named `CLOUDFLARE_API_TOKEN`.
+3. Run **Actions → Deploy Jarvis → Run workflow**.
+
 ### Good to know
 * The app listens only while it is open on screen. Android does not let a web app listen with the phone locked.
 * Hands-free stops listening after two silences and keeps the screen awake while it is on.
@@ -129,7 +135,7 @@ Get coordinates by long-pressing a spot in Google Maps. Then run **Actions → C
 * Only your chat (`TELEGRAM_CHAT_ID`) gets answers. Telegram signs every request to the Worker with a value derived from the bot token, and anything unsigned is refused. The Worker locks itself to your bot on first connect.
 * After the helper is deployed, the bot's incoming messages go to the Worker, so **Connect Telegram** can no longer discover chat IDs by itself. Send `/id` to the bot instead. If you want the shared channel (setup step 5), set it up before deploying the helper.
 * Places you type are looked up on OpenStreetMap, limited to Malaysia and Singapore. Always check the pins in Grab before confirming.
-* Grab does not publish its app links for personal use. If **Open in Grab** stops filling in the trip after a Grab update, the page still has **Copy destination**, and the link format can be adjusted in `grab/wrangler.toml` (changes to `grab/` need a redeploy to Cloudflare).
+* Grab does not publish its app links for personal use. If **Open in Grab** stops filling in the trip after a Grab update, the page still has **Copy destination**, and the link format can be adjusted in `grab/wrangler.toml` (the Deploy Jarvis workflow redeploys it).
 * Advance bookings and ride types are shown in the reply; choose them in Grab.
 
 ## Using it

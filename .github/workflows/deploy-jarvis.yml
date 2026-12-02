@@ -1,0 +1,30 @@
+name: Deploy Jarvis
+
+# Puts the code in grab/ live on Cloudflare whenever it changes on main,
+# so Jarvis and the Grab helper never run old code. Needs one repository
+# secret, CLOUDFLARE_API_TOKEN (see the README, Jarvis section).
+
+on:
+  push:
+    branches: [main]
+    paths: ["grab/**", ".github/workflows/deploy-jarvis.yml"]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the token is set
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::error::Add the CLOUDFLARE_API_TOKEN secret first. See the README, Jarvis section."; exit 1; }
+      - name: Deploy the Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 01a48c88285c696e4a6a55a547408105
+          workingDirectory: grab
+          command: deploy
