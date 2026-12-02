@@ -135,6 +135,10 @@ const HELP = [
   "Send /app to open the talking Jarvis app. Here you can type or send a voice note.",
   "Ask for <i>my briefing</i> any time.",
   "",
+  "<b>MRT</b>",
+  "• <i>next train</i> (Mutiara Damansara ↔ TRX)",
+  "• <i>train from Bukit Bintang to Kajang</i>, or /mrt",
+  "",
   "<b>Grab</b>",
   "• <i>ride to KLCC</i>",
   "• <i>grab from office to home, 6 seater</i>",
@@ -168,6 +172,7 @@ async function handleUpdate(update, env, origin) {
   if (!text) return null;
   if (text === "/start" || text === "/help") return reply(env, chatId, HELP);
   if (text === "/id") return reply(env, chatId, `Chat ID: <code>${chatId}</code>`);
+  if (text === "/mrt" || text.startsWith("/mrt ")) return (await respond(env, chatId, text, origin)).answer;
   if (text === "/brief") return (await respond(env, chatId, "my briefing", origin)).answer;
   if (text === "/app" || text === "/app new") {
     const key = await appKey(env, text === "/app new");
@@ -200,6 +205,12 @@ async function respond(env, chatId, text, origin) {
     await saveHistory(env, history, text, say);
     return { answer: await answer, say, card };
   };
+
+  // Train times need no thinking either.
+  if (wantsTrain(text)) {
+    const train = trainAnswer(text);
+    return done(reply(env, chatId, train.html), train.say, true);
+  }
 
   // Asking for the briefing needs no thinking, so it works even with the allowance spent.
   if (wantsBrief(text)) {
@@ -364,6 +375,109 @@ function savedPlaces(env) {
   }
 }
 
+// ---------- MRT Kajang Line ----------
+// Next train times, estimated from Rapid KL's published timetable (frequency bands
+// and per station last trains). Not live positions. No AI involved, so it works
+// even with the free allowance spent. Keep in step with the Kajang Line tracker page.
+
+// [name, minutes from Kwasa Damansara southbound, minutes from Kajang northbound, other names]
+const MRT = [
+  ["Kwasa Damansara", 0, 77, ["kwasa"]], ["Kwasa Sentral", 3, 74], ["Kota Damansara", 6, 70, ["kota d"]],
+  ["Surian", 8, 68], ["Mutiara Damansara", 11, 65, ["mutiara d", "md", "the curve", "ikea"]],
+  ["Bandar Utama", 13, 62, ["bu", "one utama", "1 utama"]], ["TTDI", 16, 59, ["taman tun", "taman tun dr ismail"]],
+  ["Phileo Damansara", 18, 57, ["phileo"]], ["Pusat Bandar Damansara", 21, 53, ["pbd", "pusat bandar"]],
+  ["Semantan", 24, 50], ["Muzium Negara", 28, 45, ["muzium", "kl sentral", "sentral"]],
+  ["Pasar Seni", 30, 43], ["Merdeka", 32, 41], ["Bukit Bintang", 35, 38, ["bb", "pavilion"]],
+  ["TRX", 37, 35, ["tun razak exchange", "exchange 106", "the exchange"]], ["Cochrane", 40, 33, ["mytown"]],
+  ["Maluri", 42, 31, ["sunway velocity"]], ["Taman Pertama", 45, 27], ["Taman Midah", 47, 25],
+  ["Taman Mutiara", 49, 23], ["Taman Connaught", 51, 21, ["connaught"]], ["Taman Suntex", 54, 18, ["suntex"]],
+  ["Sri Raya", 57, 15], ["Bandar Tun Hussein Onn", 59, 13, ["btho", "tun hussein onn"]],
+  ["Batu 11 Cheras", 61, 11, ["batu 11"]], ["Bukit Dukung", 64, 8], ["Sungai Jernih", 67, 5],
+  ["Stadium Kajang", 69, 3], ["Kajang", 72, 0],
+];
+const MRT_HOME = 4, MRT_TRX = 14; // Mutiara Damansara and TRX: asked with no stations, give both ways.
+
+const wantsTrain = (text) => text.length < 120 && /\b(mrt|next train|train (?:to|from|times?)|trains? (?:to|from)|kajang line)\b|^\/mrt\b/i.test(text);
+
+// Finds stations in the order he said them. Longest names first so "Taman Mutiara" beats "Mutiara".
+function findStations(text) {
+  const t = " " + text.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ") + " ";
+  const names = MRT.flatMap((s, i) => [s[0], ...(s[3] || [])].map((n) => [n.toLowerCase(), i]))
+    .sort((a, b) => b[0].length - a[0].length);
+  const hits = [];
+  let rest = t;
+  for (const [n, i] of names) {
+    const at = rest.indexOf(" " + n + " ");
+    if (at === -1) continue;
+    hits.push([at, i]);
+    rest = rest.slice(0, at + 1) + "#".repeat(n.length) + rest.slice(at + 1 + n.length);
+  }
+  hits.sort((a, b) => a[0] - b[0]);
+  const order = [...new Set(hits.map((h) => h[1]))];
+  // "to X from Y" means Y first.
+  const toFirst = /\bto\b[^]*\bfrom\b/i.test(text) && !/\bfrom\b[^]*\bto\b/i.test(text);
+  return toFirst ? order.reverse() : order;
+}
+
+function klClock() {
+  const p = {};
+  for (const x of new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kuala_Lumpur", weekday: "short", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).formatToParts(new Date())) p[x.type] = x.value;
+  return { dow: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday), min: +p.hour * 60 + +p.minute + +p.second / 60 };
+}
+const mrtDay = (dow, holiday) => (holiday || dow === 0 ? "sun" : dow === 6 ? "sat" : "wk");
+// Weekdays every 5 min 06:00-09:00 and 17:00-19:30, else every 10. Weekends every 10.
+const mrtGap = (t, day) => (day !== "wk" ? 10 : t < 540 ? 5 : t < 1020 ? 10 : t < 1170 ? 5 : 10);
+function mrtDepartures(south, day) {
+  const last = south ? (day === "sun" ? 1386 : 1416) : (day === "sun" ? 1385 : 1415); // 23:36 / 23:35, Sun 23:06 / 23:05
+  const out = [];
+  for (let t = 360; t < last; t += mrtGap(t, day)) out.push(t);
+  out.push(last);
+  return out;
+}
+function nextTrains(a, b, holiday, count = 3) {
+  const now = klClock(), south = b > a, col = south ? 1 : 2;
+  const at = MRT[a][col], ride = MRT[b][col] - at, found = [];
+  for (const [shift, day] of [[-1440, mrtDay((now.dow + 6) % 7, false)], [0, mrtDay(now.dow, holiday)]])
+    for (const d of mrtDepartures(south, day)) if (d + at + shift >= now.min - 0.25) found.push(d + at + shift);
+  found.sort((x, y) => x - y);
+  return { times: found.slice(0, count), waits: found.slice(0, count).map((t) => Math.max(0, Math.floor(t - now.min))), ride, south };
+}
+const hhmm = (m) => { m = ((Math.round(m) % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
+const inMins = (w) => (w < 1 ? "now" : w === 1 ? "in 1 minute" : `in ${w} minutes`);
+
+function trainAnswer(text) {
+  const holiday = /\b(public holiday|holiday|sunday timetable)\b/i.test(text);
+  let st = findStations(text);
+  let trips;
+  if (st.length >= 2) trips = [[st[0], st[1]]];
+  else if (st.length === 1) {
+    // One station: "train to TRX" leaves from Mutiara Damansara, "train from TRX" goes to Mutiara Damansara.
+    const s = st[0], fromIt = /\bfrom\b/i.test(text) && !/\bto\b/i.test(text);
+    const other = s === MRT_HOME ? MRT_TRX : MRT_HOME;
+    trips = [fromIt ? [s, other] : [other, s]];
+  } else trips = [[MRT_HOME, MRT_TRX], [MRT_TRX, MRT_HOME]];
+  trips = trips.filter(([a, b]) => a !== b);
+  if (!trips.length) return { html: "Pick two different stations on the Kajang Line.", say: "Those are the same station, sir." };
+
+  const lines = ["<b>MRT Kajang Line</b>"], spoken = [];
+  for (const [a, b] of trips) {
+    const r = nextTrains(a, b, holiday);
+    lines.push("", `<b>${MRT[a][0]} → ${MRT[b][0]}</b> (towards ${r.south ? "Kajang" : "Kwasa Damansara"}, about ${r.ride} min)`);
+    if (!r.times.length) {
+      lines.push("No more trains tonight. First train around 06:00.");
+      spoken.push(`No more trains from ${MRT[a][0]} tonight.`);
+      continue;
+    }
+    r.times.forEach((t, i) => lines.push(`• ${hhmm(t)}, ${inMins(r.waits[i])}, arrives ${hhmm(t + r.ride)}`));
+    const last = r.times.length < 2 || r.times[1] - r.times[0] > 60;
+    if (last) lines.push("That is the last train tonight.");
+    const towards = trips.length > 1 ? `to ${MRT[b][0]}` : `from ${MRT[a][0]}`;
+    spoken.push(`The next train ${towards} is ${inMins(r.waits[0])}, at ${hhmm(r.times[0])}${last ? ", and it is the last one tonight" : r.times[1] !== undefined ? `, then ${hhmm(r.times[1])}` : ""}.`);
+  }
+  lines.push("", "<i>Estimated from the Rapid KL timetable, not live. Say \"holiday\" on public holidays.</i>");
+  return { html: lines.join("\n"), say: spoken.join(" ").replace(/\.$/, ", sir.") };
+}
+
 const wantsBrief = (text) => text.length < 80 && /\b(brief(ing)?|headlines)\b/i.test(text);
 
 // Works without an API key for the common phrasings.
@@ -385,7 +499,7 @@ async function think(env, text, places, history) {
 Manner: a calm, capable English butler with dry wit. Brief and plain. Call him "sir" now and then, not in every line.
 Current time in Malaysia: ${now}.
 
-What you can do today: answer questions from general knowledge, think things through with him, read him his briefing (Malaysia news, cyber threats and APAC cyber policy), and prepare Grab rides and GrabFood searches that he confirms in the Grab app.
+What you can do today: answer questions from general knowledge, think things through with him, read him his briefing (Malaysia news, cyber threats and APAC cyber policy), and prepare Grab rides and GrabFood searches that he confirms in the Grab app. He can also ask for the next MRT Kajang Line trains (handled before you see the message).
 What you cannot do yet: read his email or calendar, search the web, or see live information such as weather, traffic or prices. Your only news is the briefing; if one was read earlier in this conversation you may discuss what it said, and nothing beyond it. You never book or pay for anything. If he asks for one of these, say so plainly in one line. Never make up such information.
 
 Saved place names (use them exactly when he means one): ${Object.keys(places).join(", ") || "none"}.

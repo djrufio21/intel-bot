@@ -59,6 +59,7 @@ The link from `/app` carries a private key that unlocks the app on that phone. K
 ### What he does today
 * Answers questions and thinks things through with you.
 * Reads your briefing whenever you ask: "my briefing", "headlines", or `/brief` in Telegram. It uses the same picks as the 7 AM message, read fresh from your three projects.
+* Tells you the next MRT Kajang Line trains: "next train" gives Mutiara Damansara ↔ TRX both ways, or name stations ("train from Bukit Bintang to Kajang"), or `/mrt` in Telegram. Times are estimated from Rapid KL's published timetable, not live positions, and need no AI, so they work with the allowance spent. Add "holiday" on public holidays for the Sunday timetable.
 * Prepares Grab rides and food (below). The app shows the **Open in Grab** button.
 * He cannot yet read email or your calendar or look up live information, and says so when asked.
 
