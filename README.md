@@ -57,6 +57,7 @@ Jarvis is an assistant you talk to. Open the app, tap the circle, speak, and he 
 The link from `/app` carries a private key that unlocks the app on that phone. Keep it to yourself. `/app new` makes a new key and locks out the old one.
 
 ### What he does today
+* Thinks with Google Gemini and uses tools on his own: MRT train times (including "I need to be at TRX by 9"), live weather from Open-Meteo, your briefing, and Grab. He combines them, so "when should I leave for my 9 o'clock at TRX, and will it rain?" gets one answer.
 * Answers questions and thinks things through with you.
 * Reads your briefing whenever you ask: "my briefing", "headlines", or `/brief` in Telegram. It uses the same picks as the 7 AM message, read fresh from your three projects.
 * Tells you the next MRT Kajang Line trains: "next train" gives Mutiara Damansara ↔ TRX both ways, or name stations ("train from Bukit Bintang to Kajang"), or `/mrt` in Telegram. Times are estimated from Rapid KL's published timetable, not live positions, and need no AI, so they work with the allowance spent. Add "holiday" on public holidays for the Sunday timetable.

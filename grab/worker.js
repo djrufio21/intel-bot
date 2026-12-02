@@ -119,6 +119,10 @@ async function setup(request, env) {
     try {
       const out = await askGemini({ ...env, ...config }, "Reply with the single word ready.", "Are you there?", false);
       gemini = /ready/i.test(out) ? "ok" : "answered: " + out.slice(0, 60);
+      if (gemini === "ok") {
+        const probe = await agent({ ...env, ...config }, "When's the next train from Mutiara Damansara to TRX, and will it rain in KL in the next few hours?", savedPlaces({ ...env, ...config }), []);
+        gemini += " | self-test: " + String(probe?.say || probe?.intent || "no answer").slice(0, 300);
+      }
     } catch (err) {
       gemini = "error: " + String(err.message).slice(0, 160);
     }
@@ -234,7 +238,15 @@ async function respond(env, chatId, text, origin) {
   const spent = canThink && !gemini && !usesClaude(env) && (await budgetLeft(env)) < 100;
   let request;
   try {
-    request = canThink && !spent ? await think(env, text, places, history) : understandSimply(text);
+    if (gemini) {
+      try {
+        request = await agent(env, text, places, history);
+      } catch (err) {
+        console.error(err); // The free brain below answers instead.
+        request = null;
+      }
+    }
+    if (!request) request = canThink && !spent ? await think({ ...env, BRAIN: "free" }, text, places, history) : understandSimply(text);
   } catch (err) {
     console.error(err);
     request = understandSimply(text);
@@ -309,16 +321,12 @@ async function geminiAllowed(env) {
   const used = Number(await env.CONFIG.get(geminiKey())) || 0;
   return used < (Number(env.GEMINI_DAILY_CALLS) || 300);
 }
-async function askGemini(env, system, text, json = true) {
+async function geminiCall(env, body) {
   const model = env.GEMINI_MODEL || "gemini-4-hydrogen";
   const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: "POST",
     headers: { "x-goog-api-key": env.GEMINI_API_KEY, "content-type": "application/json" },
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: system }] },
-      contents: [{ role: "user", parts: [{ text }] }],
-      generationConfig: { maxOutputTokens: 800, ...(json ? { responseMimeType: "application/json" } : {}) },
-    }),
+    body: JSON.stringify(body),
   });
   if (!resp.ok) throw new Error(`Gemini ${resp.status}: ${(await resp.text()).slice(0, 300)}`);
   const data = await resp.json();
@@ -326,6 +334,14 @@ async function askGemini(env, system, text, json = true) {
     const k = geminiKey();
     await env.CONFIG.put(k, String((Number(await env.CONFIG.get(k)) || 0) + 1), { expirationTtl: 172800 });
   }
+  return data;
+}
+async function askGemini(env, system, text, json = true) {
+  const data = await geminiCall(env, {
+    systemInstruction: { parts: [{ text: system }] },
+    contents: [{ role: "user", parts: [{ text }] }],
+    generationConfig: { maxOutputTokens: 2048, ...(json ? { responseMimeType: "application/json" } : {}) },
+  });
   return (data.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("");
 }
 const todayKey = () => "neurons:" + new Date().toISOString().slice(0, 10); // resets at 00:00 UTC, 8 AM in Malaysia
@@ -532,6 +548,160 @@ function understandSimply(text) {
   const to = t.match(/^(?:\/ride\s+)?(?:ride|grab|car|taxi|go|take me|book)?\s*(?:a ride )?to (.+)$/i);
   if (to) return { intent: "ride", dropoff: to[1] };
   return { intent: "unknown" };
+}
+
+// ---------- Jarvis with tools (Gemini) ----------
+// Gemini reads the request, decides which tools to use, possibly several in a
+// row, then answers in plain spoken English. Ride and food tools end the turn
+// with a Grab plan that the code below turns into the usual Open in Grab card.
+
+const TOOLS = [
+  {
+    name: "next_mrt_trains",
+    description: "MRT Kajang Line train times between two stations (estimated from the Rapid KL timetable, not live). Use for any question about trains, when to leave, or getting somewhere on the MRT. Without arrive_by or depart_after it gives the next trains from now.",
+    parameters: { type: "OBJECT", properties: {
+      from_station: { type: "STRING", description: "Station or nearby landmark, e.g. Mutiara Damansara, TRX, Bukit Bintang, KL Sentral" },
+      to_station: { type: "STRING" },
+      arrive_by: { type: "STRING", description: "Optional 24h HH:MM he must arrive by" },
+      depart_after: { type: "STRING", description: "Optional 24h HH:MM, earliest departure" },
+      day: { type: "STRING", description: "today or tomorrow; default today" },
+      public_holiday: { type: "BOOLEAN" },
+    }, required: ["from_station", "to_station"] },
+  },
+  {
+    name: "get_weather",
+    description: "Hourly weather forecast (temperature, chance of rain, sky) for a place in Malaysia or Singapore, for the next 48 hours. Default place is Kuala Lumpur.",
+    parameters: { type: "OBJECT", properties: {
+      place: { type: "STRING", description: "Saved place name or a searchable place; omit for Kuala Lumpur" },
+      from_time: { type: "STRING", description: "Optional 24h HH:MM to start from" },
+      day: { type: "STRING", description: "today or tomorrow; default today" },
+      hours: { type: "INTEGER", description: "How many hours to return, default 6, max 24" },
+    } },
+  },
+  {
+    name: "get_briefing",
+    description: "His briefing: today's top Malaysia news, cyber threats and APAC cyber policy picks. Use when he asks about news or what is happening.",
+    parameters: { type: "OBJECT", properties: {} },
+  },
+  {
+    name: "prepare_ride",
+    description: "Prepare a Grab ride he confirms in the Grab app. Only when he wants a ride now or at a set time. Ends the turn.",
+    parameters: { type: "OBJECT", properties: {
+      dropoff: { type: "STRING", description: "Saved place name or searchable place with ', Malaysia'" },
+      pickup: { type: "STRING", description: "Omit to use his phone's location" },
+      ride_type: { type: "STRING" }, when: { type: "STRING" }, note: { type: "STRING" },
+    }, required: ["dropoff"] },
+  },
+  {
+    name: "prepare_food",
+    description: "Open a GrabFood search he completes in the Grab app. Ends the turn.",
+    parameters: { type: "OBJECT", properties: { food_query: { type: "STRING" }, note: { type: "STRING" } }, required: ["food_query"] },
+  },
+];
+
+const toMin = (hhmm) => { const m = /^(\d{1,2}):(\d{2})/.exec(String(hhmm || "")); return m ? +m[1] * 60 + +m[2] : null; };
+
+function stationIndex(name) {
+  const hit = findStations(String(name || ""));
+  return hit.length ? hit[0] : null;
+}
+
+// Every trip between two stations on one day, as [departure, arrival] minutes.
+function tripsOnDay(a, b, day) {
+  const south = b > a, col = south ? 1 : 2, at = MRT[a][col], ride = MRT[b][col] - at;
+  return mrtDepartures(south, day).map((d) => [d + at, d + at + ride]);
+}
+
+function toolTrains(args) {
+  const a = stationIndex(args.from_station), b = stationIndex(args.to_station);
+  if (a === null || b === null) return { error: "Station not on the Kajang Line. The line runs Kwasa Damansara to Kajang via Mutiara Damansara, Bandar Utama, TTDI, Muzium Negara (KL Sentral), Pasar Seni, Merdeka, Bukit Bintang, TRX, Maluri and Cheras." };
+  if (a === b) return { error: "Same station." };
+  const now = klClock(), tomorrow = /tomorrow/i.test(args.day || "");
+  const dow = tomorrow ? (now.dow + 1) % 7 : now.dow;
+  const day = mrtDay(dow, Boolean(args.public_holiday));
+  const head = { from: MRT[a][0], to: MRT[b][0], direction: b > a ? "towards Kajang" : "towards Kwasa Damansara", ride_minutes: MRT[b][b > a ? 1 : 2] - MRT[a][b > a ? 1 : 2], note: "Timetable estimate, not live." };
+  let trips = tripsOnDay(a, b, day);
+  const arriveBy = toMin(args.arrive_by), after = toMin(args.depart_after);
+  if (arriveBy !== null) trips = trips.filter((t) => t[1] <= arriveBy).slice(-3);
+  else if (after !== null) trips = trips.filter((t) => t[0] >= after).slice(0, 3);
+  else if (!tomorrow) {
+    const r = nextTrains(a, b, Boolean(args.public_holiday), 3);
+    return { ...head, trains: r.times.map((t, i) => ({ depart: hhmm(t), arrive: hhmm(t + r.ride), in_minutes: r.waits[i] })), now: hhmm(now.min) };
+  } else trips = trips.slice(0, 3);
+  return { ...head, day: tomorrow ? "tomorrow" : "today", trains: trips.map(([d, r]) => ({ depart: hhmm(d), arrive: hhmm(r) })), now: hhmm(now.min) };
+}
+
+const SKY = { 0: "clear", 1: "mostly clear", 2: "partly cloudy", 3: "cloudy", 45: "fog", 48: "fog", 51: "light drizzle", 53: "drizzle", 55: "heavy drizzle", 61: "light rain", 63: "rain", 65: "heavy rain", 80: "showers", 81: "showers", 82: "heavy showers", 95: "thunderstorm", 96: "thunderstorm with hail", 99: "thunderstorm with hail" };
+
+async function toolWeather(args, places) {
+  let where = { label: "Kuala Lumpur", lat: 3.139, lng: 101.687 };
+  if (args.place) {
+    const found = await resolvePlace(args.place, places).catch(() => null);
+    if (!found) return { error: `Couldn't find ${args.place} on the map.` };
+    where = found;
+  }
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${where.lat}&longitude=${where.lng}&hourly=temperature_2m,precipitation_probability,weather_code&timezone=Asia%2FKuala_Lumpur&forecast_days=3`;
+  const resp = await fetch(url, { headers: { "User-Agent": UA } });
+  if (!resp.ok) return { error: "Weather service unavailable." };
+  const h = (await resp.json()).hourly;
+  const now = klClock();
+  const tomorrow = /tomorrow/i.test(args.day || "");
+  const startHour = (tomorrow ? 24 : 0) + Math.floor((toMin(args.from_time) ?? (tomorrow ? 360 : now.min)) / 60);
+  const n = Math.min(Math.max(Number(args.hours) || 6, 1), 24);
+  const rows = [];
+  for (let i = startHour; i < startHour + n && i < h.time.length; i++) {
+    rows.push({ time: h.time[i].slice(11, 16) + (i >= 24 ? " tomorrow" : ""), temp_c: Math.round(h.temperature_2m[i]), rain_chance: h.precipitation_probability[i], sky: SKY[h.weather_code[i]] || "mixed" });
+  }
+  return { place: where.label, hours: rows };
+}
+
+async function runTool(env, name, args, places) {
+  try {
+    if (name === "next_mrt_trains") return toolTrains(args);
+    if (name === "get_weather") return await toolWeather(args, places);
+    if (name === "get_briefing") return { briefing: (await buildBrief(env)).say };
+    return { error: "Unknown tool" };
+  } catch (err) {
+    console.error(err);
+    return { error: "That tool failed: " + String(err.message).slice(0, 100) };
+  }
+}
+
+async function agent(env, text, places, history) {
+  const now = new Date().toLocaleString("en-GB", { timeZone: "Asia/Kuala_Lumpur", dateStyle: "full", timeStyle: "short" });
+  const earlier = history.map((h) => `Him: ${h.you}\nYou: ${h.jarvis}`).join("\n");
+  const system = `You are Jarvis, personal assistant to Raj, a senior cybersecurity professional in Kuala Lumpur, Malaysia. He talks to you by voice and your words are read aloud.
+Manner: a calm, capable English butler with dry wit, like the Jarvis of the films. Think ahead for him: when one answer depends on another (train times and the weather, when to leave), use several tools and give him one joined-up answer with a clear recommendation. Brief and plain: one to four short sentences, no lists, no markdown, no emoji. Call him "sir" now and then, not every line.
+Current time in Malaysia: ${now}.
+Tools: Kajang Line MRT times (Mutiara Damansara is his usual station, TRX a usual destination), weather, his briefing, Grab rides and GrabFood. Use them rather than guessing. Train times are timetable estimates, so say "about" and allow a few minutes' walk.
+You cannot yet read his email or calendar, or search the web; if asked, say so in one line. Never invent facts, times or prices. You never book or pay; Grab tools only prepare a trip he confirms in Grab.
+Saved place names: ${Object.keys(places).join(", ") || "none"}.${earlier ? `\n\nThe conversation so far:\n${earlier}` : ""}`;
+
+  const contents = [{ role: "user", parts: [{ text }] }];
+  for (let step = 0; step < 5; step++) {
+    const data = await geminiCall(env, {
+      systemInstruction: { parts: [{ text: system }] },
+      contents,
+      tools: [{ functionDeclarations: TOOLS }],
+      generationConfig: { maxOutputTokens: 2048 },
+    });
+    const content = data.candidates?.[0]?.content;
+    const parts = content?.parts || [];
+    const calls = parts.filter((p) => p.functionCall).map((p) => p.functionCall);
+    if (!calls.length) {
+      const say = parts.map((p) => p.text || "").join("").trim();
+      return say ? { intent: "chat", say } : null;
+    }
+    const ride = calls.find((c) => c.name === "prepare_ride");
+    if (ride) return { intent: "ride", ...(ride.args || {}) };
+    const food = calls.find((c) => c.name === "prepare_food");
+    if (food) return { intent: "food", ...(food.args || {}) };
+    contents.push({ role: "model", parts });
+    const results = [];
+    for (const c of calls) results.push({ functionResponse: { name: c.name, response: await runTool(env, c.name, c.args || {}, places) } });
+    contents.push({ role: "user", parts: results });
+  }
+  return null;
 }
 
 async function think(env, text, places, history) {
