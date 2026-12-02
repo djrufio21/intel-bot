@@ -70,7 +70,7 @@ Telegram still works too: type to the bot, or send a voice note and get a voice 
 |---|---|
 | Hearing you in the app | Your phone (Chrome's speech recognition) |
 | Hearing a Telegram voice note | Cloudflare Workers AI (Whisper) |
-| Thinking | A free Workers AI model. Claude is used only if you set `BRAIN = "claude"` in `grab/wrangler.toml` and add `ANTHROPIC_API_KEY`, which is paid |
+| Thinking | Google Gemini (`GEMINI_API_KEY`), billed to the Jarvis Google Cloud project: free trial credit until March 2027, then the monthly Google AI Pro credits. Capped at `GEMINI_DAILY_CALLS` a day; past that, or if Gemini fails, the free Workers AI model answers. Claude is used only with `BRAIN = "claude"` and `ANTHROPIC_API_KEY`, which is paid |
 | Speaking | A Workers AI voice, or Google Cloud Text-to-Speech if `GOOGLE_TTS_KEY` is set. When neither can be spared, your phone's own voice |
 | The briefing | Read straight from your three projects. No AI involved |
 

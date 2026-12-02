@@ -16,6 +16,7 @@
 //   TELEGRAM_BOT_TOKEN the bot token, used only to fetch and send voice notes
 //   TELEGRAM_CHAT_ID   the only chat that gets answers
 //   ANTHROPIC_API_KEY  optional and paid; only used when BRAIN is set to "claude"
+//   GEMINI_API_KEY     the brain when BRAIN is "gemini"; billed to the Jarvis Google Cloud project
 //   GOOGLE_TTS_KEY     optional; the British voice. Without it a free Workers AI voice is used
 //   GRAB_PLACES        optional JSON of saved places (kept out of the public repo)
 // Telegram then calls /telegram with a fingerprint of the token as its secret.
@@ -100,7 +101,7 @@ async function setup(request, env) {
   }
   const config = { bot_id: me.result.id, webhook_secret: await webhookSecret(token) };
   config.TELEGRAM_BOT_TOKEN = token;
-  for (const k of ["TELEGRAM_CHAT_ID", "ANTHROPIC_API_KEY", "GOOGLE_TTS_KEY", "GRAB_PLACES"]) {
+  for (const k of ["TELEGRAM_CHAT_ID", "ANTHROPIC_API_KEY", "GOOGLE_TTS_KEY", "GRAB_PLACES", "GEMINI_API_KEY"]) {
     if (body[k]) config[k] = String(body[k]).trim();
   }
   if (config.GRAB_PLACES) {
@@ -112,7 +113,17 @@ async function setup(request, env) {
   }
   await env.CONFIG.put("config", JSON.stringify(config));
   const stored = Object.keys(config).filter((k) => k === k.toUpperCase());
-  return Response.json({ ok: true, bot: me.result.username, stored });
+  // Check the Gemini key now, so a bad key shows up in the workflow log rather than in conversation.
+  let gemini = "not set";
+  if (config.GEMINI_API_KEY) {
+    try {
+      const out = await askGemini({ ...env, ...config }, "Reply with the single word ready.", "Are you there?", false);
+      gemini = /ready/i.test(out) ? "ok" : "answered: " + out.slice(0, 60);
+    } catch (err) {
+      gemini = "error: " + String(err.message).slice(0, 160);
+    }
+  }
+  return Response.json({ ok: true, bot: me.result.username, stored, gemini });
 }
 
 // ---------- Telegram ----------
@@ -218,8 +229,9 @@ async function respond(env, chatId, text, origin) {
     return done(reply(env, chatId, brief.html), brief.say, true);
   }
 
-  const canThink = usesClaude(env) || Boolean(env.AI);
-  const spent = canThink && !usesClaude(env) && (await budgetLeft(env)) < 100;
+  const gemini = await geminiAllowed(env);
+  const canThink = gemini || usesClaude(env) || Boolean(env.AI);
+  const spent = canThink && !gemini && !usesClaude(env) && (await budgetLeft(env)) < 100;
   let request;
   try {
     request = canThink && !spent ? await think(env, text, places, history) : understandSimply(text);
@@ -286,6 +298,36 @@ async function respond(env, chatId, text, origin) {
 
 const SPENT = "That is today's free allowance used up, sir. I'll be back at eight tomorrow morning.";
 const usesClaude = (env) => env.BRAIN === "claude" && Boolean(env.ANTHROPIC_API_KEY);
+const usesGemini = (env) => env.BRAIN === "gemini" && Boolean(env.GEMINI_API_KEY);
+
+// Gemini runs on the Jarvis Google Cloud project's credits. Jarvis counts his own
+// calls and stops at GEMINI_DAILY_CALLS (resets 8 AM Malaysia time), then the free
+// Workers AI brain takes over for the rest of the day.
+const geminiKey = () => "gemini:" + new Date().toISOString().slice(0, 10);
+async function geminiAllowed(env) {
+  if (!usesGemini(env)) return false;
+  const used = Number(await env.CONFIG.get(geminiKey())) || 0;
+  return used < (Number(env.GEMINI_DAILY_CALLS) || 300);
+}
+async function askGemini(env, system, text, json = true) {
+  const model = env.GEMINI_MODEL || "gemini-4-hydrogen";
+  const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    method: "POST",
+    headers: { "x-goog-api-key": env.GEMINI_API_KEY, "content-type": "application/json" },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: system }] },
+      contents: [{ role: "user", parts: [{ text }] }],
+      generationConfig: { maxOutputTokens: 800, ...(json ? { responseMimeType: "application/json" } : {}) },
+    }),
+  });
+  if (!resp.ok) throw new Error(`Gemini ${resp.status}: ${(await resp.text()).slice(0, 300)}`);
+  const data = await resp.json();
+  if (env.CONFIG) {
+    const k = geminiKey();
+    await env.CONFIG.put(k, String((Number(await env.CONFIG.get(k)) || 0) + 1), { expirationTtl: 172800 });
+  }
+  return (data.candidates?.[0]?.content?.parts || []).map((p) => p.text || "").join("");
+}
 const todayKey = () => "neurons:" + new Date().toISOString().slice(0, 10); // resets at 00:00 UTC, 8 AM in Malaysia
 const cost = {
   think: (prompt, answer) => Math.ceil((prompt.length / 4) * 0.027 + (answer.length / 4) * 0.21) + 5,
@@ -517,7 +559,16 @@ Use "ride" or "food" only when he wants one now. Use "brief" when he asks for hi
 Add ", Malaysia" or ", Singapore" to non-saved places so a map search finds them. Never invent addresses.${earlier ? `\n\nThe conversation so far:\n${earlier}` : ""}`;
 
   let out;
-  if (usesClaude(env)) {
+  if (await geminiAllowed(env)) {
+    try {
+      out = await askGemini(env, system, text);
+    } catch (err) {
+      console.error(err); // Fall back to the other brains below.
+    }
+  }
+  if (out) {
+    // Gemini answered.
+  } else if (usesClaude(env)) {
     const resp = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: {
