@@ -74,7 +74,7 @@ public class ListenService extends Service {
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         String action = intent == null ? null : intent.getAction();
-        if (STOP.equals(action)) { stopSelf(); return START_NOT_STICKY; }
+        if (STOP.equals(action)) { prefs().edit().putBoolean("listen", false).apply(); stopSelf(); return START_NOT_STICKY; }
         startForeground(ONGOING_ID, ongoing("Say \"Hey Jarvis\""), ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE);
         if (TALK.equals(action)) talkNow = true;
         if (loop == null) {
@@ -139,7 +139,7 @@ public class ListenService extends Service {
                 if (!readFully(rec, chunk)) continue;
                 float rms = rms(chunk);
                 if (rms < noise * 2f) noise = noise * 0.95f + rms * 0.05f;
-                float threshold = prefs().getFloat("threshold", 0.5f);
+                float threshold = prefs().getFloat("wake_threshold", 0.5f);
                 boolean woke = ww.process(chunk) >= threshold;
                 if (!woke && !talkNow) continue;
                 talkNow = false;
@@ -159,6 +159,7 @@ public class ListenService extends Service {
                     startWait = 70; // 5.6 seconds for a follow-up such as "yes, send it"
                 }
                 ww.reset();
+                if (!prefs().getBoolean("listen", true)) break; // he only tapped to talk
                 setStatus("Say \"Hey Jarvis\"");
             }
         } catch (Exception e) {
