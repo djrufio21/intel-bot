@@ -49,6 +49,7 @@ jobs:
             {"command": "brief", "description": "Your briefing, now"},
             {"command": "google", "description": "Connect Gmail and Calendar"},
             {"command": "gondola", "description": "Connect Gondola for hotel prices and booking"},
+            {"command": "plaud", "description": "Connect Plaud meeting recordings"},
             {"command": "mrt", "description": "Next MRT trains, Mutiara Damansara and TRX"},
             {"command": "help", "description": "What Jarvis can do"},
             {"command": "places", "description": "Your saved places"},
