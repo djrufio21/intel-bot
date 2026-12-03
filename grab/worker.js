@@ -846,10 +846,17 @@ async function toolCalendar(env, args) {
   const days = Math.min(Math.max(Number(args.days) || 1, 1), 14);
   const from = new Date(start + "T00:00:00+08:00"), to = new Date(from.getTime() + days * 86400e3);
   const q = new URLSearchParams({ timeMin: from.toISOString(), timeMax: to.toISOString(), singleEvents: "true", orderBy: "startTime", maxResults: "30", timeZone: "Asia/Kuala_Lumpur" });
-  const data = await googleGet(env, "https://www.googleapis.com/calendar/v3/calendars/primary/events?" + q);
-  if (data.notConnected) return { error: "Calendar isn't connected. He can send /google in Telegram to connect it." };
-  const when = (t) => t?.dateTime ? new Date(t.dateTime).toLocaleString("en-GB", { timeZone: "Asia/Kuala_Lumpur", weekday: "short", hour: "2-digit", minute: "2-digit" }) : t?.date ? t.date + " (all day)" : "";
-  return { from: start, days, events: (data.items || []).filter((e) => e.status !== "cancelled").map((e) => ({ id: e.id, title: e.summary || "(no title)", start: when(e.start), end: when(e.end), location: e.location || undefined, video_call: Boolean(e.hangoutLink || e.conferenceData), organiser: e.organizer?.email, attendees: (e.attendees || []).length || undefined })) };
+  // Every calendar he has ticked in Google Calendar: his own, imported work calendars and subscriptions.
+  const list = await googleGet(env, "https://www.googleapis.com/calendar/v3/users/me/calendarList?minAccessRole=reader");
+  if (list.notConnected) return { error: "Calendar isn't connected. He can send /google in Telegram to connect it." };
+  const cals = (list.items || []).filter((c) => c.selected !== false && !/#(holiday|contacts|weeknum)@/.test(c.id)).slice(0, 8);
+  if (!cals.length) cals.push({ id: "primary", primary: true, summary: "Main" });
+  const when = (t) => t?.dateTime ? new Date(t.dateTime).toLocaleString("en-GB", { timeZone: "Asia/Kuala_Lumpur", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : t?.date ? t.date + " (all day)" : "";
+  const sortKey = (t) => t?.dateTime || (t?.date ? t.date + "T00:00:00+08:00" : "");
+  const results = await Promise.all(cals.map((c) => googleGet(env, `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(c.id)}/events?` + q).then((d) => ({ c, items: d.items || [] })).catch(() => ({ c, items: [] }))));
+  const events = results.flatMap(({ c, items }) => items.filter((e) => e.status !== "cancelled").map((e) => ({ id: e.id, calendar: c.primary ? "main" : c.summaryOverride || c.summary, editable: Boolean(c.primary), title: e.summary || "(no title)", start: when(e.start), end: when(e.end), location: e.location || undefined, video_call: Boolean(e.hangoutLink || e.conferenceData), organiser: e.organizer?.email, attendees: (e.attendees || []).length || undefined, _k: sortKey(e.start) })))
+    .sort((a, b) => a._k.localeCompare(b._k)).slice(0, 40).map(({ _k, ...e }) => e);
+  return { from: start, days, calendars: cals.map((c) => (c.primary ? "main" : c.summaryOverride || c.summary)), events, note: "Only events with editable: true (his main calendar) can be moved or deleted." };
 }
 
 async function toolEmail(env, args) {
