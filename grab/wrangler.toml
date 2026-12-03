@@ -47,3 +47,7 @@ FREE_TTS_SPEAKER = "helios"
 # personal use, so if a link stops prefilling after a Grab update, adjust here.
 GRAB_RIDE_LINK = "grab://open?screenType=BOOKING&pickUpLatitude={plat}&pickUpLongitude={plng}&pickUpAddress={paddr}&dropOffLatitude={dlat}&dropOffLongitude={dlng}&dropOffAddress={daddr}"
 GRAB_FOOD_LINK = "grab://open?screenType=GRABFOOD&searchParameter={q}"
+
+# Request logs and errors, visible in the Cloudflare dashboard (free tier).
+[observability]
+enabled = true
