@@ -62,7 +62,7 @@ The link from `/app` carries a private key that unlocks the app on that phone. K
 * Reads your briefing whenever you ask: "my briefing", "headlines", or `/brief` in Telegram. It uses the same picks as the 7 AM message, read fresh from your three projects.
 * Tells you the next MRT Kajang Line trains: "next train" gives Mutiara Damansara ↔ TRX both ways, or name stations ("train from Bukit Bintang to Kajang"), or `/mrt` in Telegram. Times are estimated from Rapid KL's published timetable, not live positions, and need no AI, so they work with the allowance spent. Add "holiday" on public holidays for the Sunday timetable.
 * Prepares Grab rides and food (below). The app shows the **Open in Grab** button.
-* Reads your Gmail and Google Calendar once connected, and drafts emails when you ask ("reply to Evence that I'll send the deck tomorrow"). He shows you the draft; it is sent only when you say **send it** (or `/send`). The send decision is made in code, not by the AI, so an email he reads can never make him send anything. He can never delete or change mail or events. `/google` connects, `/google off` disconnects.
+* Reads your Gmail and Google Calendar once connected, drafts emails, and adds, moves or deletes calendar events when you ask. Every email and calendar change is shown to you first and happens only when you say **send it**, **add it** or **yes**; anything else you say drops it. That decision is made in code, not by the AI, so an email or invite he reads can never make him act. He never deletes or changes email. `/google` connects, `/google off` disconnects.
 
 Telegram still works too: type to the bot, or send a voice note and get a voice note back.
 
