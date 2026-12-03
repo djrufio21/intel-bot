@@ -848,11 +848,11 @@ const EXPEDIA_MCP = "https://www.expedia.com/mcp";
 async function mcpPost(url, body, session) {
   const resp = await fetch(url, {
     method: "POST",
-    headers: { "content-type": "application/json", accept: "application/json, text/event-stream", "User-Agent": UA, ...(session ? { "mcp-session-id": session } : {}) },
+    headers: { "content-type": "application/json", accept: "application/json, text/event-stream", "User-Agent": "Jarvis-personal-assistant/1.0 (+https://intel-bot-grab.raj-intel.workers.dev/)", ...(session ? { "mcp-session-id": session } : {}) },
     body: JSON.stringify(body),
   });
   const text = await resp.text();
-  if (!resp.ok) throw new Error(`MCP ${resp.status}: ${text.slice(0, 200)}`);
+  if (!resp.ok) throw new Error(`MCP ${resp.status} ${resp.headers.get("server") || ""} ${resp.headers.get("cf-ray") ? "cf" : ""}: ${text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 160)}`);
   let msg = null;
   if ((resp.headers.get("content-type") || "").includes("event-stream")) {
     for (const line of text.split("\n")) {
