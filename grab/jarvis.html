@@ -93,7 +93,7 @@
   form { display:flex; gap:8px; align-items:stretch; }
   .field { flex:1; min-width:0; display:flex; align-items:center; background:var(--panel); box-shadow:inset 0 0 0 1px var(--cyan-dim); clip-path:polygon(10px 0,100% 0,100% 100%,0 100%,0 10px); }
   .field::before { content:">"; padding-left:12px; color:var(--cyan); font:700 14px Orbitron,sans-serif; }
-  #box { flex:1; min-width:0; font:500 17px Rajdhani,sans-serif; color:var(--ink); background:transparent; border:0; padding:12px 12px 12px 8px; }
+  #box { flex:1; min-width:0; font:500 17px/1.3 Rajdhani,sans-serif; color:var(--ink); background:transparent; border:0; padding:12px 12px 12px 8px; resize:none; max-height:30vh; overflow-y:auto; }
   #box::placeholder { color:var(--muted); }
   #box:focus { outline:none; }
   .field:focus-within { box-shadow:inset 0 0 0 1px var(--cyan), 0 0 14px rgba(79,216,255,.25); }
@@ -143,7 +143,7 @@
     </div>
   </div>
   <form id="typed">
-    <div class="field"><input id="box" placeholder="Type a command" autocomplete="off" enterkeyhint="send" aria-label="Type to Jarvis"></div>
+    <div class="field"><textarea id="box" rows="1" placeholder="Type a command, or paste a schedule" autocomplete="off" enterkeyhint="send" aria-label="Type to Jarvis"></textarea></div>
     <button type="submit">Send</button>
   </form>
 </main>
@@ -238,7 +238,10 @@
   }
 
   async function ask(text, bubble) {
-    if (!bubble) add("you", text);
+    if (!bubble) {
+      const lines = text.split("\n");
+      add("you", lines.length > 4 ? lines.slice(0, 3).join("\n") + `\n… ${lines.length - 3} more lines pasted` : text);
+    }
     const turn = ++turns;
     set("thinking", "Thinking");
     let data;
@@ -363,11 +366,18 @@
     if (Recognition) listen(); else $("box").focus();
   };
 
+  // The box grows with what is pasted; Enter sends, Shift+Enter adds a line.
+  const box = $("box");
+  const fit = () => { box.style.height = "auto"; box.style.height = Math.min(box.scrollHeight, innerHeight * 0.3) + "px"; };
+  box.addEventListener("input", fit);
+  box.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("typed").requestSubmit(); } });
+
   $("typed").onsubmit = (e) => {
     e.preventDefault();
     const text = $("box").value.trim();
     if (!text || state === "thinking") return;
     $("box").value = "";
+    fit();
     if (stopCurrent) stopCurrent();
     if (rec) rec.abort();
     ask(text);

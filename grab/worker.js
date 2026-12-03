@@ -463,7 +463,7 @@ async function loadHistory(env) {
 }
 
 async function saveHistory(env, history, heard, said) {
-  const next = [...history, { you: heard.slice(0, 500), jarvis: String(said || "").slice(0, 1200) }].slice(-6);
+  const next = [...history, { you: heard.length > 500 ? heard.slice(0, 300) + " … (long paste)" : heard, jarvis: String(said || "").slice(0, 1200) }].slice(-6);
   try {
     await env.CONFIG.put("history", JSON.stringify(next), { expirationTtl: 3 * 3600 });
   } catch (err) {
@@ -841,22 +841,56 @@ async function toolProposeEvent(env, args, ui) {
 // Malaysia is UTC+8 all year.
 const klDate = (offsetDays = 0) => new Date(Date.now() + 8 * 3600e3 + offsetDays * 86400e3).toISOString().slice(0, 10);
 
+// ---------- Pasted schedule ----------
+// He can paste rows straight from Excel (or any text). Gemini turns them into
+// events and Jarvis keeps them in KV as "pasted schedule", read alongside his
+// Google calendars. A new paste replaces the old events for the dates it covers.
+
+async function toolSaveSchedule(env, args, ui) {
+  let events;
+  try { events = JSON.parse(args.events_json || "[]"); } catch { return { error: "events_json must be a JSON array." }; }
+  const ok = (e) => e && e.title && /^\d{4}-\d{2}-\d{2}$/.test(e.date || "");
+  events = events.filter(ok).map((e) => ({ title: String(e.title).slice(0, 140), date: e.date, start: /^\d{1,2}:\d{2}$/.test(e.start || "") ? e.start.padStart(5, "0") : "", end: /^\d{1,2}:\d{2}$/.test(e.end || "") ? e.end.padStart(5, "0") : "", location: e.location ? String(e.location).slice(0, 120) : undefined, note: e.note ? String(e.note).slice(0, 200) : undefined }));
+  if (!events.length) return { error: "No events with a title and date (YYYY-MM-DD) were found." };
+  events.sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
+  const dates = events.map((e) => e.date).sort();
+  const lo = dates[0], hi = dates[dates.length - 1];
+  const old = (await env.CONFIG.get("pasted_schedule", "json")) || [];
+  const keep = args.replace_all ? [] : old.filter((e) => e.date < lo || e.date > hi);
+  const all = [...keep, ...events].sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start)).slice(-400);
+  await env.CONFIG.put("pasted_schedule", JSON.stringify(all));
+  const sample = events.slice(0, 5).map((e) => `• ${e.date}${e.start ? " " + e.start : ""} ${esc(e.title)}`);
+  ui.card = ["<b>Schedule saved</b>", `${events.length} event${events.length > 1 ? "s" : ""} from ${lo} to ${hi}${old.length - keep.length ? `, replacing ${old.length - keep.length} older ones for those dates` : ""}.`, "", ...sample, events.length > 5 ? `…and ${events.length - 5} more` : "", "", "Ask <i>what's on tomorrow?</i> and I'll include it. Say <i>clear my pasted schedule</i> to remove it."].filter((l, i, a) => l !== "" || a[i + 1]).join("\n");
+  return { saved: events.length, from: lo, to: hi, note: "Shown to him. Confirm in one sentence; mention anything you could not read." };
+}
+
+async function pastedEvents(env, start, days) {
+  const all = (await env.CONFIG.get("pasted_schedule", "json")) || [];
+  const end = klDateFrom(start, days);
+  return all.filter((e) => e.date >= start && e.date < end);
+}
+const klDateFrom = (date, add) => new Date(new Date(date + "T00:00:00Z").getTime() + add * 86400e3).toISOString().slice(0, 10);
+
 async function toolCalendar(env, args) {
   const start = /^\d{4}-\d{2}-\d{2}$/.test(args.date || "") ? args.date : klDate(/tomorrow/i.test(args.day || "") ? 1 : 0);
   const days = Math.min(Math.max(Number(args.days) || 1, 1), 14);
   const from = new Date(start + "T00:00:00+08:00"), to = new Date(from.getTime() + days * 86400e3);
   const q = new URLSearchParams({ timeMin: from.toISOString(), timeMax: to.toISOString(), singleEvents: "true", orderBy: "startTime", maxResults: "30", timeZone: "Asia/Kuala_Lumpur" });
   // Every calendar he has ticked in Google Calendar: his own, imported work calendars and subscriptions.
-  const list = await googleGet(env, "https://www.googleapis.com/calendar/v3/users/me/calendarList?minAccessRole=reader");
-  if (list.notConnected) return { error: "Calendar isn't connected. He can send /google in Telegram to connect it." };
+  const pasted = (await pastedEvents(env, start, days)).map((e) => ({ calendar: "pasted schedule", editable: false, title: e.title, start: new Date(`${e.date}T${e.start || "00:00"}:00+08:00`).toLocaleString("en-GB", { timeZone: "Asia/Kuala_Lumpur", weekday: "short", day: "numeric", month: "short", ...(e.start ? { hour: "2-digit", minute: "2-digit" } : {}) }) + (e.start ? "" : " (time not given)"), end: e.end || undefined, location: e.location, note: e.note, _k: `${e.date}T${e.start || "00:00"}:00+08:00` }));
+  const list = await googleGet(env, "https://www.googleapis.com/calendar/v3/users/me/calendarList?minAccessRole=reader").catch(() => ({ notConnected: true }));
+  if (list.notConnected) {
+    if (pasted.length) return { from: start, days, calendars: ["pasted schedule"], events: pasted.sort((a, b) => a._k.localeCompare(b._k)).map(({ _k, ...e }) => e), note: "Google Calendar isn't connected; these are from his pasted schedule only." };
+    return { error: "Calendar isn't connected. He can send /google in Telegram to connect it, or paste his schedule." };
+  }
   const cals = (list.items || []).filter((c) => c.selected !== false && !/#(holiday|contacts|weeknum)@/.test(c.id)).slice(0, 8);
   if (!cals.length) cals.push({ id: "primary", primary: true, summary: "Main" });
   const when = (t) => t?.dateTime ? new Date(t.dateTime).toLocaleString("en-GB", { timeZone: "Asia/Kuala_Lumpur", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : t?.date ? t.date + " (all day)" : "";
   const sortKey = (t) => t?.dateTime || (t?.date ? t.date + "T00:00:00+08:00" : "");
   const results = await Promise.all(cals.map((c) => googleGet(env, `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(c.id)}/events?` + q).then((d) => ({ c, items: d.items || [] })).catch(() => ({ c, items: [] }))));
   const events = results.flatMap(({ c, items }) => items.filter((e) => e.status !== "cancelled").map((e) => ({ id: e.id, calendar: c.primary ? "main" : c.summaryOverride || c.summary, editable: Boolean(c.primary), title: e.summary || "(no title)", start: when(e.start), end: when(e.end), location: e.location || undefined, video_call: Boolean(e.hangoutLink || e.conferenceData), organiser: e.organizer?.email, attendees: (e.attendees || []).length || undefined, _k: sortKey(e.start) })))
-    .sort((a, b) => a._k.localeCompare(b._k)).slice(0, 40).map(({ _k, ...e }) => e);
-  return { from: start, days, calendars: cals.map((c) => (c.primary ? "main" : c.summaryOverride || c.summary)), events, note: "Only events with editable: true (his main calendar) can be moved or deleted." };
+    .concat(pasted).sort((a, b) => a._k.localeCompare(b._k)).slice(0, 40).map(({ _k, ...e }) => e);
+  return { from: start, days, calendars: cals.map((c) => (c.primary ? "main" : c.summaryOverride || c.summary)).concat(pasted.length ? ["pasted schedule"] : []), events, note: "Only events with editable: true (his main calendar) can be moved or deleted." };
 }
 
 async function toolEmail(env, args) {
@@ -1149,6 +1183,19 @@ const TOOLS = [
     }, required: ["action"] },
   },
   {
+    name: "save_schedule",
+    description: "When he pastes a schedule (rows from Excel, a table, or a list of meetings) and wants Jarvis to know it, convert every row into events and save them. They are then included whenever you check his calendar. Use the current year when a date has none; times 24h HH:MM in Malaysia time; leave start empty if no time is given. Set replace_all only if he says to replace everything he pasted before.",
+    parameters: { type: "OBJECT", properties: {
+      events_json: { type: "STRING", description: "JSON array of {title, date: YYYY-MM-DD, start: HH:MM, end: HH:MM, location, note}" },
+      replace_all: { type: "BOOLEAN" },
+    }, required: ["events_json"] },
+  },
+  {
+    name: "clear_schedule",
+    description: "Delete everything he has pasted into Jarvis as a schedule, only when he asks to clear or remove it.",
+    parameters: { type: "OBJECT", properties: {} },
+  },
+  {
     name: "draft_email",
     description: "Draft an email from his Gmail when he asks you to write, reply to or send one. It is saved as a draft and shown to him; it is sent only if he then says 'send it'. To reply, pass reply_to_id from search_email. Find addresses with search_email (e.g. from:evence) rather than guessing; if unsure, ask him.",
     parameters: { type: "OBJECT", properties: {
@@ -1286,6 +1333,8 @@ async function runTool(env, name, args, places, ui = {}) {
     if (name === "get_calendar") return await toolCalendar(env, args);
     if (name === "search_email") return await toolEmail(env, args);
     if (name === "draft_email") return await toolDraftEmail(env, args, ui);
+    if (name === "save_schedule") return await toolSaveSchedule(env, args, ui);
+    if (name === "clear_schedule") { await env.CONFIG.delete("pasted_schedule"); return { cleared: true }; }
     if (name === "propose_calendar_change") return await toolProposeEvent(env, args, ui);
     if (name === "search_hotels") return await toolHotels(env, args, ui);
     if (name === "gondola") {
@@ -1321,7 +1370,7 @@ Saved place names: ${Object.keys(places).join(", ") || "none"}.${earlier ? `\n\n
       systemInstruction: { parts: [{ text: system }] },
       contents,
       tools: [{ functionDeclarations: TOOLS }],
-      generationConfig: { maxOutputTokens: 2048 },
+      generationConfig: { maxOutputTokens: text.length > 1500 ? 12000 : 2048 },
     });
     const content = data.candidates?.[0]?.content;
     const parts = content?.parts || [];
@@ -1701,7 +1750,7 @@ async function jarvisApp(request, env, url) {
 
   if (url.pathname === "/jarvis/ask") {
     try {
-      const { answer, say, card } = await respond(cfg, cfg.TELEGRAM_CHAT_ID, text.slice(0, 1000), url.origin);
+      const { answer, say, card } = await respond(cfg, cfg.TELEGRAM_CHAT_ID, text.slice(0, 15000), url.origin);
       const buttons = (answer.reply_markup?.inline_keyboard || []).flat().map((b) => ({ text: b.text, url: b.url }));
       return json({ say, html: card ? answer.text : null, buttons });
     } catch (err) {
