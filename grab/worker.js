@@ -243,6 +243,19 @@ async function handleUpdate(update, env, origin) {
       "This link is your key. Keep it to yourself. <code>/app new</code> replaces it and locks out the old one.",
     ].join("\n"), [[{ text: "Open Jarvis", url: `${origin}/jarvis#k=${key}` }]]);
   }
+  if (text === "/pair" || text === "/pair off") {
+    if (text === "/pair off") {
+      await env.CONFIG.delete("device_key");
+      return reply(env, chatId, "Phone unpaired. The Jarvis phone app is locked out until you send /pair again.");
+    }
+    const code = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000));
+    await env.CONFIG.put("pair_code", JSON.stringify({ code, tries: 0 }), { expirationTtl: 600 });
+    return reply(env, chatId, [
+      "<b>Pair the Jarvis phone app</b>",
+      `Code: <code>${code}</code>`,
+      "Type it into the app within 10 minutes. Pairing a phone replaces the one paired before. <code>/pair off</code> unpairs.",
+    ].join("\n"));
+  }
   const svc = /^\/(gondola|plaud)(?: (off))?$/.exec(text);
   if (svc) {
     const p = PROVIDERS[svc[1]];
@@ -1819,6 +1832,7 @@ async function jarvisApp(request, env, url) {
     return new Response("not found", { status: 404 });
   }
   if (request.method !== "POST") return new Response("not allowed", { status: 405 });
+  if (url.pathname.startsWith("/jarvis/device/")) return deviceApi(request, env, url, json);
 
   const given = (request.headers.get("authorization") || "").replace(/^Bearer /, "");
   const key = await env.CONFIG.get("app_key");
@@ -1851,6 +1865,111 @@ async function jarvisApp(request, env, url) {
     return new Response(audio, { headers: { "content-type": "audio/mpeg", "cache-control": "no-store" } });
   }
   return new Response("not found", { status: 404 });
+}
+
+// ---------- The Jarvis phone app ----------
+// The Android app holds a key that never leaves the phone's secure hardware.
+// /pair in Telegram gives a one-time code; the app sends it with its public key.
+// After that every request is signed by the phone, so a copied link or a
+// replayed request gets nowhere.
+
+const b64bytes = (s) => Uint8Array.from(atob(String(s || "")), (c) => c.charCodeAt(0));
+const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+
+// Android signs in DER; WebCrypto wants the two 32-byte numbers side by side.
+function derToRaw(der) {
+  if (der[0] !== 0x30) throw new Error("bad signature");
+  let i = 2;
+  if (der[1] & 0x80) i = 2 + (der[1] & 0x7f);
+  const out = new Uint8Array(64);
+  for (let k = 0; k < 2; k++) {
+    if (der[i] !== 0x02) throw new Error("bad signature");
+    let len = der[i + 1];
+    let start = i + 2;
+    while (len > 32 && der[start] === 0) { start++; len--; }
+    if (len > 32) throw new Error("bad signature");
+    out.set(der.slice(start, start + len), k * 32 + (32 - len));
+    i = start + len;
+  }
+  return out;
+}
+
+async function deviceCheck(request, env, path, body) {
+  const stored = await env.CONFIG.get("device_key", "json");
+  if (!stored) return "not paired";
+  const ts = Number(request.headers.get("x-jarvis-ts"));
+  if (!Number.isFinite(ts) || Math.abs(Date.now() - ts) > 120000) return "clock";
+  if (ts <= (stored.last || 0)) return "replay";
+  let ok = false;
+  try {
+    const key = await crypto.subtle.importKey("spki", b64bytes(stored.spki), { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
+    const msg = new TextEncoder().encode(`${ts}\n${path}\n${hex(await crypto.subtle.digest("SHA-256", body))}`);
+    ok = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, key, derToRaw(b64bytes(request.headers.get("x-jarvis-sig"))), msg);
+  } catch {}
+  if (!ok) return "signature";
+  await env.CONFIG.put("device_key", JSON.stringify({ ...stored, last: ts }));
+  return null;
+}
+
+async function deviceApi(request, env, url, json) {
+  const config = (await env.CONFIG.get("config", "json")) || {};
+  const cfg = { ...env, ...config };
+  const body = await request.arrayBuffer();
+  if (body.byteLength > 2_000_000) return json({ error: "too big" }, 413);
+
+  if (url.pathname === "/jarvis/device/pair") {
+    let req;
+    try { req = JSON.parse(new TextDecoder().decode(body)); } catch { return json({ error: "Expected JSON" }, 400); }
+    const pending = await env.CONFIG.get("pair_code", "json");
+    if (!pending) return json({ error: "No pairing code. Send /pair to Jarvis in Telegram." }, 403);
+    if (!(await sameText(String(req.code || "").trim(), pending.code))) {
+      if (pending.tries + 1 >= 5) await env.CONFIG.delete("pair_code");
+      else await env.CONFIG.put("pair_code", JSON.stringify({ ...pending, tries: pending.tries + 1 }), { expirationTtl: 600 });
+      return json({ error: "Wrong code." }, 403);
+    }
+    try {
+      await crypto.subtle.importKey("spki", b64bytes(req.public_key), { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
+    } catch {
+      return json({ error: "Bad key" }, 400);
+    }
+    await env.CONFIG.delete("pair_code");
+    await env.CONFIG.put("device_key", JSON.stringify({ spki: req.public_key, name: String(req.name || "phone").slice(0, 40), paired: new Date().toISOString(), last: 0 }));
+    const note = reply(cfg, cfg.TELEGRAM_CHAT_ID, `Jarvis phone app paired on ${esc(String(req.name || "your phone").slice(0, 40))}. If this wasn't you, send /pair off now.`);
+    await telegram(cfg, note.method, note).catch(() => {});
+    return json({ ok: true });
+  }
+
+  const problem = await deviceCheck(request, env, url.pathname, body);
+  if (problem) return json({ error: problem }, 401);
+
+  if (url.pathname === "/jarvis/device/ask") {
+    let text = "";
+    const type = request.headers.get("content-type") || "";
+    if (type.startsWith("audio/")) {
+      try { text = await transcribe(cfg, new Uint8Array(body)); } catch (err) { console.error(err); }
+      if (!text || text.replace(/[^a-z]/gi, "").length < 2) return json({ heard: "", say: "", silent: true });
+    } else {
+      try { text = String(JSON.parse(new TextDecoder().decode(body)).text || "").trim(); } catch {}
+    }
+    if (!text) return json({ error: "Nothing to answer" }, 400);
+    try {
+      const { answer, say, card } = await respond(cfg, cfg.TELEGRAM_CHAT_ID, text.slice(0, 15000), url.origin);
+      const buttons = (answer.reply_markup?.inline_keyboard || []).flat().filter((b) => b.url).map((b) => ({ text: b.text, url: b.url }));
+      const waiting = Boolean(await env.CONFIG.get("pending_action"));
+      return json({ heard: text, say, html: card ? answer.text : null, buttons, waiting });
+    } catch (err) {
+      console.error(err);
+      return json({ heard: text, say: "Something went wrong on my side, sir. Try again in a moment.", buttons: [] });
+    }
+  }
+  if (url.pathname === "/jarvis/device/voice") {
+    let text = "";
+    try { text = String(JSON.parse(new TextDecoder().decode(body)).text || "").trim(); } catch {}
+    const audio = text ? await speak(cfg, text, "mp3") : null;
+    if (!audio) return new Response(null, { status: 204 });
+    return new Response(audio, { headers: { "content-type": "audio/mpeg", "cache-control": "no-store" } });
+  }
+  return json({ error: "not found" }, 404);
 }
 
 async function resolvePlace(name, places) {
