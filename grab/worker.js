@@ -140,7 +140,7 @@ async function setup(request, env) {
         gemini += " | expedia: " + ((probe.data || []).length ? "ok (" + probe.data[0].hotel_name.trim() + ")" : "no results");
       } catch (err) { gemini += " | expedia: " + String(err.message).slice(0, 120); }
       if (gemini.startsWith("ok")) {
-        const probe = await agent({ ...env, ...config }, "When's the next train from Mutiara Damansara to TRX, and will it rain in KL in the next few hours?", savedPlaces({ ...env, ...config }), []);
+        const probe = await agent({ ...env, ...config }, "Find me a hotel in Singapore from 15 to 17 January, under RM900 a night.", savedPlaces({ ...env, ...config }), []);
         gemini += " | self-test: " + String(probe?.say || probe?.intent || "no answer").slice(0, 300);
       }
     } catch (err) {
