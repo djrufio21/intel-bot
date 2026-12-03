@@ -70,7 +70,10 @@ export default {
 <p><b>What it accesses.</b> With the owner's permission, Jarvis reads the owner's Gmail and Google Calendar and can create email drafts. It sends an email only when the owner explicitly says to send a draft he has seen. It never deletes or changes mail or calendar events.</p>
 <p><b>How data is used.</b> Mail and calendar details are used only to answer the owner's own questions, are passed to Google Gemini to form the answer, and are not stored, sold or shared with anyone. Only a sign-in token is kept, so Jarvis can stay connected.</p>
 <p><b>Removing access.</b> The owner can disconnect at any time by sending /google off to the bot, or at myaccount.google.com/connections.</p>`);
-    if (url.pathname === "/") return infoPage("Jarvis", `<p>Jarvis is a private personal voice assistant: briefings, MRT times, weather, Grab, and its owner's own Gmail and Calendar. It is not available to others.</p><p><a href="/privacy">Privacy policy</a></p>`);
+    if (url.pathname === "/terms") return infoPage("Jarvis terms of service", `<p>Jarvis is a private assistant built for and used only by its owner. No one else may use it, and no account or service is offered to the public.</p>
+<p>It is provided as is, for personal use. Its answers, including train times and weather, are estimates and may be wrong. It never books, pays or sends anything without its owner confirming.</p>
+<p>See the <a href="/privacy">privacy policy</a> for what it accesses and how.</p>`);
+    if (url.pathname === "/") return infoPage("Jarvis", `<p>Jarvis is a private personal voice assistant: briefings, MRT times, weather, Grab, and its owner's own Gmail and Calendar. It is not available to others.</p><p><a href="/privacy">Privacy policy</a> · <a href="/terms">Terms of service</a></p>`);
     return new Response("Intel Bot Grab helper is running.");
   },
 };
