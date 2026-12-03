@@ -47,7 +47,8 @@ jobs:
           curl -fsS "$api/setMyCommands" -H 'Content-Type: application/json' -d '{"commands": [
             {"command": "app", "description": "Open the talking Jarvis app"},
             {"command": "brief", "description": "Your briefing, now"},
-            {"command": "google", "description": "Connect Gmail and Calendar (read only)"},
+            {"command": "google", "description": "Connect Gmail and Calendar"},
+            {"command": "gondola", "description": "Connect Gondola for hotel prices and booking"},
             {"command": "mrt", "description": "Next MRT trains, Mutiara Damansara and TRX"},
             {"command": "help", "description": "What Jarvis can do"},
             {"command": "places", "description": "Your saved places"},
