@@ -910,6 +910,53 @@ async function toolEmail(env, args) {
   return { query, count: list.resultSizeEstimate || 0, emails: msgs.filter(Boolean).map((m) => ({ id: m.id, from: head(m, "From"), subject: head(m, "Subject"), date: head(m, "Date"), unread: (m.labelIds || []).includes("UNREAD"), snippet: (m.snippet || "").slice(0, 200) })) };
 }
 
+// ---------- Shopping orders (read from his Gmail) ----------
+// Shopee and Lazada have no shopper API, so Jarvis reads their order, shipping
+// and delivery emails instead. Read only; bodies are trimmed and never stored.
+
+const SHOPS = { shopee: "from:shopee", lazada: "from:lazada", any: "(from:shopee OR from:lazada)" };
+
+function b64Text(data) {
+  const bin = atob(String(data || "").replace(/-/g, "+").replace(/_/g, "/"));
+  return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+}
+
+function mailText(payload) {
+  const parts = [];
+  const walk = (p) => { if (!p) return; if (p.body?.data) parts.push(p); (p.parts || []).forEach(walk); };
+  walk(payload);
+  const plain = parts.find((p) => p.mimeType === "text/plain");
+  if (plain) return b64Text(plain.body.data);
+  const html = parts.find((p) => p.mimeType === "text/html");
+  if (!html) return "";
+  return b64Text(html.body.data)
+    .replace(/<(style|script)[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<br\s*\/?>|<\/(p|div|tr|li|h\d)>/gi, "\n")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#39;|&rsquo;/g, "'").replace(/&quot;/g, '"').replace(/&[a-z]+;/g, " ");
+}
+
+async function toolShopping(env, args) {
+  const shop = SHOPS[String(args.shop || "any").toLowerCase()] || SHOPS.any;
+  const days = Math.min(Math.max(Number(args.days) || 30, 1), 365);
+  const extra = String(args.search || "").replace(/[()]/g, " ").trim();
+  const query = `${shop} newer_than:${days}d ${extra}`.trim();
+  const n = Math.min(Math.max(Number(args.max) || 8, 1), 12);
+  const list = await googleGet(env, "https://gmail.googleapis.com/gmail/v1/users/me/messages?" + new URLSearchParams({ q: query, maxResults: String(n) }));
+  if (list.notConnected) return { error: "Gmail isn't connected. He can send /google in Telegram to connect it." };
+  const msgs = await Promise.all((list.messages || []).map((m) =>
+    googleGet(env, `https://gmail.googleapis.com/gmail/v1/users/me/messages/${m.id}?format=full`).catch(() => null)));
+  const head = (m, k) => (m.payload?.headers || []).find((h) => h.name === k)?.value || "";
+  const emails = msgs.filter(Boolean).map((m) => {
+    let text = "";
+    try { text = mailText(m.payload); } catch {}
+    text = text.replace(/https?:\/\/\S+/g, "").replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n").trim();
+    return { from: head(m, "From").replace(/<.*>/, "").trim(), subject: head(m, "Subject"), date: head(m, "Date"), order_id: (text.match(/order\s*(?:id|no\.?|number)?\s*[:#]?\s*([0-9A-Z]{10,20})/i) || [])[1], text: text.slice(0, 1400) };
+  });
+  if (!emails.length) return { query, emails: [], note: "No matching shop emails. Shopee may only send emails for some updates; the Shopee app has the full list." };
+  return { query, emails, note: "Summarise per order: what, price, status (placed, shipped, out for delivery, delivered). Do not read out addresses or phone numbers." };
+}
+
 // ---------- Travel search (Expedia, free) ----------
 // Expedia's public MCP endpoint, the one Claude's Expedia connector uses: live
 // hotel and flight prices, no account or key. Jarvis only searches here; booking
@@ -1179,6 +1226,16 @@ const TOOLS = [
     } },
   },
   {
+    name: "shopping_orders",
+    description: "His Shopee and Lazada orders, read from their order, shipping and delivery emails in his Gmail (read only). Use for 'what did I order', 'where is my parcel', 'did my toothbrush ship', or spending on Shopee. Cannot buy or cancel.",
+    parameters: { type: "OBJECT", properties: {
+      shop: { type: "STRING", description: "shopee, lazada or any (default)" },
+      days: { type: "INTEGER", description: "How far back, default 30" },
+      search: { type: "STRING", description: "Optional words to narrow it, e.g. toothbrush, shipped, delivered" },
+      max: { type: "INTEGER", description: "Default 8, max 12" },
+    } },
+  },
+  {
     name: "propose_calendar_change",
     description: "Add, move/change or delete an event in his Google Calendar when he asks. The change is shown to him and only happens if he then says yes. For update or delete, first call get_calendar to find the event_id. Dates as YYYY-MM-DD and times as 24h HH:MM, Malaysia time.",
     parameters: { type: "OBJECT", properties: {
@@ -1354,6 +1411,7 @@ async function runTool(env, name, args, places, ui = {}) {
     if (name === "get_briefing") return { briefing: (await buildBrief(env)).say };
     if (name === "get_calendar") return await toolCalendar(env, args);
     if (name === "search_email") return await toolEmail(env, args);
+    if (name === "shopping_orders") return await toolShopping(env, args);
     if (name === "draft_email") return await toolDraftEmail(env, args, ui);
     if (name === "save_schedule") return await toolSaveSchedule(env, args, ui);
     if (name === "clear_schedule") { await env.CONFIG.delete("pasted_schedule"); return { cleared: true }; }
