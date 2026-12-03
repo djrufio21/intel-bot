@@ -190,11 +190,6 @@
       n.append(a);
     }
     statusLine.textContent = "Type below";
-  } else if (!matchMedia("(display-mode: standalone)").matches && !store.get("jarvis_tip")) {
-    const n = $("notice");
-    n.hidden = false;
-    n.textContent = "Tip: tap ⋮ in Chrome and choose Add to Home screen to keep Jarvis as an app.";
-    n.onclick = () => { n.hidden = true; store.set("jarvis_tip", "1"); };
   }
 
   function set(next, label) {
