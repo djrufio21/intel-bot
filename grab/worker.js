@@ -33,6 +33,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/go") return goPage(url, env);
+    if (url.pathname === "/mcp" || url.pathname.startsWith("/mcp-oauth/") || url.pathname.startsWith("/.well-known/oauth-")) return claudeConnector(request, env, url);
     if (url.pathname === "/jarvis" || url.pathname.startsWith("/jarvis/")) return jarvisApp(request, env, url);
     if (request.method === "POST" && url.pathname === "/setup") return setup(request, env);
     const oauthPath = /^\/oauth\/(\w+)\/(start|callback)$/.exec(url.pathname);
@@ -242,6 +243,19 @@ async function handleUpdate(update, env, origin) {
       "",
       "This link is your key. Keep it to yourself. <code>/app new</code> replaces it and locks out the old one.",
     ].join("\n"), [[{ text: "Open Jarvis", url: `${origin}/jarvis#k=${key}` }]]);
+  }
+  if (text === "/connect" || text === "/connect off") {
+    if (text === "/connect off") {
+      await env.CONFIG.put("mcp_gen", String(Date.now()));
+      return reply(env, chatId, "Claude is disconnected from Jarvis. Every connection made before now stops working. Send /connect to link it again.");
+    }
+    const code = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000));
+    await env.CONFIG.put("mcp_link_code", JSON.stringify({ code, tries: 0 }), { expirationTtl: 600 });
+    return reply(env, chatId, [
+      "<b>Link Claude to Jarvis</b>",
+      `Code: <code>${code}</code>`,
+      "Type it on the Jarvis page Claude opens, within 10 minutes. <code>/connect off</code> disconnects Claude.",
+    ].join("\n"));
   }
   if (text === "/pair" || text === "/pair off") {
     if (text === "/pair off") {
@@ -1886,6 +1900,206 @@ async function jarvisApp(request, env, url) {
     return new Response(audio, { headers: { "content-type": "audio/mpeg", "cache-control": "no-store" } });
   }
   return new Response("not found", { status: 404 });
+}
+
+// ---------- Jarvis as a Claude connector (MCP) ----------
+// Claude (the app he pays for) can use Jarvis's own tools: trains, weather, his
+// stored schedule, briefing, Grab links, hotel and flight prices, shop orders.
+// Claude signs in with OAuth; he approves with a one-time code from /connect in
+// Telegram. Only Claude's own callback addresses are accepted. Nothing here can
+// send email, change his Google Calendar or pay: Claude has its own Gmail and
+// Calendar connectors for that, each with their own confirmations.
+
+const MCP_TOOLS = ["next_mrt_trains", "get_weather", "get_briefing", "get_calendar", "save_schedule", "search_hotels", "gondola", "search_flights", "shopping_orders", "prepare_ride", "prepare_food"];
+const MCP_CALLBACKS = /^https:\/\/(?:claude\.ai|claude\.com)\/api\/mcp\/auth_callback$/;
+
+function jsonSchema(p) {
+  if (!p || typeof p !== "object") return p;
+  const out = {};
+  for (const [k, v] of Object.entries(p)) {
+    if (k === "type") out.type = String(v).toLowerCase();
+    else if (k === "properties") out.properties = Object.fromEntries(Object.entries(v).map(([n, d]) => [n, jsonSchema(d)]));
+    else if (k === "items") out.items = jsonSchema(v);
+    else out[k] = v;
+  }
+  return out;
+}
+
+const sha = async (t) => hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)));
+
+async function issueTokens(env, client_id) {
+  const gen = (await env.CONFIG.get("mcp_gen")) || "0";
+  const access = randomToken(), refresh = randomToken();
+  await env.CONFIG.put("mcptok:" + (await sha(access)), JSON.stringify({ client_id, gen }), { expirationTtl: 3600 });
+  await env.CONFIG.put("mcpref:" + (await sha(refresh)), JSON.stringify({ client_id, gen }), { expirationTtl: 90 * 86400 });
+  return { access_token: access, token_type: "Bearer", expires_in: 3600, refresh_token: refresh, scope: "jarvis" };
+}
+
+async function claudeConnector(request, env, url) {
+  const origin = url.origin;
+  const noStore = { "cache-control": "no-store", "access-control-allow-origin": "*" };
+  const j = (body, status = 200, headers = {}) => Response.json(body, { status, headers: { ...noStore, ...headers } });
+  const oauthError = (error, description, status = 400) => j({ error, error_description: description }, status);
+  if (request.method === "OPTIONS") return new Response(null, { headers: { ...noStore, "access-control-allow-methods": "GET, POST, OPTIONS", "access-control-allow-headers": "authorization, content-type, mcp-protocol-version, mcp-session-id" } });
+
+  if (url.pathname.startsWith("/.well-known/oauth-protected-resource")) {
+    return j({ resource: origin + "/mcp", authorization_servers: [origin], scopes_supported: ["jarvis"], bearer_methods_supported: ["header"] });
+  }
+  if (url.pathname.startsWith("/.well-known/oauth-authorization-server")) {
+    return j({
+      issuer: origin,
+      authorization_endpoint: origin + "/mcp-oauth/authorize",
+      token_endpoint: origin + "/mcp-oauth/token",
+      registration_endpoint: origin + "/mcp-oauth/register",
+      response_types_supported: ["code"],
+      grant_types_supported: ["authorization_code", "refresh_token"],
+      code_challenge_methods_supported: ["S256"],
+      token_endpoint_auth_methods_supported: ["none"],
+      scopes_supported: ["jarvis"],
+    });
+  }
+
+  if (url.pathname === "/mcp-oauth/register" && request.method === "POST") {
+    let req; try { req = await request.json(); } catch { return oauthError("invalid_client_metadata", "Expected JSON"); }
+    const uris = Array.isArray(req.redirect_uris) ? req.redirect_uris.map(String) : [];
+    if (!uris.length || !uris.every((u) => MCP_CALLBACKS.test(u))) return oauthError("invalid_redirect_uri", "Only Claude can connect to Jarvis.");
+    const client_id = "claude-" + randomToken().slice(0, 22);
+    await env.CONFIG.put("mcpc:" + client_id, JSON.stringify({ redirect_uris: uris, name: String(req.client_name || "Claude").slice(0, 60) }), { expirationTtl: 365 * 86400 });
+    return j({ client_id, redirect_uris: uris, client_name: req.client_name || "Claude", token_endpoint_auth_method: "none", grant_types: ["authorization_code", "refresh_token"], response_types: ["code"] }, 201);
+  }
+
+  if (url.pathname === "/mcp-oauth/authorize") {
+    const q = request.method === "POST" ? new URLSearchParams(await request.text()) : url.searchParams;
+    const client_id = q.get("client_id") || "", redirect_uri = q.get("redirect_uri") || "", state = q.get("state") || "";
+    const challenge = q.get("code_challenge") || "", method = q.get("code_challenge_method") || "";
+    const client = client_id ? await env.CONFIG.get("mcpc:" + client_id, "json") : null;
+    if (!client || !client.redirect_uris.includes(redirect_uri)) return infoPage("Jarvis", "<p>This sign-in link isn't valid. Start again from Claude's connector settings.</p>");
+    if (!challenge || method !== "S256") return infoPage("Jarvis", "<p>Claude didn't send a secure sign-in request. Start again from Claude.</p>");
+    const page = (msg = "") => new Response(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connect Claude to Jarvis</title>
+<style>body{background:#060d14;color:#e3f4fb;font:17px/1.5 system-ui,sans-serif;max-width:420px;margin:48px auto;padding:0 20px}h1{color:#46d7ff;font-weight:400;letter-spacing:.15em;font-size:20px}input,button{width:100%;box-sizing:border-box;font-size:22px;padding:14px;border-radius:14px;margin-top:14px}input{background:#0c1822;color:#e3f4fb;border:1px solid #46d7ff55;letter-spacing:.3em;text-align:center}button{background:#46d7ff;color:#060d14;border:0}p.e{color:#ffb347}</style>
+<h1>J.A.R.V.I.S</h1><p>Claude wants to use Jarvis: trains, weather, your stored schedule, briefing, Grab links and travel prices.</p><p>Send <b>/connect</b> to Jarvis in Telegram and type the 6 digit code.</p>${msg ? `<p class="e">${esc(msg)}</p>` : ""}
+<form method="post"><input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" autofocus>
+${[...q.entries()].filter(([k]) => k !== "code").map(([k, v]) => `<input type="hidden" name="${esc(k)}" value="${esc(v)}">`).join("")}
+<button>Allow Claude</button></form>`, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-frame-options": "DENY", "content-security-policy": "frame-ancestors 'none'" } });
+    if (request.method !== "POST") return page();
+    const pending = await env.CONFIG.get("mcp_link_code", "json");
+    if (!pending) return page("No code waiting. Send /connect to Jarvis in Telegram first.");
+    if (!(await sameText(String(q.get("code") || "").trim(), pending.code))) {
+      if (pending.tries + 1 >= 5) await env.CONFIG.delete("mcp_link_code");
+      else await env.CONFIG.put("mcp_link_code", JSON.stringify({ ...pending, tries: pending.tries + 1 }), { expirationTtl: 600 });
+      return page("Wrong code. Check Telegram and try again.");
+    }
+    await env.CONFIG.delete("mcp_link_code");
+    const code = randomToken();
+    await env.CONFIG.put("mcpcode:" + (await sha(code)), JSON.stringify({ client_id, redirect_uri, challenge }), { expirationTtl: 300 });
+    const back = new URL(redirect_uri);
+    back.searchParams.set("code", code);
+    if (state) back.searchParams.set("state", state);
+    const config = (await env.CONFIG.get("config", "json")) || {};
+    const cfg = { ...env, ...config };
+    const note = reply(cfg, cfg.TELEGRAM_CHAT_ID, "Claude is now connected to Jarvis. If this wasn't you, send /connect off.");
+    await telegram(cfg, note.method, note).catch(() => {});
+    return Response.redirect(back.toString(), 302);
+  }
+
+  if (url.pathname === "/mcp-oauth/token" && request.method === "POST") {
+    const type = request.headers.get("content-type") || "";
+    const q = type.includes("json") ? new URLSearchParams(Object.entries(await request.json().catch(() => ({})))) : new URLSearchParams(await request.text());
+    const grant = q.get("grant_type");
+    if (grant === "authorization_code") {
+      const key = "mcpcode:" + (await sha(q.get("code") || ""));
+      const rec = await env.CONFIG.get(key, "json");
+      if (!rec) return oauthError("invalid_grant", "Code expired or used");
+      await env.CONFIG.delete(key);
+      if (rec.client_id !== q.get("client_id") || rec.redirect_uri !== q.get("redirect_uri")) return oauthError("invalid_grant", "Client mismatch");
+      const verifier = q.get("code_verifier") || "";
+      if (b64urlBytes(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier))) !== rec.challenge) return oauthError("invalid_grant", "PKCE check failed");
+      return j(await issueTokens(env, rec.client_id));
+    }
+    if (grant === "refresh_token") {
+      const key = "mcpref:" + (await sha(q.get("refresh_token") || ""));
+      const rec = await env.CONFIG.get(key, "json");
+      const gen = (await env.CONFIG.get("mcp_gen")) || "0";
+      if (!rec || rec.gen !== gen || (q.get("client_id") && q.get("client_id") !== rec.client_id)) return oauthError("invalid_grant", "Refresh token not valid");
+      await env.CONFIG.delete(key); // rotate
+      return j(await issueTokens(env, rec.client_id));
+    }
+    return oauthError("unsupported_grant_type", "Use authorization_code or refresh_token");
+  }
+
+  if (url.pathname !== "/mcp") return new Response("not found", { status: 404 });
+  const challengeHeader = { "www-authenticate": `Bearer resource_metadata="${origin}/.well-known/oauth-protected-resource"` };
+  const bearer = (request.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+  const tok = bearer ? await env.CONFIG.get("mcptok:" + (await sha(bearer)), "json") : null;
+  const gen = (await env.CONFIG.get("mcp_gen")) || "0";
+  if (!tok || tok.gen !== gen) return j({ error: "invalid_token" }, 401, challengeHeader);
+  if (request.method !== "POST") return new Response(null, { status: 405, headers: { allow: "POST" } });
+
+  let msg; try { msg = await request.json(); } catch { return j({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400); }
+  const config = (await env.CONFIG.get("config", "json")) || {};
+  const cfg = { ...env, ...config };
+  const handle = async (m) => {
+    const ok = (result) => ({ jsonrpc: "2.0", id: m.id, result });
+    if (m.id === undefined || m.id === null) return null; // notifications need no answer
+    if (m.method === "initialize") {
+      return ok({
+        protocolVersion: m.params?.protocolVersion || "2025-06-18",
+        capabilities: { tools: {} },
+        serverInfo: { name: "jarvis", title: "Jarvis", version: "1.0.0" },
+        instructions: "Raj's personal Jarvis in Kuala Lumpur (Malaysia time, UTC+8). Use it for MRT Kajang Line train times, KL weather, his stored work and kids' schedule (get_calendar), his morning briefing, Grab ride and GrabFood links he confirms in the Grab app, hotel and flight prices, and his Shopee or Lazada orders. Use Claude's own Gmail and Google Calendar connectors for email and calendar changes.",
+      });
+    }
+    if (m.method === "ping") return ok({});
+    if (m.method === "tools/list") {
+      return ok({ tools: TOOLS.filter((t) => MCP_TOOLS.includes(t.name)).map((t) => ({
+        name: t.name,
+        description: t.description.replace(/ Ends the turn\.?/, ""),
+        inputSchema: { type: "object", properties: {}, ...jsonSchema(t.parameters || {}) },
+        annotations: { readOnlyHint: !["save_schedule"].includes(t.name), openWorldHint: true },
+      })) });
+    }
+    if (m.method === "tools/call") {
+      const name = m.params?.name, args = m.params?.arguments || {};
+      if (!MCP_TOOLS.includes(name)) return { jsonrpc: "2.0", id: m.id, error: { code: -32602, message: "Unknown tool" } };
+      let result;
+      try {
+        result = await mcpRunTool(cfg, name, args, origin);
+      } catch (err) {
+        console.error(err);
+        result = { error: "Jarvis couldn't do that: " + String(err.message).slice(0, 120) };
+      }
+      return ok({ content: [{ type: "text", text: typeof result === "string" ? result : JSON.stringify(result, null, 1).slice(0, 60000) }], isError: Boolean(result?.error) });
+    }
+    return { jsonrpc: "2.0", id: m.id, error: { code: -32601, message: "Method not found" } };
+  };
+  if (Array.isArray(msg)) {
+    const out = (await Promise.all(msg.map(handle))).filter(Boolean);
+    return out.length ? j(out) : new Response(null, { status: 202, headers: noStore });
+  }
+  const out = await handle(msg);
+  return out ? j(out) : new Response(null, { status: 202, headers: noStore });
+}
+
+async function mcpRunTool(env, name, args, origin) {
+  const places = savedPlaces(env);
+  if (name === "prepare_ride" || name === "prepare_food") {
+    let plan;
+    if (name === "prepare_food") plan = { intent: "food", query: String(args.food_query || ""), note: args.note };
+    else {
+      const dropoff = await resolvePlace(args.dropoff, places);
+      if (!dropoff) return { error: `Couldn't find ${args.dropoff} on the map. Try a fuller name.` };
+      const pickup = args.pickup ? await resolvePlace(args.pickup, places) : null;
+      if (args.pickup && !pickup) return { error: `Couldn't find the pickup ${args.pickup}.` };
+      plan = { intent: "ride", pickup, dropoff, ride_type: args.ride_type, when: args.when, note: args.note };
+    }
+    const msg = await sendPlan(env, env.TELEGRAM_CHAT_ID, origin, plan);
+    const links = (msg.reply_markup?.inline_keyboard || []).flat().filter((b) => b.url).map((b) => ({ label: b.text, url: b.url }));
+    return { ready: true, links, note: "Give him the link. He checks the pins or picks a restaurant and confirms in the Grab app; nothing is booked or paid until he does." };
+  }
+  const ui = {};
+  const result = await runTool(env, name, args, places, ui);
+  if (ui.card && result && typeof result === "object") result.summary = ui.card.replace(/<[^>]+>/g, "");
+  return result;
 }
 
 // ---------- The Jarvis phone app ----------
