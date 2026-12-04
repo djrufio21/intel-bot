@@ -438,7 +438,15 @@ async function geminiCall(env, body) {
     headers: { "x-goog-api-key": env.GEMINI_API_KEY, "content-type": "application/json" },
     body: JSON.stringify(body),
   });
-  if (!resp.ok) throw new Error(`Gemini ${resp.status}: ${(await resp.text()).slice(0, 300)}`);
+  if (!resp.ok) {
+    const err = (await resp.text()).slice(0, 300);
+    // If this model doesn't take a thinking setting, ask again without it.
+    if (resp.status === 400 && body.generationConfig?.thinkingConfig && /think/i.test(err)) {
+      const { thinkingConfig, ...rest } = body.generationConfig;
+      return geminiCall(env, { ...body, generationConfig: rest });
+    }
+    throw new Error(`Gemini ${resp.status}: ${err}`);
+  }
   const data = await resp.json();
   if (env.CONFIG) {
     const k = geminiKey();
@@ -1469,7 +1477,8 @@ Saved place names: ${Object.keys(places).join(", ") || "none"}.${earlier ? `\n\n
       systemInstruction: { parts: [{ text: system }] },
       contents,
       tools: [{ functionDeclarations: TOOLS }],
-      generationConfig: { maxOutputTokens: text.length > 1500 ? 12000 : 2048 },
+      // Low thinking keeps spoken answers quick; long pastes still get full thought.
+      generationConfig: { maxOutputTokens: text.length > 1500 ? 12000 : 2048, ...(text.length > 1500 ? {} : { thinkingConfig: { thinkingLevel: "low" } }) },
     });
     const content = data.candidates?.[0]?.content;
     const parts = content?.parts || [];
@@ -1619,9 +1628,21 @@ async function handleVoice(msg, env, origin) {
 
 // Speech to text on Workers AI (free daily allowance).
 async function transcribe(env, bytes) {
+  // Whisper large v3 turbo: faster and far better with Malaysian place names.
+  try {
+    let bin = "";
+    for (let i = 0; i < bytes.length; i += 32768) bin += String.fromCharCode(...bytes.subarray(i, i + 32768));
+    const out = await env.AI.run("@cf/openai/whisper-large-v3-turbo", { audio: btoa(bin), language: "en", vad_filter: true });
+    if (out?.text !== undefined) return String(out.text || "").trim();
+  } catch (err) {
+    console.error("turbo transcribe", err);
+  }
   const out = await env.AI.run(env.STT_MODEL, { audio: [...bytes] });
   return String(out?.text || "").trim();
 }
+
+// Whisper "hears" these in silence or background noise. Never act on them.
+const PHANTOM = /^(?:thank you\.?|thanks\.?|thanks for watching!?|thank you for watching!?|you\.?|bye\.?|hmm\.?|\.+|music|\[.*\]|\(.*\))$/i;
 
 // Text to speech. Google's British voice when its key is set and the monthly cap
 // has room; otherwise the free Workers AI voice while today's allowance can spare
@@ -1947,7 +1968,7 @@ async function deviceApi(request, env, url, json) {
     const type = request.headers.get("content-type") || "";
     if (type.startsWith("audio/")) {
       try { text = await transcribe(cfg, new Uint8Array(body)); } catch (err) { console.error(err); }
-      if (!text || text.replace(/[^a-z]/gi, "").length < 2) return json({ heard: "", say: "", silent: true });
+      if (!text || text.replace(/[^a-z]/gi, "").length < 2 || PHANTOM.test(text.trim())) return json({ heard: text, say: "", silent: true });
     } else {
       try { text = String(JSON.parse(new TextDecoder().decode(body)).text || "").trim(); } catch {}
     }

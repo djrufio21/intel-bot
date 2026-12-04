@@ -57,6 +57,26 @@ public class ListenService extends Service {
     private PowerManager.WakeLock wake;
     private TextToSpeech tts;
     private volatile boolean ttsReady;
+    private volatile android.speech.tts.Voice maleVoice;
+
+    /** Google's British male voices, offline ones first. */
+    private android.speech.tts.Voice pickMaleVoice() {
+        try {
+            String[] male = {"gbd", "rjs", "gbb"};
+            android.speech.tts.Voice best = null;
+            for (String m : male) {
+                for (android.speech.tts.Voice v : tts.getVoices()) {
+                    String n = v.getName().toLowerCase(Locale.ROOT);
+                    if (!n.startsWith("en-gb") || !n.contains(m)) continue;
+                    if (!v.isNetworkConnectionRequired()) return v;
+                    if (best == null) best = v;
+                }
+            }
+            return best;
+        } catch (Exception e) {
+            return null;
+        }
+    }
 
     @Override public IBinder onBind(Intent i) { return null; }
 
@@ -67,8 +87,13 @@ public class ListenService extends Service {
         nm.createNotificationChannel(new NotificationChannel("listen", "Listening", NotificationManager.IMPORTANCE_LOW));
         nm.createNotificationChannel(new NotificationChannel("answer", "Answers", NotificationManager.IMPORTANCE_DEFAULT));
         tts = new TextToSpeech(this, s -> {
-            if (s == TextToSpeech.SUCCESS) { tts.setLanguage(new Locale("en", "GB")); ttsReady = true; }
-        });
+            if (s != TextToSpeech.SUCCESS) return;
+            tts.setLanguage(new Locale("en", "GB"));
+            maleVoice = pickMaleVoice();
+            if (maleVoice != null) tts.setVoice(maleVoice);
+            tts.setSpeechRate(1.05f);
+            ttsReady = true;
+        }, "com.google.android.tts");
     }
 
     @Override
@@ -177,7 +202,7 @@ public class ListenService extends Service {
         float speech = Math.max(noise * 3f, 350f);
         List<short[]> got = new ArrayList<>();
         boolean started = false;
-        int quiet = 0;
+        int quiet = 0, loudCount = 1;
         for (int i = 0; i < 160 && !stop; i++) { // 12.8 seconds at most
             if (!readFully(rec, chunk)) continue;
             boolean loud = rms(chunk) > speech;
@@ -189,10 +214,11 @@ public class ListenService extends Service {
                 continue;
             }
             got.add(chunk.clone());
+            if (loud) loudCount++;
             quiet = loud ? 0 : quiet + 1;
-            if (quiet >= 11) break; // about 0.9 s of silence
+            if (quiet >= 9) break; // about 0.7 s of silence
         }
-        if (!started) return null;
+        if (!started || loudCount < 5) return null; // under 0.4 s of speech: a noise, not a request
         return wav(got);
     }
 
@@ -220,7 +246,7 @@ public class ListenService extends Service {
             notifyAnswer(heard, say, link == null ? null : new String[] {label, link});
             setStatus("Speaking…");
             speak(say);
-            return true;
+            return j.optBoolean("waiting"); // only keep listening when Jarvis asked him to confirm
         } catch (Exception e) {
             Log.e(TAG, "answer", e);
             speakLocal("Sorry sir, no connection.");
@@ -230,6 +256,7 @@ public class ListenService extends Service {
 
     private void speak(String say) {
         if (say == null || say.isEmpty()) return;
+        if (ttsReady && maleVoice != null) { speakLocal(say); return; }
         try {
             JarvisApi.Reply v = JarvisApi.voice(say);
             if (v.status == 200 && v.body.length > 0) {
