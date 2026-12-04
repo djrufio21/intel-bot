@@ -20,7 +20,7 @@ binding = "AI"
 # project (free trial credit, then the monthly Google AI Pro credits), capped at
 # GEMINI_DAILY_CALLS a day; past the cap or on any error the free Workers AI model
 # answers. "free" uses only Workers AI. "claude" uses the paid Anthropic API.
-BRAIN = "gemini"
+BRAIN = "free"  # Gemini switched off on purpose (5 Dec 2026): Claude is the main brain now, so Jarvis costs nothing.
 GEMINI_MODEL = "gemini-4-hydrogen"
 GEMINI_DAILY_CALLS = "300"
 AI_MODEL = "claude-haiku-5-5"
