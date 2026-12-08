@@ -1,25 +1,6 @@
 {
- "held": [
-  {
-   "detail": "On Sunday, Microsoft shared mitigations for a critical-severity Exchange Server zero-day flaw exploited in cross-site scripting (XSS) attacks targeting Outlook Web Access (OWA) users. [...]",
-   "icon": "\ud83d\udfe0",
-   "id": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/",
-   "link": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/",
-   "rule": "Zero-day in a major vendor",
-   "source": "BleepingComputer",
-   "title": "Microsoft warns of Exchange Server zero-day exploited in attacks"
-  },
-  {
-   "detail": "Attackers are exploiting a previously unknown vulnerability in Outlook Web Access, the webmail interface of on-premises Microsoft Exchange Server, Microsoft said on Sunday. A specially crafted email can run malicious JavaScript in the\u2026",
-   "icon": "\ud83d\udfe0",
-   "id": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
-   "link": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
-   "rule": "Zero-day in a major vendor",
-   "source": "The Hacker News",
-   "title": "New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available"
-  }
- ],
- "last_morning": "2026-12-07",
+ "held": [],
+ "last_morning": "2026-12-08",
  "seeded": "2026-10-16T10:35:53+00:00",
  "sent": {
   "CVE-2025-42884": "2026-11-21T00:11:10+00:00",
