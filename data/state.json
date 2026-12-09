@@ -33,6 +33,7 @@
   "CVE-2026-145693": "2026-12-08T17:09:22+00:00",
   "CVE-2026-20320": "2026-11-10T23:42:13+00:00",
   "CVE-2026-76466": "2026-11-21T00:11:10+00:00",
+  "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/": "2026-12-09T02:54:01+00:00",
   "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNc2p1S0tVVDE5cm5rVWtrZnZ1Q1JadGlqS1JkczJTQm1Sa2o0ZnR3OHp3OWVkYkhYTUxIUVNPQ1o1MjgtQWM4QmJESlJhVlBDSmgxVUlvcjRSRkoySGRUZUR4MVlTdWRPdjZoQVdfUkR5dUFZZVdzRkZIM0otcXNENDRic0JiOVdKUzF5THdmMTJSYlQzdkxtUnpoQVVjMjBLS2E0VHpROEpTVmRYVUo4UzdKUUwwOXZaV1FuWkYzVTJPOHF5OGltZjl4WHhobUx20gFaQVVfeXFMTl9QbUdlYnRKbnBIYThfa2Y4cmx1emNvQ0N2cWJqZUtRLU1qQ05yQXdKQy1IZDBTa084MjczcnMwSTJBaXdlR2huUGpxTkVWRGdVQVRORHNRMHhR?oc=5": "2026-11-10T18:13:43+00:00",
   "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQQU9qUWxqOWsybGh6dThENTRBUi1Ma0FkbG1XY3pUd20ydTh1Q2NrX0x3LU4wSG93cXk1ZE9jVUY4eXJIeUFzUFJDQ05XVjdHazFBcEtHcDQwbEFMMFFzSVRWWVI1Z3dJUWNzM2dBNTJBeEdTZmdzd09SOWNjVVZzTkVISFByODI4RGstZDgwcXRVSUV4UXE2M1ZYWHJidE1aZlFHZFhleGxyM2xYU0p5bDRkT2EycjF2cUY4V2hENk9OdVhHc0prTUdrbDh5bm9QQ1MtemJnWl9ESVN5ekprQXpn0gHnAUFVX3lxTE1DejJVWEF3OE1jc3dYb0hOMU5fUjRkX3o0anRDeklFNllITkpnbE5ZOTNmQnRfVUtZTkN6bW9hT2RUX2dBeW5SRjhjRV9COFJWclp6Y1V5b0lTUEl5aEpLZFgxazRZR0FvU3BuS3RNa08yNVBHenVkZHFJZ2xwa3VvZ2c3cjV6aWZQZEx5QVFGeE93bGZqakFRYmViX2tNUmN2Q09nVm1XMmRBclpLZVAtYlltelpDSks4cFRFd2NTNzYwYlFnSjRUdFZ3bkRuOUFyQWdPM2kyc1MxWlROcFhZWTBzZ3BFTQ?oc=5": "2026-11-14T10:53:58+00:00",
   "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNcmFRU3JpeTlUbzFCVnZLZDlxOE01UzdnNXZYWElHZ3NYVDk3V0dWT3l1QjdyZ05kR2tGNzVkTHNZbTQxeW1jaDgyV1BpdkI5S1hCTTVObGFLcnVvM0k3SmxKbzZSQ0ZSRzRMcHRrUmZxdFhIRXNvRWhFZnU4VW8yQ1Y0VlR0amRMSEdUdC1qTzQ2amMtWUFvMWUwemRiZmQtRTBObS1zdEVJMGRDMzl5emthZ2VaSHRmWk9HWVRvbm1aNmxsa3Q5U0FRaE44SlNyVzlzWFlQdHZpejNiMWtBWWRRQTlfdw?oc=5": "2026-11-11T07:04:27+00:00",
@@ -55,7 +56,6 @@
   "https://news.google.com/rss/articles/CBMiggFBVV95cUxOM09lV3JwX3NsaFE1Uy1zRFp2QU80MkxCWVZsd0dfWEo3WjJNWWJPZTBQbWhiZzFHTm9LUjVaWVRITjkzMDNZZlVQN3REVmwyd2M4T2tRN0JZam1BRVVDVVlkTEFwYmlZNENQdzdnUEU5Y3B1WWc2cXZnanVXbkVwcTNR?oc=5": "2026-11-21T21:07:32+00:00",
   "https://news.google.com/rss/articles/CBMihgFBVV95cUxQSVRUVnlPS1BpRHRBUmdhMVRGemVVTExsWWhlMlp6cGtBbF92dURxeVl4NENlU2ltQnNoSms1RUR5UHNYVGFiMWJiSkpycFQ4eVZlaUJXU3lhQTN3UWZURXNYNkdLSFFlbDZrclRlSEl3OUljczdXSW5CUkZmeFFiNjRJWE1SZ9IBiwFBVV95cUxOaHFXVl9jUG5DWTNPUWZDaVAybnM5N0xJWU9zazc1ajZFVHZ4TzV2TF9xUU1sODNNZ1JZRjdaTm1FdS03UW81WC1KSnhuc1p4VW1wcEZoTHBZdXVia0RMSmtCMlR4RFQ0S2dNd2lyS0R0ZF9WTl80NG1hRlFmdW1BdWl1UUNnS3gxVWpv?oc=5": "2026-12-03T13:49:28+00:00",
   "https://news.google.com/rss/articles/CBMijgFBVV95cUxPWmdFOGdvTEpEc1haeldWSWN1MVJUZDVSQzVVMk03QXQ1RG84ODNpMFJucHdKY2tfbXpnOTREZlI4VUJES1llbmZsUmwwQVV6eGNNbmdjRXRmM0N5Q2o0SVNtWkFQdmtfSU5nRE16Q1BKOHlhRFRHZll4MklQM2lCRFMxb0JqSzlwLWhsMjVB?oc=5": "2026-11-11T15:36:25+00:00",
-  "https://news.google.com/rss/articles/CBMijwFBVV95cUxQWTZFVlo0RTI5cUhZQXJGcTNiYzZYZ2ZjT1NMb3p1eVI0Wll6ejVkQXVKZzlSREhYOS0xd3FITG1BM1VlQ0pMTTNQNFZxeGpvRjU4ZlM5ZWZZWWF4b3dnWmxnUFJ5cHp4dHotVDVjT001MjV4eW5hbE5oTE5CQ3p3bkNMUmdLSXFRQ0VZMW15QQ?oc=5": "2026-11-08T17:14:14+00:00",
   "https://news.google.com/rss/articles/CBMikAFBVV95cUxQQmNscktSV0JsbDlMS3o2T0VlSVJ0aXVHVExpclNPbzRVeDBmQVJGMDhSM2lUZjczR2FSSXZvemN0akRybjRYQThPVEwxa1RwQ2VfUVl1TFBteWx0OTlkcjl1ZDlpNWxqRDVLSF9YNXNZX0dPTFJzTHUybXc3aE50ZEpqd19ieTJGdEpZNElwdHM?oc=5": "2026-11-26T00:39:24+00:00",
   "https://news.google.com/rss/articles/CBMilAFBVV95cUxNN3ptSjFiRGFvbXhCNlVXd0huRUVqRmFndzRocmVDRVF4RENUTmp0eU9OOVRtM1ZlT1ZodkR6RUVQTk55eS1ZWGRzbW9RbmNsNkVTOFg0dk1RM0R6blI5NkkxaW1nWTduaWpiOTRVZHdyakVDQnRPVHo3bDhEb1BEcXQyQ3BVYjRKd0twUlhMc3FsTXZk?oc=5": "2026-11-18T10:42:00+00:00",
   "https://news.google.com/rss/articles/CBMilAFBVV95cUxNR21USW4zdUI0amw4S0FaYmV0cXNubi1PR0hEdEs5ajBwanp5djItYUVaVlJHX2Zuby11N1B0MUt5LUdmWXgxb05KYUtPYWlPZEZvREN6UHBBU3NISXEzTWxfXzBYUmxaVDFTUEUxS3dvRTBKWnFRdC1semUwR2RLa2NBU0lpLVNKdTFmVDhpa0hBMlI20gGUAUFVX3lxTE1HbVRJbjN1QjRqbDhLQVpiZXRxc25uLU9HSER0SzlqMHBqenl2Mi1hRVpWUkdfZm5vLXU3UHQxS3ktR2ZZeDFvTkphS09haU9kRm9EQ3pQcEFTc0hJcTNNbF9fMFhSbFpUMVNQRTFLd29FMEpacVF0LWx6ZTBHZEtrY0FTSWktU0p1MWZUOGlrSEEyUjY?oc=5": "2026-11-30T23:40:04+00:00",
@@ -84,8 +84,10 @@
   "https://www.bleepingcomputer.com/news/security/vmware-patches-vcenter-zero-day-exploited-in-attacks-since-september/": "2026-11-20T09:09:29+00:00",
   "https://www.darkreading.com/cyberattacks-data-breaches/china-armory-castle-vmware-vcenter-zero-day": "2026-11-21T07:40:23+00:00",
   "https://www.darkreading.com/vulnerabilities-threats/attackers-critical-microsoft-exchange-zero-day": "2026-12-08T05:25:23+00:00",
+  "https://www.darkreading.com/vulnerabilities-threats/microsoft-2026-1300-patch-tuesday-fixes": "2026-12-09T02:54:01+00:00",
   "https://www.darkreading.com/vulnerabilities-threats/november-patch-tuesday-cornucopia-cves": "2026-11-10T23:42:13+00:00",
   "https://www.securityweek.com/exploited-outlook-zero-day-among-1094-flaws-patched-by-microsoft/": "2026-11-10T23:42:13+00:00",
+  "https://www.securityweek.com/microsofts-december-patches-fix-1300-flaws-but-not-the-exchange-zero-day/": "2026-12-09T02:54:01+00:00",
   "https://www.securityweek.com/newly-patched-vmware-vcenter-flaw-exploited-as-zero-day-by-chinese-apt/": "2026-11-20T00:55:13+00:00"
  }
 }
