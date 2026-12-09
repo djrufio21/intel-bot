@@ -1,25 +1,6 @@
 {
- "held": [
-  {
-   "detail": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability",
-   "icon": "\ud83d\udd34",
-   "id": "CVE-2026-145693",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693",
-   "rule": "Exploited flaw in a major vendor",
-   "source": "CISA KEV",
-   "title": "CVE-2026-145693: Microsoft Exchange Server"
-  },
-  {
-   "detail": "",
-   "icon": "\ud83d\udfe0",
-   "id": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNcnZubV9TV2l0QjNwc1FWbW9EaXZDTHdQN2hidldFTzQ5NUJXZWh3VjZHWkQ2TFh0aUtoeVBROURuWC1BdlpPQ3hFc0FJb0RzTnM1MmR1eDVfRVNUQnFaTkhESmVKbVpnZWtUeTBfanc1MXFWb1dhYS1mWXZfSGxYUktXZVdnbnNJSmpTQ3FkZHpmMEpUZzlpQQ?oc=5",
-   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNcnZubV9TV2l0QjNwc1FWbW9EaXZDTHdQN2hidldFTzQ5NUJXZWh3VjZHWkQ2TFh0aUtoeVBROURuWC1BdlpPQ3hFc0FJb0RzTnM1MmR1eDVfRVNUQnFaTkhESmVKbVpnZWtUeTBfanc1MXFWb1dhYS1mWXZfSGxYUktXZVdnbnNJSmpTQ3FkZHpmMEpUZzlpQQ?oc=5",
-   "rule": "Attack on an APAC telco or bank",
-   "source": "Vietnam.vn",
-   "title": "South Korea's financial sector continues to be rocked by data leaks."
-  }
- ],
- "last_morning": "2026-12-08",
+ "held": [],
+ "last_morning": "2026-12-09",
  "seeded": "2026-10-16T10:35:53+00:00",
  "sent": {
   "CVE-2025-42884": "2026-11-21T00:11:10+00:00",
