@@ -1,34 +1,6 @@
 {
- "held": [
-  {
-   "detail": "Threat actors hit three Asian financial centers within days, prompting regulators to urge banks and consumers to shore up security.",
-   "icon": "\ud83d\udfe0",
-   "id": "https://www.darkreading.com/cyberattacks-data-breaches/south-korea-singapore-hong-kong-scramble-financial-breaches",
-   "link": "https://www.darkreading.com/cyberattacks-data-breaches/south-korea-singapore-hong-kong-scramble-financial-breaches",
-   "rule": "Attack on an APAC telco or bank",
-   "source": "Dark Reading",
-   "title": "South Korea, Singapore, Hong Kong Scramble Following Financial Breaches"
-  },
-  {
-   "detail": "",
-   "icon": "\ud83d\udfe0",
-   "id": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPeUtYLUUxajZRWmZYSlRRcHUyd0tXbXpTUEQwSFJFc2FjRVFWZUdBd1NsNmNYYVhjQWxfQ2YyT3A4d3JKNUowd2lGUHhXNTM1ODZ1ZHF0UW9QQS1jUnpzZzZJUjliV0dWd3FXNXMyREtvNTJaWi1TckV3bWIzTkdzU0lSMmt4ajk5UUVZekdMVF9GZmtjeVQ4cFBtMUdxR3JYMm9uSVlyZU1sS2hhMEVxTWJLS0pOZUlKdXJ6YVlQRFpsRXZaaXplMXpRdw?oc=5",
-   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPeUtYLUUxajZRWmZYSlRRcHUyd0tXbXpTUEQwSFJFc2FjRVFWZUdBd1NsNmNYYVhjQWxfQ2YyT3A4d3JKNUowd2lGUHhXNTM1ODZ1ZHF0UW9QQS1jUnpzZzZJUjliV0dWd3FXNXMyREtvNTJaWi1TckV3bWIzTkdzU0lSMmt4ajk5UUVZekdMVF9GZmtjeVQ4cFBtMUdxR3JYMm9uSVlyZU1sS2hhMEVxTWJLS0pOZUlKdXJ6YVlQRFpsRXZaaXplMXpRdw?oc=5",
-   "rule": "Attack on an APAC telco or bank",
-   "source": "Reuters",
-   "title": "National Australia Bank says cyberattack disrupts banking services"
-  },
-  {
-   "detail": "",
-   "icon": "\ud83d\udfe0",
-   "id": "https://news.google.com/rss/articles/CBMidkFVX3lxTE42MGlTVUd4V3NSY0ZBWmlidGJJYUdQaW9KV3EybFNGeDdEdEt5eGdUTnZJY2xNNXc0bmtTWE9sOU5QR0FWZWluV09DdUtGRkxTbjdPZWVnaXF5X2FGNzFYNS11OVJzanhOSzlmVTUtZTA0Wm1wbHc?oc=5",
-   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE42MGlTVUd4V3NSY0ZBWmlidGJJYUdQaW9KV3EybFNGeDdEdEt5eGdUTnZJY2xNNXc0bmtTWE9sOU5QR0FWZWluV09DdUtGRkxTbjdPZWVnaXF5X2FGNzFYNS11OVJzanhOSzlmVTUtZTA0Wm1wbHc?oc=5",
-   "rule": "Attack on an APAC telco or bank",
-   "source": "finance.biggo.com",
-   "title": "South Korea's FSS Faces Security Staffing Crunch as Hackers Hit Financial Sector; Weighs Reorganization"
-  }
- ],
- "last_morning": "2026-12-09",
+ "held": [],
+ "last_morning": "2026-12-10",
  "seeded": "2026-10-16T10:35:53+00:00",
  "sent": {
   "CVE-2025-42884": "2026-11-21T00:11:10+00:00",
@@ -89,7 +61,6 @@
   "https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html": "2026-12-08T05:25:23+00:00",
   "https://www.bleepingcomputer.com/news/microsoft/microsoft-november-2026-patch-tuesday-fixes-1-235-flaws-outlook-zero-day/": "2026-11-11T07:04:27+00:00",
   "https://www.bleepingcomputer.com/news/security/check-point-patches-zero-day-that-lets-hackers-get-root-access/": "2026-11-13T22:50:47+00:00",
-  "https://www.bleepingcomputer.com/news/security/google-patches-eighth-chrome-zero-day-exploited-in-attacks-this-year/": "2026-11-10T10:21:30+00:00",
   "https://www.bleepingcomputer.com/news/security/hackers-steal-data-of-16-million-sbc-medical-group-customers/": "2026-11-20T09:09:29+00:00",
   "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/": "2026-12-07T16:13:36+00:00",
   "https://www.bleepingcomputer.com/news/security/remus-malware-steals-gmail-messages-via-fake-google-sheets-extension/": "2026-11-27T02:23:30+00:00",
