@@ -1,10 +1,58 @@
 {
- "held": [],
+ "held": [
+  {
+   "detail": "Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability",
+   "icon": "\ud83d\udd34",
+   "id": "CVE-2026-147577",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577",
+   "rule": "Exploited flaw in a major vendor",
+   "source": "CISA KEV",
+   "title": "CVE-2026-147577: Fortinet FortiAnalyzer and FortiManager"
+  },
+  {
+   "detail": "Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability",
+   "icon": "\ud83d\udd34",
+   "id": "CVE-2026-0342",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-0342",
+   "rule": "Exploited flaw in a major vendor",
+   "source": "CISA KEV",
+   "title": "CVE-2026-0342: Palo Alto Networks PAN-OS"
+  },
+  {
+   "detail": "Microsoft Windows Improper Resolution of Path Equivalence Vulnerability",
+   "icon": "\ud83d\udd34",
+   "id": "CVE-2026-105519",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-105519",
+   "rule": "Exploited flaw in a major vendor",
+   "source": "CISA KEV",
+   "title": "CVE-2026-105519: Microsoft Windows"
+  },
+  {
+   "detail": "F5 Networks warned customers to patch vulnerabilities in BIG-IP APM, AI Guardrails, and AI Red Team that have been exploited in zero-day attacks. [...]",
+   "icon": "\ud83d\udfe0",
+   "id": "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/",
+   "link": "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/",
+   "rule": "Zero-day in a major vendor",
+   "source": "BleepingComputer",
+   "title": "F5 warns of BIG-IP APM, AI security zero-days exploited in attacks"
+  },
+  {
+   "detail": "A security flaw impacting Microsoft SharePoint Server was exploited as a zero-day by a suspected China-nexus cyber espionage cluster dubbed Plume Castle (formerly UNC6851) two months before it was patched by Microsoft. That's according to\u2026",
+   "icon": "\ud83d\udfe0",
+   "id": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html",
+   "link": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html",
+   "rule": "Zero-day in a major vendor",
+   "source": "The Hacker News",
+   "title": "SharePoint 0-Day Exploited 2 Months Pre-Patch, NetScaler Hit With Firmware-Resistant Bootkit"
+  }
+ ],
  "last_morning": "2026-12-11",
  "seeded": "2026-10-16T10:35:53+00:00",
  "sent": {
   "CVE-2025-42884": "2026-11-21T00:11:10+00:00",
+  "CVE-2026-0342": "2026-12-11T15:47:22+00:00",
   "CVE-2026-103406": "2026-11-26T08:54:02+00:00",
+  "CVE-2026-105519": "2026-12-11T15:47:22+00:00",
   "CVE-2026-123039": "2026-11-14T03:31:57+00:00",
   "CVE-2026-123890": "2026-11-21T00:11:10+00:00",
   "CVE-2026-131530": "2026-12-11T00:37:50+00:00",
@@ -13,6 +61,7 @@
   "CVE-2026-144435": "2026-12-11T00:37:50+00:00",
   "CVE-2026-145693": "2026-12-08T17:09:22+00:00",
   "CVE-2026-145717": "2026-12-11T00:37:50+00:00",
+  "CVE-2026-147577": "2026-12-11T15:47:22+00:00",
   "CVE-2026-52910": "2026-12-11T00:37:50+00:00",
   "CVE-2026-76466": "2026-11-21T00:11:10+00:00",
   "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/": "2026-12-09T02:54:01+00:00",
@@ -32,11 +81,9 @@
   "https://news.google.com/rss/articles/CBMidkFVX3lxTE9IbXJhUS15RXV0UXFLZEhVOWY4am85WmNwNjlSSmdDaWhOazZSUF9BR0hXYXBrQkVCdVQyakVPZ3BmSndrcTZFcUZCbmdia1BCQWtDM0ZHMk1QZW9Ld25HcThJNi1tS2RsQjNJbkRya1paRDFudWc?oc=5": "2026-11-22T22:46:12+00:00",
   "https://news.google.com/rss/articles/CBMidkFVX3lxTE9jbFBkbWFXWUdpN0xCS0FMSHdUZV84aVNEOWN5amFJdXFDM2ttTUdfaUlodHVjQlBvVHFxdm1ESjNWMEQ5aXlCVlZLRVM3aXFSZGVCTlB6TkowQzNqbVFwNlI2WWtaak9rZnFXZGZBcktRTGlCLVE?oc=5": "2026-11-18T10:42:00+00:00",
   "https://news.google.com/rss/articles/CBMidkFVX3lxTFBwQnlfakdHWEFqanV0cHBjdnFURUcwUVA1bnNGbXNXNldTcGh5QzVtd0o1Zk5oT0tjVDZLbW4wckVjWHZTdmdicDc4Qm5WT3ZGNTBpc0tPcXkwTGgxRWotSkMwNUYzQ1pCRVV3N0tNX1NYV0JpY3c?oc=5": "2026-11-26T00:39:24+00:00",
-  "https://news.google.com/rss/articles/CBMiekFVX3lxTE40TzdIRUVhX3dnWW0wZmJkMWFsaEZ1MFJsMTNnN21qSUk1UUMtd2l0d1l5akt1LUI3QU1kZnJvSkJRVlhyX2xtVy15bktYX29vWVAyZ2ROMzRoUzhSakRuSGwxMF9hWWdzeVpteDhKZXJrRmNlVHRLcndR?oc=5": "2026-11-11T15:36:25+00:00",
   "https://news.google.com/rss/articles/CBMigAFBVV95cUxPeEFDNDdSbXZ3cDhIYmZOeVduYVFMbUs5bTBGV3FQNy0yR3hzdzJJY3o1SEhSX2cwYnk4RnhmRDlaNTFrX1oxd0s3emdUcEFSLTdVUEtlZEl1dVJqNlNWMVlJYUhVSDNRZEgzMkJ3MXBwdU9KcUlRTm5oUkd6WENTedIBlAFBVV95cUxQSW13SGcxOGtVeTliZERmTURwSjE4anFMWW5fQXFXS2RLMkVlb1dIdXp4ajF0MlJOVnFkdXpYcWhKSzFSZEdyaWYxSUtuMl9FVWQybGpQWFJkRjNidnBIUDhmd3BiSDNFNGg3Wmd1dFdWUXZvemlxNmp4dE9IQjVkMjZTU0piRHhFVE1NVnpWVmt1aWt4?oc=5": "2026-11-23T15:19:50+00:00",
   "https://news.google.com/rss/articles/CBMiggFBVV95cUxOM09lV3JwX3NsaFE1Uy1zRFp2QU80MkxCWVZsd0dfWEo3WjJNWWJPZTBQbWhiZzFHTm9LUjVaWVRITjkzMDNZZlVQN3REVmwyd2M4T2tRN0JZam1BRVVDVVlkTEFwYmlZNENQdzdnUEU5Y3B1WWc2cXZnanVXbkVwcTNR?oc=5": "2026-11-21T21:07:32+00:00",
   "https://news.google.com/rss/articles/CBMihgFBVV95cUxQSVRUVnlPS1BpRHRBUmdhMVRGemVVTExsWWhlMlp6cGtBbF92dURxeVl4NENlU2ltQnNoSms1RUR5UHNYVGFiMWJiSkpycFQ4eVZlaUJXU3lhQTN3UWZURXNYNkdLSFFlbDZrclRlSEl3OUljczdXSW5CUkZmeFFiNjRJWE1SZ9IBiwFBVV95cUxOaHFXVl9jUG5DWTNPUWZDaVAybnM5N0xJWU9zazc1ajZFVHZ4TzV2TF9xUU1sODNNZ1JZRjdaTm1FdS03UW81WC1KSnhuc1p4VW1wcEZoTHBZdXVia0RMSmtCMlR4RFQ0S2dNd2lyS0R0ZF9WTl80NG1hRlFmdW1BdWl1UUNnS3gxVWpv?oc=5": "2026-12-03T13:49:28+00:00",
-  "https://news.google.com/rss/articles/CBMijgFBVV95cUxPWmdFOGdvTEpEc1haeldWSWN1MVJUZDVSQzVVMk03QXQ1RG84ODNpMFJucHdKY2tfbXpnOTREZlI4VUJES1llbmZsUmwwQVV6eGNNbmdjRXRmM0N5Q2o0SVNtWkFQdmtfSU5nRE16Q1BKOHlhRFRHZll4MklQM2lCRFMxb0JqSzlwLWhsMjVB?oc=5": "2026-11-11T15:36:25+00:00",
   "https://news.google.com/rss/articles/CBMikAFBVV95cUxQQmNscktSV0JsbDlMS3o2T0VlSVJ0aXVHVExpclNPbzRVeDBmQVJGMDhSM2lUZjczR2FSSXZvemN0akRybjRYQThPVEwxa1RwQ2VfUVl1TFBteWx0OTlkcjl1ZDlpNWxqRDVLSF9YNXNZX0dPTFJzTHUybXc3aE50ZEpqd19ieTJGdEpZNElwdHM?oc=5": "2026-11-26T00:39:24+00:00",
   "https://news.google.com/rss/articles/CBMilAFBVV95cUxNN3ptSjFiRGFvbXhCNlVXd0huRUVqRmFndzRocmVDRVF4RENUTmp0eU9OOVRtM1ZlT1ZodkR6RUVQTk55eS1ZWGRzbW9RbmNsNkVTOFg0dk1RM0R6blI5NkkxaW1nWTduaWpiOTRVZHdyakVDQnRPVHo3bDhEb1BEcXQyQ3BVYjRKd0twUlhMc3FsTXZk?oc=5": "2026-11-18T10:42:00+00:00",
   "https://news.google.com/rss/articles/CBMilAFBVV95cUxNR21USW4zdUI0amw4S0FaYmV0cXNubi1PR0hEdEs5ajBwanp5djItYUVaVlJHX2Zuby11N1B0MUt5LUdmWXgxb05KYUtPYWlPZEZvREN6UHBBU3NISXEzTWxfXzBYUmxaVDFTUEUxS3dvRTBKWnFRdC1semUwR2RLa2NBU0lpLVNKdTFmVDhpa0hBMlI20gGUAUFVX3lxTE1HbVRJbjN1QjRqbDhLQVpiZXRxc25uLU9HSER0SzlqMHBqenl2Mi1hRVpWUkdfZm5vLXU3UHQxS3ktR2ZZeDFvTkphS09haU9kRm9EQ3pQcEFTc0hJcTNNbF9fMFhSbFpUMVNQRTFLd29FMEpacVF0LWx6ZTBHZEtrY0FTSWktU0p1MWZUOGlrSEEyUjY?oc=5": "2026-11-30T23:40:04+00:00",
@@ -56,8 +103,10 @@
   "https://thehackernews.com/2026/11/weekly-recap-n-able-0-days-windows-0.html": "2026-11-17T02:35:46+00:00",
   "https://thehackernews.com/2026/11/weekly-recap-vmware-0-day-java4shell.html": "2026-11-24T02:34:02+00:00",
   "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html": "2026-12-07T16:13:36+00:00",
+  "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html": "2026-12-11T15:47:22+00:00",
   "https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html": "2026-12-08T05:25:23+00:00",
   "https://www.bleepingcomputer.com/news/security/check-point-patches-zero-day-that-lets-hackers-get-root-access/": "2026-11-13T22:50:47+00:00",
+  "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/": "2026-12-11T15:47:22+00:00",
   "https://www.bleepingcomputer.com/news/security/hackers-steal-data-of-16-million-sbc-medical-group-customers/": "2026-11-20T09:09:29+00:00",
   "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/": "2026-12-07T16:13:36+00:00",
   "https://www.bleepingcomputer.com/news/security/remus-malware-steals-gmail-messages-via-fake-google-sheets-extension/": "2026-11-27T02:23:30+00:00",
