@@ -1,6 +1,6 @@
 {
  "held": [],
- "last_morning": "2026-12-10",
+ "last_morning": "2026-12-11",
  "seeded": "2026-10-16T10:35:53+00:00",
  "sent": {
   "CVE-2025-42884": "2026-11-21T00:11:10+00:00",
@@ -17,7 +17,6 @@
   "CVE-2026-76466": "2026-11-21T00:11:10+00:00",
   "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/": "2026-12-09T02:54:01+00:00",
   "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQQU9qUWxqOWsybGh6dThENTRBUi1Ma0FkbG1XY3pUd20ydTh1Q2NrX0x3LU4wSG93cXk1ZE9jVUY4eXJIeUFzUFJDQ05XVjdHazFBcEtHcDQwbEFMMFFzSVRWWVI1Z3dJUWNzM2dBNTJBeEdTZmdzd09SOWNjVVZzTkVISFByODI4RGstZDgwcXRVSUV4UXE2M1ZYWHJidE1aZlFHZFhleGxyM2xYU0p5bDRkT2EycjF2cUY4V2hENk9OdVhHc0prTUdrbDh5bm9QQ1MtemJnWl9ESVN5ekprQXpn0gHnAUFVX3lxTE1DejJVWEF3OE1jc3dYb0hOMU5fUjRkX3o0anRDeklFNllITkpnbE5ZOTNmQnRfVUtZTkN6bW9hT2RUX2dBeW5SRjhjRV9COFJWclp6Y1V5b0lTUEl5aEpLZFgxazRZR0FvU3BuS3RNa08yNVBHenVkZHFJZ2xwa3VvZ2c3cjV6aWZQZEx5QVFGeE93bGZqakFRYmViX2tNUmN2Q09nVm1XMmRBclpLZVAtYlltelpDSks4cFRFd2NTNzYwYlFnSjRUdFZ3bkRuOUFyQWdPM2kyc1MxWlROcFhZWTBzZ3BFTQ?oc=5": "2026-11-14T10:53:58+00:00",
-  "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNcmFRU3JpeTlUbzFCVnZLZDlxOE01UzdnNXZYWElHZ3NYVDk3V0dWT3l1QjdyZ05kR2tGNzVkTHNZbTQxeW1jaDgyV1BpdkI5S1hCTTVObGFLcnVvM0k3SmxKbzZSQ0ZSRzRMcHRrUmZxdFhIRXNvRWhFZnU4VW8yQ1Y0VlR0amRMSEdUdC1qTzQ2amMtWUFvMWUwemRiZmQtRTBObS1zdEVJMGRDMzl5emthZ2VaSHRmWk9HWVRvbm1aNmxsa3Q5U0FRaE44SlNyVzlzWFlQdHZpejNiMWtBWWRRQTlfdw?oc=5": "2026-11-11T07:04:27+00:00",
   "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1wQklYbWdMREl0d0RDMGFiTGNkcXFqc21FMEd4M2tmM3Vfc2dPYW45MVpkWE4zTVpBajdTQmE1VVN5aUVGeWZpcUhXdXh1VnFZNkE4ZjJtMA?oc=5": "2026-11-30T23:40:04+00:00",
   "https://news.google.com/rss/articles/CBMiW0FVX3lxTE4xZUgzODBlTjM4ZGQ0aWRMa001UWw1U1ZXY2pPU1ZMSVdvQkc5ZDhoZHRtWjdWbmQxTUNOdHBHTTY1QVBhcEl0cDhFYnJpa3hYbzc2SFJHOTNmUWc?oc=5": "2026-11-27T11:23:43+00:00",
   "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1vYUd4MWoxdThpbnc3dHc1SUJzNlFuOUNDVWhCS0JKU1YxRUNrV1B6U2JfcERSbXc3cWJTc2FBWmRpU2p4TG9JRFgwT0NiUi0ydzRjdVV3cTJRd9IBWkFVX3lxTE1vYUd4MWoxdThpbnc3dHc1SUJzNlFuOUNDVWhCS0JKU1YxRUNrV1B6U2JfcERSbXc3cWJTc2FBWmRpU2p4TG9JRFgwT0NiUi0ydzRjdVV3cTJRdw?oc=5": "2026-11-20T17:59:46+00:00",
@@ -58,7 +57,6 @@
   "https://thehackernews.com/2026/11/weekly-recap-vmware-0-day-java4shell.html": "2026-11-24T02:34:02+00:00",
   "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html": "2026-12-07T16:13:36+00:00",
   "https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html": "2026-12-08T05:25:23+00:00",
-  "https://www.bleepingcomputer.com/news/microsoft/microsoft-november-2026-patch-tuesday-fixes-1-235-flaws-outlook-zero-day/": "2026-11-11T07:04:27+00:00",
   "https://www.bleepingcomputer.com/news/security/check-point-patches-zero-day-that-lets-hackers-get-root-access/": "2026-11-13T22:50:47+00:00",
   "https://www.bleepingcomputer.com/news/security/hackers-steal-data-of-16-million-sbc-medical-group-customers/": "2026-11-20T09:09:29+00:00",
   "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/": "2026-12-07T16:13:36+00:00",
