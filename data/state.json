@@ -1,52 +1,6 @@
 {
- "held": [
-  {
-   "detail": "Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability",
-   "icon": "\ud83d\udd34",
-   "id": "CVE-2026-147577",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577",
-   "rule": "Exploited flaw in a major vendor",
-   "source": "CISA KEV",
-   "title": "CVE-2026-147577: Fortinet FortiAnalyzer and FortiManager"
-  },
-  {
-   "detail": "Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability",
-   "icon": "\ud83d\udd34",
-   "id": "CVE-2026-0342",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-0342",
-   "rule": "Exploited flaw in a major vendor",
-   "source": "CISA KEV",
-   "title": "CVE-2026-0342: Palo Alto Networks PAN-OS"
-  },
-  {
-   "detail": "Microsoft Windows Improper Resolution of Path Equivalence Vulnerability",
-   "icon": "\ud83d\udd34",
-   "id": "CVE-2026-105519",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-105519",
-   "rule": "Exploited flaw in a major vendor",
-   "source": "CISA KEV",
-   "title": "CVE-2026-105519: Microsoft Windows"
-  },
-  {
-   "detail": "F5 Networks warned customers to patch vulnerabilities in BIG-IP APM, AI Guardrails, and AI Red Team that have been exploited in zero-day attacks. [...]",
-   "icon": "\ud83d\udfe0",
-   "id": "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/",
-   "link": "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/",
-   "rule": "Zero-day in a major vendor",
-   "source": "BleepingComputer",
-   "title": "F5 warns of BIG-IP APM, AI security zero-days exploited in attacks"
-  },
-  {
-   "detail": "A security flaw impacting Microsoft SharePoint Server was exploited as a zero-day by a suspected China-nexus cyber espionage cluster dubbed Plume Castle (formerly UNC6851) two months before it was patched by Microsoft. That's according to\u2026",
-   "icon": "\ud83d\udfe0",
-   "id": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html",
-   "link": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html",
-   "rule": "Zero-day in a major vendor",
-   "source": "The Hacker News",
-   "title": "SharePoint 0-Day Exploited 2 Months Pre-Patch, NetScaler Hit With Firmware-Resistant Bootkit"
-  }
- ],
- "last_morning": "2026-12-11",
+ "held": [],
+ "last_morning": "2026-12-12",
  "seeded": "2026-10-16T10:35:53+00:00",
  "sent": {
   "CVE-2025-42884": "2026-11-21T00:11:10+00:00",
