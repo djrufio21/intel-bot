@@ -1,5 +1,24 @@
 {
- "held": [],
+ "held": [
+  {
+   "detail": "Broadcom VMware vCenter Server Improper Authentication Vulnerability",
+   "icon": "\ud83d\udd34",
+   "id": "CVE-2026-123903",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-123903",
+   "rule": "Exploited flaw in a major vendor",
+   "source": "CISA KEV",
+   "title": "CVE-2026-123903: Broadcom VMware vCenter Server"
+  },
+  {
+   "detail": "",
+   "icon": "\ud83d\udfe0",
+   "id": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0xdVJQOHpJdFlZNm1wSUVJUnBLT25GUXJwY2wtTmxWbnIxQUVvaGZiUXp5ZnJKdHZSYmtqOWVWYWlBamM3RTNZYkl4TTR3ZGdNazRjWEQxRnRiTVhVbG5QN2Fxb29fNnczMjVjYU9jVU1IRnhpVVE?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0xdVJQOHpJdFlZNm1wSUVJUnBLT25GUXJwY2wtTmxWbnIxQUVvaGZiUXp5ZnJKdHZSYmtqOWVWYWlBamM3RTNZYkl4TTR3ZGdNazRjWEQxRnRiTVhVbG5QN2Fxb29fNnczMjVjYU9jVU1IRnhpVVE?oc=5",
+   "rule": "Attack on an APAC telco or bank",
+   "source": "BigGo Finance",
+   "title": "South Korea's OK Savings Bank to Give All October Data Breach Customers One Year of Identity Protection, Up to 10 Million Won in Compensation"
+  }
+ ],
  "last_morning": "2026-12-16",
  "seeded": "2026-10-16T10:35:53+00:00",
  "sent": {
@@ -8,6 +27,7 @@
   "CVE-2026-103406": "2026-11-26T08:54:02+00:00",
   "CVE-2026-105519": "2026-12-11T15:47:22+00:00",
   "CVE-2026-123890": "2026-11-21T00:11:10+00:00",
+  "CVE-2026-123903": "2026-12-16T19:07:07+00:00",
   "CVE-2026-131530": "2026-12-11T00:37:50+00:00",
   "CVE-2026-139934": "2026-12-05T08:24:24+00:00",
   "CVE-2026-142748": "2026-12-11T00:37:50+00:00",
@@ -28,6 +48,7 @@
   "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1hTlR5WUZpUDIwTi1FY0hPUy1ublNqdzhhelBkaExWWDV6dUVfdUdrTTZYc1p1RHFuLXpRUEwxRWZ6UFR0cTFCY20xWnNlZmxySVJxY0tSc2ZRSVFIUHVOWkVSWkFtdw?oc=5": "2026-11-24T12:55:05+00:00",
   "https://news.google.com/rss/articles/CBMib0FVX3lxTE9JaVZhb20xdWs1SFNOMG1RbFpiWkRTQjR5LVhleF9OVjczY01Gd3d1bm1YWks5WTU5UDV3QThKVTZLa0RVMlZqYzRnT2FQVzlOSzVrejViUG1ERzVtaGxHbHVDQWxHWGhJYlAyTjhVZw?oc=5": "2026-11-30T23:40:04+00:00",
   "https://news.google.com/rss/articles/CBMidEFVX3lxTE9FSkZiY0U5X011X1dTTUVQbG9WaFp5ZnhhX2ljNjdad0Jvall4LUNEZEk5Vk85LXNPMVByV0RXV1MxLWRJbk10QWstN2gxaGtKOG5xelpZU0xYZkFYZjl5WWd6MHA3RFBKSkZ6T0tXNWNBTDky?oc=5": "2026-11-22T08:48:22+00:00",
+  "https://news.google.com/rss/articles/CBMidkFVX3lxTE0xdVJQOHpJdFlZNm1wSUVJUnBLT25GUXJwY2wtTmxWbnIxQUVvaGZiUXp5ZnJKdHZSYmtqOWVWYWlBamM3RTNZYkl4TTR3ZGdNazRjWEQxRnRiTVhVbG5QN2Fxb29fNnczMjVjYU9jVU1IRnhpVVE?oc=5": "2026-12-16T19:07:07+00:00",
   "https://news.google.com/rss/articles/CBMidkFVX3lxTE42MGlTVUd4V3NSY0ZBWmlidGJJYUdQaW9KV3EybFNGeDdEdEt5eGdUTnZJY2xNNXc0bmtTWE9sOU5QR0FWZWluV09DdUtGRkxTbjdPZWVnaXF5X2FGNzFYNS11OVJzanhOSzlmVTUtZTA0Wm1wbHc?oc=5": "2026-12-09T17:20:04+00:00",
   "https://news.google.com/rss/articles/CBMidkFVX3lxTE55cWpxU1o3TjJhMGlycHV6UnRwSXU5d0JoeTVaajR1emQtQTVvc1pYRnNYWEl1WmlOTWJLaTc3ZnU2YmN0bGNpYTMwV0RlVWQ1WUd6UXhhUHFNampEX3U2a2liNTE1ZjBkeE90Q2t0S3d3UVNfVGc?oc=5": "2026-11-30T10:33:52+00:00",
   "https://news.google.com/rss/articles/CBMidkFVX3lxTE9IbXJhUS15RXV0UXFLZEhVOWY4am85WmNwNjlSSmdDaWhOazZSUF9BR0hXYXBrQkVCdVQyakVPZ3BmSndrcTZFcUZCbmdia1BCQWtDM0ZHMk1QZW9Ld25HcThJNi1tS2RsQjNJbkRya1paRDFudWc?oc=5": "2026-11-22T22:46:12+00:00",
