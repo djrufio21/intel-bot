@@ -1,25 +1,6 @@
 {
- "held": [
-  {
-   "detail": "Broadcom VMware vCenter Server Improper Authentication Vulnerability",
-   "icon": "\ud83d\udd34",
-   "id": "CVE-2026-123903",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-123903",
-   "rule": "Exploited flaw in a major vendor",
-   "source": "CISA KEV",
-   "title": "CVE-2026-123903: Broadcom VMware vCenter Server"
-  },
-  {
-   "detail": "",
-   "icon": "\ud83d\udfe0",
-   "id": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0xdVJQOHpJdFlZNm1wSUVJUnBLT25GUXJwY2wtTmxWbnIxQUVvaGZiUXp5ZnJKdHZSYmtqOWVWYWlBamM3RTNZYkl4TTR3ZGdNazRjWEQxRnRiTVhVbG5QN2Fxb29fNnczMjVjYU9jVU1IRnhpVVE?oc=5",
-   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0xdVJQOHpJdFlZNm1wSUVJUnBLT25GUXJwY2wtTmxWbnIxQUVvaGZiUXp5ZnJKdHZSYmtqOWVWYWlBamM3RTNZYkl4TTR3ZGdNazRjWEQxRnRiTVhVbG5QN2Fxb29fNnczMjVjYU9jVU1IRnhpVVE?oc=5",
-   "rule": "Attack on an APAC telco or bank",
-   "source": "BigGo Finance",
-   "title": "South Korea's OK Savings Bank to Give All October Data Breach Customers One Year of Identity Protection, Up to 10 Million Won in Compensation"
-  }
- ],
- "last_morning": "2026-12-16",
+ "held": [],
+ "last_morning": "2026-12-17",
  "seeded": "2026-10-16T10:35:53+00:00",
  "sent": {
   "CVE-2022-26771": "2026-12-17T01:01:30+00:00",
@@ -79,7 +60,6 @@
   "https://news.google.com/rss/articles/CBMiywFBVV95cUxPeUtYLUUxajZRWmZYSlRRcHUyd0tXbXpTUEQwSFJFc2FjRVFWZUdBd1NsNmNYYVhjQWxfQ2YyT3A4d3JKNUowd2lGUHhXNTM1ODZ1ZHF0UW9QQS1jUnpzZzZJUjliV0dWd3FXNXMyREtvNTJaWi1TckV3bWIzTkdzU0lSMmt4ajk5UUVZekdMVF9GZmtjeVQ4cFBtMUdxR3JYMm9uSVlyZU1sS2hhMEVxTWJLS0pOZUlKdXJ6YVlQRFpsRXZaaXplMXpRdw?oc=5": "2026-12-09T17:20:04+00:00",
   "https://thehackernews.com/2026/11/china-linked-hackers-exploit-critical.html": "2026-11-20T17:59:46+00:00",
   "https://thehackernews.com/2026/11/vmware-vcenter-hit-by-another-critical.html": "2026-11-24T23:15:43+00:00",
-  "https://thehackernews.com/2026/11/weekly-recap-n-able-0-days-windows-0.html": "2026-11-17T02:35:46+00:00",
   "https://thehackernews.com/2026/11/weekly-recap-vmware-0-day-java4shell.html": "2026-11-24T02:34:02+00:00",
   "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html": "2026-12-07T16:13:36+00:00",
   "https://thehackernews.com/2026/12/recap-microsoft-iis-0-day-iphone.html": "2026-12-15T17:01:56+00:00",
