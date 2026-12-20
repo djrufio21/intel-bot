@@ -1,6 +1,6 @@
 {
  "held": [],
- "last_morning": "2026-12-19",
+ "last_morning": "2026-12-20",
  "seeded": "2026-10-16T10:35:53+00:00",
  "sent": {
   "CVE-2022-0342": "2026-12-17T07:44:48+00:00",
@@ -85,7 +85,6 @@
   "https://www.darkreading.com/vulnerabilities-threats/attackers-critical-microsoft-exchange-zero-day": "2026-12-08T05:25:23+00:00",
   "https://www.darkreading.com/vulnerabilities-threats/microsoft-2026-1300-patch-tuesday-fixes": "2026-12-09T02:54:01+00:00",
   "https://www.securityweek.com/australia-post-data-breach-impacts-5-3-million-people/": "2026-12-10T07:06:18+00:00",
-  "https://www.securityweek.com/microsofts-december-patches-fix-1300-flaws-but-not-the-exchange-zero-day/": "2026-12-09T02:54:01+00:00",
-  "https://www.securityweek.com/newly-patched-vmware-vcenter-flaw-exploited-as-zero-day-by-chinese-apt/": "2026-11-20T00:55:13+00:00"
+  "https://www.securityweek.com/microsofts-december-patches-fix-1300-flaws-but-not-the-exchange-zero-day/": "2026-12-09T02:54:01+00:00"
  }
 }
