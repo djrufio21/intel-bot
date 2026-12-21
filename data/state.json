@@ -1,5 +1,42 @@
 {
- "held": [],
+ "held": [
+  {
+   "detail": "",
+   "icon": "\ud83d\udfe0",
+   "id": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5xWmhNRUowQUVJdzl6UzIwdHpWaklqZ0lBVThwOG8zNEtmcW5PTDJjY0MwWFRIYzNPVlcyZTZ1REVZaE1SMUc3VUF3eWtqUXV2b1ZYZw?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5xWmhNRUowQUVJdzl6UzIwdHpWaklqZ0lBVThwOG8zNEtmcW5PTDJjY0MwWFRIYzNPVlcyZTZ1REVZaE1SMUc3VUF3eWtqUXV2b1ZYZw?oc=5",
+   "rule": "Attack on an APAC telco or bank",
+   "source": "bdnews24.com",
+   "title": "How hackers drained the Bank of Maharashtra in India"
+  },
+  {
+   "detail": "",
+   "icon": "\ud83d\udfe0",
+   "id": "https://news.google.com/rss/articles/CBMidkFVX3lxTE11bVNmZHZVMTRXOW52d3hrUlFUX3FCLUlnNW1hRkVKTHZXR1AxZFQyME81czBYTlhmUmNpRE83T3h1eEFSX0JPVy1XSk4xRDZoSlVta0tyTHNta01nUy1HRWFhaFE3UzZpMlIyRTg5WjdrWGR3eWc?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE11bVNmZHZVMTRXOW52d3hrUlFUX3FCLUlnNW1hRkVKTHZXR1AxZFQyME81czBYTlhmUmNpRE83T3h1eEFSX0JPVy1XSk4xRDZoSlVta0tyTHNta01nUy1HRWFhaFE3UzZpMlIyRTg5WjdrWGR3eWc?oc=5",
+   "rule": "Attack on an APAC telco or bank",
+   "source": "BigGo Finance",
+   "title": "South Korea's Woori Bank CEO Apologizes for 14,000-Record Data Breach, Compensation Plan Still Pending"
+  },
+  {
+   "detail": "",
+   "icon": "\ud83d\udfe0",
+   "id": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9NZjRnZE9ZNHdpU1V4TjU3TVJzY3ZlcjAzMFgyYlN2aWttaFkyZXdNSGNDT0VHcDVkUUVBc1ZUd3BvSjFtSWluVHFqY3hhLWZrRnRSclN5X0zSAWZBVV95cUxNdERqOG43OERVQjhWMHNjaWZGVVhWbjFlVW1aZXpPNWJvcWxiWVFDc0dMbTVMbG0xaTBXc3k3N29BNVZvYm13V1ZzckRwMWZDUnVWWXlqQXpkTnVESFZkRzMxMDF3Rnc?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9NZjRnZE9ZNHdpU1V4TjU3TVJzY3ZlcjAzMFgyYlN2aWttaFkyZXdNSGNDT0VHcDVkUUVBc1ZUd3BvSjFtSWluVHFqY3hhLWZrRnRSclN5X0zSAWZBVV95cUxNdERqOG43OERVQjhWMHNjaWZGVVhWbjFlVW1aZXpPNWJvcWxiWVFDc0dMbTVMbG0xaTBXc3k3N29BNVZvYm13V1ZzckRwMWZDUnVWWXlqQXpkTnVESFZkRzMxMDF3Rnc?oc=5",
+   "rule": "Attack on an APAC telco or bank",
+   "source": "Prothom Alo English",
+   "title": "Cyberattacks across countries including France, India and UK; global financial system at risk"
+  },
+  {
+   "detail": "",
+   "icon": "\ud83d\udfe0",
+   "id": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOakJEVFhSMnpBYVhJcldPTHVSRHBjazVta3BoNERiUjV3RjkwTHpEYzlCNUY4YzRlNmFYNlFvaHVDS1B0TW9hVnFIb1dNVWw1ZHVfVWhSZmxxMWFvU2QxTnBqS2ZKeDdRZS05WU1KQS1YR24yc3JaV0pMejdObnBfN0VMWGdyODJFZktNRFpMUmc0cFZEWjZHNmVkcU8zelk?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOakJEVFhSMnpBYVhJcldPTHVSRHBjazVta3BoNERiUjV3RjkwTHpEYzlCNUY4YzRlNmFYNlFvaHVDS1B0TW9hVnFIb1dNVWw1ZHVfVWhSZmxxMWFvU2QxTnBqS2ZKeDdRZS05WU1KQS1YR24yc3JaV0pMejdObnBfN0VMWGdyODJFZktNRFpMUmc0cFZEWjZHNmVkcU8zelk?oc=5",
+   "rule": "Attack on an APAC telco or bank",
+   "source": "The Straits Times",
+   "title": "India cricket board says funds recovered after bank cyberattack"
+  }
+ ],
  "last_morning": "2026-12-21",
  "seeded": "2026-10-16T10:35:53+00:00",
  "sent": {
@@ -34,7 +71,9 @@
   "https://news.google.com/rss/articles/CBMiU0FVX3lxTE0tX01walU1YU04eXpRNFlyTFVQVlpxT0pidnE4Tm5pZlNZeVdPSnA3Zm9JVzdYR0pkU2ozT0FxNkk4aFZYYXpCc0o5eVdBdXNwc0Q0?oc=5": "2026-12-16T08:09:07+00:00",
   "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1UdUJLUGZNUlN6TlozMGZmdXZtbURCcmtYcGVTbkxXUW9mODRldVktQWNPS2IyNjl5cE5fLVZuRDlPRUZZUU43d3FXRUZITFZoYVE?oc=5": "2026-12-16T08:09:07+00:00",
   "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1wQklYbWdMREl0d0RDMGFiTGNkcXFqc21FMEd4M2tmM3Vfc2dPYW45MVpkWE4zTVpBajdTQmE1VVN5aUVGeWZpcUhXdXh1VnFZNkE4ZjJtMA?oc=5": "2026-11-30T23:40:04+00:00",
+  "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5xWmhNRUowQUVJdzl6UzIwdHpWaklqZ0lBVThwOG8zNEtmcW5PTDJjY0MwWFRIYzNPVlcyZTZ1REVZaE1SMUc3VUF3eWtqUXV2b1ZYZw?oc=5": "2026-12-21T16:09:51+00:00",
   "https://news.google.com/rss/articles/CBMiW0FVX3lxTE4xZUgzODBlTjM4ZGQ0aWRMa001UWw1U1ZXY2pPU1ZMSVdvQkc5ZDhoZHRtWjdWbmQxTUNOdHBHTTY1QVBhcEl0cDhFYnJpa3hYbzc2SFJHOTNmUWc?oc=5": "2026-11-27T11:23:43+00:00",
+  "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9NZjRnZE9ZNHdpU1V4TjU3TVJzY3ZlcjAzMFgyYlN2aWttaFkyZXdNSGNDT0VHcDVkUUVBc1ZUd3BvSjFtSWluVHFqY3hhLWZrRnRSclN5X0zSAWZBVV95cUxNdERqOG43OERVQjhWMHNjaWZGVVhWbjFlVW1aZXpPNWJvcWxiWVFDc0dMbTVMbG0xaTBXc3k3N29BNVZvYm13V1ZzckRwMWZDUnVWWXlqQXpkTnVESFZkRzMxMDF3Rnc?oc=5": "2026-12-21T16:09:51+00:00",
   "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9hNGlhTUFxLW12SEMySXlyQXhEbEh1dk5nTFBhQ0FZM1VVd21Ybk1qVlByaUlNT2VhS01MbjBiR3hGWTk5bUdlcmNYNEZuTXdRQVo2NEthdWpzQdIBWkFVX3lxTE9hNGlhTUFxLW12SEMySXlyQXhEbEh1dk5nTFBhQ0FZM1VVd21Ybk1qVlByaUlNT2VhS01MbjBiR3hGWTk5bUdlcmNYNEZuTXdRQVo2NEthdWpzQQ?oc=5": "2026-12-15T17:01:56+00:00",
   "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1hTlR5WUZpUDIwTi1FY0hPUy1ublNqdzhhelBkaExWWDV6dUVfdUdrTTZYc1p1RHFuLXpRUEwxRWZ6UFR0cTFCY20xWnNlZmxySVJxY0tSc2ZRSVFIUHVOWkVSWkFtdw?oc=5": "2026-11-24T12:55:05+00:00",
   "https://news.google.com/rss/articles/CBMi_gFBVV95cUxOSllybS1MbW95M0t2NTkxZGdPemRxZ20tNjFIZTBvdFAwaWFFRzY3dzNUUi1vS0otMGdERkFHUUpiYUpSODV5N3FYekpfNnZCTUVqREUzWDlVbFhkd25aeklTclhsdUZUQzhPb1hZMWducGluMzFqVDhLZlZEcFB4SHAzcm5lbGYwUDhQekhza2JBVWJnRXhLYUlMa2JzdUM1bnhXVG1OMFdvRGh5VzBaSkYxbW1BMGh5ZUlGY2h5OFN1WWdDek5KV0VsUGpENDdkSlc5U0I2WmJBcWFaWTVqdDNYMUw4X2J4XzJpQzg3Q0tsV3N5cFBSRm84WXFmZw?oc=5": "2026-12-18T05:53:09+00:00",
@@ -42,6 +81,7 @@
   "https://news.google.com/rss/articles/CBMickFVX3lxTFA5ckpvQlJmWDlGQ0cycVNWVHVlcUplbEpueFhhRHJLR0FRNUt0UnFvSGlRRDFPOVUwTVFXSXlOTF9CYUN5djFEUTh0SVMtbVdIZ0VZb2ZfbE5tRko0SWpabHFWelNtLUFHWGhtRWxpWHhMUQ?oc=5": "2026-12-21T06:16:14+00:00",
   "https://news.google.com/rss/articles/CBMidEFVX3lxTE9FSkZiY0U5X011X1dTTUVQbG9WaFp5ZnhhX2ljNjdad0Jvall4LUNEZEk5Vk85LXNPMVByV0RXV1MxLWRJbk10QWstN2gxaGtKOG5xelpZU0xYZkFYZjl5WWd6MHA3RFBKSkZ6T0tXNWNBTDky?oc=5": "2026-11-22T08:48:22+00:00",
   "https://news.google.com/rss/articles/CBMidkFVX3lxTE0xdVJQOHpJdFlZNm1wSUVJUnBLT25GUXJwY2wtTmxWbnIxQUVvaGZiUXp5ZnJKdHZSYmtqOWVWYWlBamM3RTNZYkl4TTR3ZGdNazRjWEQxRnRiTVhVbG5QN2Fxb29fNnczMjVjYU9jVU1IRnhpVVE?oc=5": "2026-12-16T19:07:07+00:00",
+  "https://news.google.com/rss/articles/CBMidkFVX3lxTE11bVNmZHZVMTRXOW52d3hrUlFUX3FCLUlnNW1hRkVKTHZXR1AxZFQyME81czBYTlhmUmNpRE83T3h1eEFSX0JPVy1XSk4xRDZoSlVta0tyTHNta01nUy1HRWFhaFE3UzZpMlIyRTg5WjdrWGR3eWc?oc=5": "2026-12-21T16:09:51+00:00",
   "https://news.google.com/rss/articles/CBMidkFVX3lxTE42MGlTVUd4V3NSY0ZBWmlidGJJYUdQaW9KV3EybFNGeDdEdEt5eGdUTnZJY2xNNXc0bmtTWE9sOU5QR0FWZWluV09DdUtGRkxTbjdPZWVnaXF5X2FGNzFYNS11OVJzanhOSzlmVTUtZTA0Wm1wbHc?oc=5": "2026-12-09T17:20:04+00:00",
   "https://news.google.com/rss/articles/CBMidkFVX3lxTE55cWpxU1o3TjJhMGlycHV6UnRwSXU5d0JoeTVaajR1emQtQTVvc1pYRnNYWEl1WmlOTWJLaTc3ZnU2YmN0bGNpYTMwV0RlVWQ1WUd6UXhhUHFNampEX3U2a2liNTE1ZjBkeE90Q2t0S3d3UVNfVGc?oc=5": "2026-11-30T10:33:52+00:00",
   "https://news.google.com/rss/articles/CBMidkFVX3lxTE9IbXJhUS15RXV0UXFLZEhVOWY4am85WmNwNjlSSmdDaWhOazZSUF9BR0hXYXBrQkVCdVQyakVPZ3BmSndrcTZFcUZCbmdia1BCQWtDM0ZHMk1QZW9Ld25HcThJNi1tS2RsQjNJbkRya1paRDFudWc?oc=5": "2026-11-22T22:46:12+00:00",
@@ -53,17 +93,16 @@
   "https://news.google.com/rss/articles/CBMikAFBVV95cUxQQmNscktSV0JsbDlMS3o2T0VlSVJ0aXVHVExpclNPbzRVeDBmQVJGMDhSM2lUZjczR2FSSXZvemN0akRybjRYQThPVEwxa1RwQ2VfUVl1TFBteWx0OTlkcjl1ZDlpNWxqRDVLSF9YNXNZX0dPTFJzTHUybXc3aE50ZEpqd19ieTJGdEpZNElwdHM?oc=5": "2026-11-26T00:39:24+00:00",
   "https://news.google.com/rss/articles/CBMilAFBVV95cUxNR21USW4zdUI0amw4S0FaYmV0cXNubi1PR0hEdEs5ajBwanp5djItYUVaVlJHX2Zuby11N1B0MUt5LUdmWXgxb05KYUtPYWlPZEZvREN6UHBBU3NISXEzTWxfXzBYUmxaVDFTUEUxS3dvRTBKWnFRdC1semUwR2RLa2NBU0lpLVNKdTFmVDhpa0hBMlI20gGUAUFVX3lxTE1HbVRJbjN1QjRqbDhLQVpiZXRxc25uLU9HSER0SzlqMHBqenl2Mi1hRVpWUkdfZm5vLXU3UHQxS3ktR2ZZeDFvTkphS09haU9kRm9EQ3pQcEFTc0hJcTNNbF9fMFhSbFpUMVNQRTFLd29FMEpacVF0LWx6ZTBHZEtrY0FTSWktU0p1MWZUOGlrSEEyUjY?oc=5": "2026-11-30T23:40:04+00:00",
   "https://news.google.com/rss/articles/CBMimAFBVV95cUxNcnZubV9TV2l0QjNwc1FWbW9EaXZDTHdQN2hidldFTzQ5NUJXZWh3VjZHWkQ2TFh0aUtoeVBROURuWC1BdlpPQ3hFc0FJb0RzTnM1MmR1eDVfRVNUQnFaTkhESmVKbVpnZWtUeTBfanc1MXFWb1dhYS1mWXZfSGxYUktXZVdnbnNJSmpTQ3FkZHpmMEpUZzlpQQ?oc=5": "2026-12-08T17:09:22+00:00",
+  "https://news.google.com/rss/articles/CBMinwFBVV95cUxOakJEVFhSMnpBYVhJcldPTHVSRHBjazVta3BoNERiUjV3RjkwTHpEYzlCNUY4YzRlNmFYNlFvaHVDS1B0TW9hVnFIb1dNVWw1ZHVfVWhSZmxxMWFvU2QxTnBqS2ZKeDdRZS05WU1KQS1YR24yc3JaV0pMejdObnBfN0VMWGdyODJFZktNRFpMUmc0cFZEWjZHNmVkcU8zelk?oc=5": "2026-12-21T16:09:51+00:00",
   "https://news.google.com/rss/articles/CBMiowFBVV95cUxNTUljMDFRR0VkdkNnNlBhWksyZHQwemUta0hVaDdCS2VtaDVRM1g3N25sTDFTX05FNWtmVFBmU20zVlUyOS1RU1pLRm8tckVCME5nZDQyMnQ3U3hVbmtNYXlaeXlVZUxneEx3OHY3WEl0Rm45bXFwa2VuTlBCXzdKdTlQdzRabkNZRWp5TTI1U3dyQVllX1N5c2J1UGsySVNlOFhn?oc=5": "2026-12-13T13:50:58+00:00",
   "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNSy00OTlGRGdKcS01Sy12ajliam1KclIxRk1zZ0VnZ1JjS1JBVE5IZVNhbkg2MlBtOGFZM0VTdkdPLU5DcnZEdjZ3ejM5ZW82MERtTllhQlVib2tzTXAtNVlaZHJWQzh0N0ludVR0a1M4VFZYX1piUV9sVE1Eal9uWlkzQVppdkZsazVQazRMQ2Z1dXBCVjJJSGVfOUM4NzBKWWVjMUlHWk5sRzDSAbABQVVfeXFMTzA3aEJ4cWtPbWR1c1JWZTZLM0VLSmJPaWRGZEx5OFEtaFk1anJHbmNlYWxZVmRPaF9hS1hsOElPLWZzblc5RkNaMVU2V05jZXptZGdRblVTcExwRkRDQnRfQ2htdXF5cDd5YW5vS2htTnNjR3IwVEZZUkJobmZ4d3JrVERDendVcDV2d0FIUE1IRjdScTR1ZlJwTDBuY1RxS0k0V2ZNMGVWT1MzUlB5N0c?oc=5": "2026-12-20T16:18:14+00:00",
   "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPUy1ROFVEWlBkcVE1SlQ0c3ZpUjF5czRxSUY5S3pKRlZYUGhKTGNxQXBSYlhlZ2ZxbGdKZy1vR09hM0tPam9CaGxtR3l0NEF6VWhCelVseXBOUjU4YVZ6RkhxdmMxanZvRG9hcVA3UmUyNU9MQlRyazc1RFdqM3AwUlhqMWlSMlhIay0wUEdxRDJaenA1Sy1TYXNZRVM1c2M2QXhaazJNOFZkNzQ?oc=5": "2026-12-10T07:06:18+00:00",
   "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPb1Q3UWdhOW43R0s0alM2dGFubi1UbFpKeUxEd1VKeWowbzRmRHg1bHF4djF3b2pub0VqelE5STlBYk9qVExsYXpsZlpTeThMYTJJbXg4R3BuUi02VlpWYjEySnVCellXOW5TOEFObTMtZjJsRG9ZVDdXWjR4T05qdnBPcVI3RU9WM1hNVE05ZkhNUXc0NnBnM09qUWlLZnRONU0yU0VXRDA5NTQ?oc=5": "2026-12-10T07:06:18+00:00",
-  "https://news.google.com/rss/articles/CBMirwFBVV95cUxQSmpncGRoYWoxZHIzY0ZuZURHVW43Q3lyRm5oYlJGbHZWTVM3Mm80ZGlhOUhEbmM4QUg2cnFYS01hWm9lQm1WSXcwdk9sUTZoOWVpRkFxbFZDNjNpcVYxaDk0ejRQajlSWVdfREFrS2hBa3dtdDd4SmZQUEFXUEI2Yll6aEJOcFZlWWdzeXdzeWFfSEZUYXF4cWx4R3pjQmtjaXE0REV2Um80TWoza0Yw?oc=5": "2026-11-21T15:37:31+00:00",
   "https://news.google.com/rss/articles/CBMisAFBVV95cUxPM1liSTZfRkN3NVIxS2ZvaFpJcFdkR3NnVnlNajE4ZnBnZ2EwZ3Fsb2FYa3g2N19EeHRvRGhMZ3BFeGhBbFk0ZGY4ZEdkUVQ1SG1DLWt0SmFaaHRobWRVWjFJTWMzWmdBME9BaXZ1WWxuZDJwamRoa1d1MmZQNXZEQ2o4Rkxib2dCSlQyZG1zVWIwcGMzNVktN3dPdHZTWGx1LVVkb0VXM2xSVGxocUlnQQ?oc=5": "2026-12-12T08:25:43+00:00",
   "https://news.google.com/rss/articles/CBMitgFBVV95cUxNcDhYV0Z5LUxnTm5LUENIUnhjUExYX1E3M1NqY2VLY196VGJ4OHlwc1VVZVQzUFBTdmxRcmxBYnM3N0NWeE9IdjVCUGxJSjJhUENEaHB5WS0teUhib2hXcUFKSE5Va2dtY3NfeHNUVjVBWTQ0R0syZ09DcWJzZmlWZFZpTW1jcy00YTJIUXdVVnFqUER6VUdvYW9aNDAtODVpVnk1SlVtR0ZiR211OUJJZXZxazlvZ9IBuwFBVV95cUxPQ1B5WklsSVZiV1FtbTFFN3BxVzh2a1BqOVU0Ukg1cWxoWDYzbHdmcC1oaUVrZU52UFFScW8zeUszT3VZMHVhbWZ6dUFKVWNJZl9raVNnZ3V5VmVnUlBYM3dUVVVSdjJrZ2lLaldWNjNlWGxHWkNIdDF1S2xSQkNiNnNRNmxUV05OVDNMNzd6bVFGZXFCeVpaeUJWRURSS0FPQVFiYmZkTGROclNwRTM2WmwzNTN0QkE1d2pN?oc=5": "2026-12-18T18:22:18+00:00",
   "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOZkdvNG1iUlVJemxVY0oxMjVINnJVc01uMTBZb3JJYS04S3E1NS12MFVTWEE4dGRTSS16Q0QtS2NMRzFHOWNEc2JlTVZvVDl1aENtVkhjXzY2bHpjOW51UGxRd3h0a2ZNYjZYVUJEZ3FVbDBLYWVVNFhuanpDUTU4dHc4c0ZqVGxjbDJPRFg4T3VtQUtDanVNamhENlRGSFdDQXNkdHgzOVc1SWJrWVR1d1BJYnRWWGpfX3NB0gFaQVVfeXFMUGxGRjl1S3YzNmU2TlpMcXhnM2h1YWlJbjI3QS1YdXRmWFhGY3FZSWhZMnpublM4b2I3dUk3Qzg4ZDE4c0xid0txSU50ZjU2WHJNREdrMEZ1YlZR?oc=5": "2026-11-24T23:15:43+00:00",
   "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPNlZOXzVhY1AzdkpuamkxVHZfbWdQYnczc3VUNk5PRkhzYkdValFySjhESmUzSjZpMnRtMWVxZFVPMmlCc3dJOG9Ccm5uOXk2bHBfaXBveGZPS1EzUk5YMHJrUWxqRVRFd2FKSlF6emxfWjFBcUJ0YlBUcWdxRGh4SWJmTkRZUUJFV0FlYkhUTXpZNkQxNTJSd0pZcTNaVVBFMnIzWDFKVDZIbzI2UXZGaG9XUk82bjFOaXc4?oc=5": "2026-12-14T05:18:26+00:00",
   "https://news.google.com/rss/articles/CBMivgFBVV95cUxNVmRZV21jdzZQMHJIelA3V1VDYWdmalpDcDI0VThOSkJVTURaM082R2diVUJocWhSR3VteEJlbDZ0dGxMYkxPa2NzRHltYmNueHhKZEZOR3F2ekU3YVRSaUxKYU9tdzh6b1ZIQ2JIQTNFcHRUR2lqak40MnJSZHZ6elJpSlc3Snh6YzNlcXZ3SmRtT2xuQllmT3JZQ0Z5ZWtONzA0ZjZmMDR4dERub0xlUFA2OW9wdVRxdkpmSlN3?oc=5": "2026-12-19T13:33:43+00:00",
-  "https://news.google.com/rss/articles/CBMivgFBVV95cUxPU01SMUF0eG1tMXdIU1RoenExN1JkU2RtTTgzUE52Z0xHNi1uelZTdlh0SWc5WlQ1QkRKZGNwWmxSUjNPQ2xJaHNTT0o2eUN6MzRCTjA5T1d0dTExSXByc0dwVUotc1RrWjFEYTU1NEdtZWZ5Qlh4ekJ4S0loaWNVTUN1TlNmUmJSNmVMTE1VOFFfTmRzMTVWbmpZU3BhLVRXR0RzdGJMQkw1Uk9fQktFdGZaYXk0T1BSM0hfNGxn?oc=5": "2026-11-21T15:37:31+00:00",
   "https://news.google.com/rss/articles/CBMivwFBVV95cUxPM3BuemxuV2FnOURUTGhvbjJWdjhJWEZnT2RrTTJrZ05WUEV4XzNiblliR2w4SXFOcWRxbHRad3k0Y0ZOOXRqREd2dWpqM1FIUEI4YnFKUk5TUENFbGtuZk9xdF82eFRWb3dodGQ5cVNremEwMDcwMDNWVE5TejJGQjFWbkM5dC01R2hLS2oxalFKOWExYkRSUmRHQ2tvbHIyLWhXbG83WXVUT3hKZ0dqcHdUaWdKaHZ6eUh3TF9HUQ?oc=5": "2026-11-28T02:56:37+00:00",
   "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQUlMwWnAzYzM0UUg5aVdTZll4OUY0UVpUa3FObUVFSzFSRUpFMXJGeEZBM0gyM3VkdEtVU3c4b0hBdmx3dTkwX3hDZ3FOZnFpamtYQzl1YjdlMFdkaHFmY2t6RFdrVjJ3dzFGR201OV9nQk9lQlVkbHpreWJsY2lSQzkyZEhobUR3Q1NuWUdOVnFUclBEYU9zUEVyS0ZVUV9BTHNTZmRQMVJZTDRiMTlNWkk2aVVRd2xsS3Q1UjZHa0I?oc=5": "2026-12-12T08:25:43+00:00",
   "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQa2tSaHpBN05RaDB2cFFjTDdBR3h1cHJKSkw5OEVVSGFXbGpqQjhhNUFWdnQwTmZFOFRlcVljZnB4NXI4UHFNWWVsUHk5VU96OGxnUjRCc1BRX3NRWW94cWVSQ3hWSHZpWHNFVXo4bXFTNGNFU0FJRWFYdzY0T1I5cGxxV2VjNzdlLWZZaDJmMExXZ0RYN1B3dmlKWTktNjFjdFluX3BkaTBLOTMyaERDdTU0QnJtd3JSOXdsRDRBdDA?oc=5": "2026-12-17T15:21:28+00:00",
@@ -79,7 +118,6 @@
   "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/": "2026-12-11T15:47:22+00:00",
   "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/": "2026-12-07T16:13:36+00:00",
   "https://www.bleepingcomputer.com/news/security/remus-malware-steals-gmail-messages-via-fake-google-sheets-extension/": "2026-11-27T02:23:30+00:00",
-  "https://www.darkreading.com/cyberattacks-data-breaches/china-armory-castle-vmware-vcenter-zero-day": "2026-11-21T07:40:23+00:00",
   "https://www.darkreading.com/cyberattacks-data-breaches/south-korea-singapore-hong-kong-scramble-financial-breaches": "2026-12-09T17:20:04+00:00",
   "https://www.darkreading.com/vulnerabilities-threats/attackers-critical-microsoft-exchange-zero-day": "2026-12-08T05:25:23+00:00",
   "https://www.darkreading.com/vulnerabilities-threats/microsoft-2026-1300-patch-tuesday-fixes": "2026-12-09T02:54:01+00:00",
