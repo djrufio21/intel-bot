@@ -1,43 +1,6 @@
 {
- "held": [
-  {
-   "detail": "",
-   "icon": "\ud83d\udfe0",
-   "id": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5xWmhNRUowQUVJdzl6UzIwdHpWaklqZ0lBVThwOG8zNEtmcW5PTDJjY0MwWFRIYzNPVlcyZTZ1REVZaE1SMUc3VUF3eWtqUXV2b1ZYZw?oc=5",
-   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5xWmhNRUowQUVJdzl6UzIwdHpWaklqZ0lBVThwOG8zNEtmcW5PTDJjY0MwWFRIYzNPVlcyZTZ1REVZaE1SMUc3VUF3eWtqUXV2b1ZYZw?oc=5",
-   "rule": "Attack on an APAC telco or bank",
-   "source": "bdnews24.com",
-   "title": "How hackers drained the Bank of Maharashtra in India"
-  },
-  {
-   "detail": "",
-   "icon": "\ud83d\udfe0",
-   "id": "https://news.google.com/rss/articles/CBMidkFVX3lxTE11bVNmZHZVMTRXOW52d3hrUlFUX3FCLUlnNW1hRkVKTHZXR1AxZFQyME81czBYTlhmUmNpRE83T3h1eEFSX0JPVy1XSk4xRDZoSlVta0tyTHNta01nUy1HRWFhaFE3UzZpMlIyRTg5WjdrWGR3eWc?oc=5",
-   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE11bVNmZHZVMTRXOW52d3hrUlFUX3FCLUlnNW1hRkVKTHZXR1AxZFQyME81czBYTlhmUmNpRE83T3h1eEFSX0JPVy1XSk4xRDZoSlVta0tyTHNta01nUy1HRWFhaFE3UzZpMlIyRTg5WjdrWGR3eWc?oc=5",
-   "rule": "Attack on an APAC telco or bank",
-   "source": "BigGo Finance",
-   "title": "South Korea's Woori Bank CEO Apologizes for 14,000-Record Data Breach, Compensation Plan Still Pending"
-  },
-  {
-   "detail": "",
-   "icon": "\ud83d\udfe0",
-   "id": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9NZjRnZE9ZNHdpU1V4TjU3TVJzY3ZlcjAzMFgyYlN2aWttaFkyZXdNSGNDT0VHcDVkUUVBc1ZUd3BvSjFtSWluVHFqY3hhLWZrRnRSclN5X0zSAWZBVV95cUxNdERqOG43OERVQjhWMHNjaWZGVVhWbjFlVW1aZXpPNWJvcWxiWVFDc0dMbTVMbG0xaTBXc3k3N29BNVZvYm13V1ZzckRwMWZDUnVWWXlqQXpkTnVESFZkRzMxMDF3Rnc?oc=5",
-   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9NZjRnZE9ZNHdpU1V4TjU3TVJzY3ZlcjAzMFgyYlN2aWttaFkyZXdNSGNDT0VHcDVkUUVBc1ZUd3BvSjFtSWluVHFqY3hhLWZrRnRSclN5X0zSAWZBVV95cUxNdERqOG43OERVQjhWMHNjaWZGVVhWbjFlVW1aZXpPNWJvcWxiWVFDc0dMbTVMbG0xaTBXc3k3N29BNVZvYm13V1ZzckRwMWZDUnVWWXlqQXpkTnVESFZkRzMxMDF3Rnc?oc=5",
-   "rule": "Attack on an APAC telco or bank",
-   "source": "Prothom Alo English",
-   "title": "Cyberattacks across countries including France, India and UK; global financial system at risk"
-  },
-  {
-   "detail": "",
-   "icon": "\ud83d\udfe0",
-   "id": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOakJEVFhSMnpBYVhJcldPTHVSRHBjazVta3BoNERiUjV3RjkwTHpEYzlCNUY4YzRlNmFYNlFvaHVDS1B0TW9hVnFIb1dNVWw1ZHVfVWhSZmxxMWFvU2QxTnBqS2ZKeDdRZS05WU1KQS1YR24yc3JaV0pMejdObnBfN0VMWGdyODJFZktNRFpMUmc0cFZEWjZHNmVkcU8zelk?oc=5",
-   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOakJEVFhSMnpBYVhJcldPTHVSRHBjazVta3BoNERiUjV3RjkwTHpEYzlCNUY4YzRlNmFYNlFvaHVDS1B0TW9hVnFIb1dNVWw1ZHVfVWhSZmxxMWFvU2QxTnBqS2ZKeDdRZS05WU1KQS1YR24yc3JaV0pMejdObnBfN0VMWGdyODJFZktNRFpMUmc0cFZEWjZHNmVkcU8zelk?oc=5",
-   "rule": "Attack on an APAC telco or bank",
-   "source": "The Straits Times",
-   "title": "India cricket board says funds recovered after bank cyberattack"
-  }
- ],
- "last_morning": "2026-12-21",
+ "held": [],
+ "last_morning": "2026-12-22",
  "seeded": "2026-10-16T10:35:53+00:00",
  "sent": {
   "CVE-2022-0342": "2026-12-17T07:44:48+00:00",
