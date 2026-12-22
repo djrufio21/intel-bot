@@ -1,5 +1,42 @@
 {
- "held": [],
+ "held": [
+  {
+   "detail": "Apple has released security updates to fix a high-severity zero-day flaw exploited in \"extremely sophisticated\" targeted attacks against iOS devices. [...]",
+   "icon": "\ud83d\udfe0",
+   "id": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/",
+   "link": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/",
+   "rule": "Zero-day in a major vendor",
+   "source": "BleepingComputer",
+   "title": "Apple patches MobileBackup zero-day flaw exploited in attacks"
+  },
+  {
+   "detail": "",
+   "icon": "\ud83d\udfe0",
+   "id": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPSl9pemdyemhwNFNLT0wxMHVYdlpTb2FKV3kwbjJJMmtWVlRBVXRmTVBoMEw3SnpuekIwSjk5VGUyMWVJaGs1Ui11b1dJQ1dvdEU3WEpBcHFxVnhWbEVka3NHalVWNjJRVVBHZi1Ub2pwUEh3MlRZbmZsR1NRLWwxN1FWS2VJY2ZVXzlSd3hwbHFnOFZadjc5NlZwWW9UYXdqWHVndndDTHZSM1JSdGRDSWtFWHNqMkJYTkJfM1VNTlJkQ2M3OGdUcHR3ONIB2AFBVV95cUxQNTlNSkJwYWRVOWUyLWUzS3N1ME5QWWs3aldWRlo2MWNxRG5XUkIySE5WcnhjRXJNNjBibVRuTlR0SHl4a0oyckZERFJvOUVkeUZUNWNNbVZsVUZpaHhwbFBHQ3B6OUxxbGI4NnU2YWtmSkYtX296elo0OGEtQlcwdVhjWmV1Ni01VHdFdlpaRUJnQS1aQ1RhSlRPYmk4WFRCa0FZampna1pfM1AwaV8yOVl2QWdZUlR6dmJZWXNoazVDLUU2ZjMxN0JTN3NCUUN5dGZyaEZxeXE?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPSl9pemdyemhwNFNLT0wxMHVYdlpTb2FKV3kwbjJJMmtWVlRBVXRmTVBoMEw3SnpuekIwSjk5VGUyMWVJaGs1Ui11b1dJQ1dvdEU3WEpBcHFxVnhWbEVka3NHalVWNjJRVVBHZi1Ub2pwUEh3MlRZbmZsR1NRLWwxN1FWS2VJY2ZVXzlSd3hwbHFnOFZadjc5NlZwWW9UYXdqWHVndndDTHZSM1JSdGRDSWtFWHNqMkJYTkJfM1VNTlJkQ2M3OGdUcHR3ONIB2AFBVV95cUxQNTlNSkJwYWRVOWUyLWUzS3N1ME5QWWs3aldWRlo2MWNxRG5XUkIySE5WcnhjRXJNNjBibVRuTlR0SHl4a0oyckZERFJvOUVkeUZUNWNNbVZsVUZpaHhwbFBHQ3B6OUxxbGI4NnU2YWtmSkYtX296elo0OGEtQlcwdVhjWmV1Ni01VHdFdlpaRUJnQS1aQ1RhSlRPYmk4WFRCa0FZampna1pfM1AwaV8yOVl2QWdZUlR6dmJZWXNoazVDLUU2ZjMxN0JTN3NCUUN5dGZyaEZxeXE?oc=5",
+   "rule": "Attack on an APAC telco or bank",
+   "source": "Fortune India",
+   "title": "Cyberattacks hit Bank of India, Welspun, and Renuka Sugars amid rising digital threats"
+  },
+  {
+   "detail": "",
+   "icon": "\ud83d\udfe0",
+   "id": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOUHhfRWNpVXBNMzdHb2JtV0g5WkNXekV5VjM5T2NIMXJhbFJUdUJjRWhZMGtVVXR3UVEzTU5kd2tHOWZtVzgwN3p0SmEwRzJyVmVPR2cwU1RfV0xBVVlnYXJDNUtiTEZFZ2pzcExGYnV6X2s3STI3UDJhMEpHN2lYd0xqYkZoQXlfUERSUnVhc0JfS1UxNXk0dGVjbjJTVHpRX1JZWEJLRFJraV9xcl9fV3RIUU5VVHRCZWhBU3FEZDRlR0Uxcnk3enRiZlhMQk5DX0I5NnY2OXBNMzFv?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOUHhfRWNpVXBNMzdHb2JtV0g5WkNXekV5VjM5T2NIMXJhbFJUdUJjRWhZMGtVVXR3UVEzTU5kd2tHOWZtVzgwN3p0SmEwRzJyVmVPR2cwU1RfV0xBVVlnYXJDNUtiTEZFZ2pzcExGYnV6X2s3STI3UDJhMEpHN2lYd0xqYkZoQXlfUERSUnVhc0JfS1UxNXk0dGVjbjJTVHpRX1JZWEJLRFJraV9xcl9fV3RIUU5VVHRCZWhBU3FEZDRlR0Uxcnk3enRiZlhMQk5DX0I5NnY2OXBNMzFv?oc=5",
+   "rule": "Attack on an APAC telco or bank",
+   "source": "CXOToday.com",
+   "title": "India\u2019s Ransomware Surge, Victims Jump 266% in 2026 as Attackers Target IT, BFSI, and Payment Apps: Cyble Research"
+  },
+  {
+   "detail": "",
+   "icon": "\ud83d\udfe0",
+   "id": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQcnF3b19OR1Q1bk0zSHdKclpCUlNXS1JnTFVFcEFmbTZTWWJQb1RSWHpjME0zZ0RYdUJqTy1ET1dKZmRueUFPbUx0RVdaNXZjUnc5UFFEYWktRlNEY01LcXd0S2l5cHBKUWt3OHJxVzBkNUl0WlRIN2ZSWkx1VFlvUkRmVC1GdEdUX3c1S2FjTFVmZnphTkJocnFEUkJ2R2VqQi05WjhLT3M1RjdrRDhQSUJRQWs0UkdPRkpGd1JSQ3ZyUXV4U1F4dTRuaXFYd2FFcUV5N1pseG1YYmVf?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQcnF3b19OR1Q1bk0zSHdKclpCUlNXS1JnTFVFcEFmbTZTWWJQb1RSWHpjME0zZ0RYdUJqTy1ET1dKZmRueUFPbUx0RVdaNXZjUnc5UFFEYWktRlNEY01LcXd0S2l5cHBKUWt3OHJxVzBkNUl0WlRIN2ZSWkx1VFlvUkRmVC1GdEdUX3c1S2FjTFVmZnphTkJocnFEUkJ2R2VqQi05WjhLT3M1RjdrRDhQSUJRQWs0UkdPRkpGd1JSQ3ZyUXV4U1F4dTRuaXFYd2FFcUV5N1pseG1YYmVf?oc=5",
+   "rule": "Attack on an APAC telco or bank",
+   "source": "www.mcgoo.com.au",
+   "title": "Cyberattack Wave Hits Australia Before Christmas: Banks Cancel Staff Leave as Albanese Warns Attacks Are Getting Faster"
+  }
+ ],
  "last_morning": "2026-12-22",
  "seeded": "2026-10-16T10:35:53+00:00",
  "sent": {
@@ -29,6 +66,8 @@
   "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/": "2026-12-09T02:54:01+00:00",
   "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNRVVXeUlPVEM5dzhQR2pGVi1JLVBucEtZQzVNZ2dRVVowMVA4cWxWak5jQVNnYjNNZWw0M0Q1Z3FqWF9ncEliMGFLejRpaWt3TWVMQlRLYTQzUWlOeGFxM1Q3dHAzcENCYUYyNl9OdGRLY1FHai1NR0JDLUhIdDQ5UU5OV1RTODR3N0YxRDFPTmpRMk9odUNwRlBldHJUOGZLVzZyWlJ0NUdQU1JOdHMtbUFvVjBNc3R0d3JHVEZHemc0Z2FvdExlWUc4NjdDNXJC?oc=5": "2026-12-21T23:14:38+00:00",
   "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQU2VMUGtMeG1nR2k2WVUzVGlLbnp4dkZYcGtvb3NCQnpudE1NcUpCQWI1QVgxN05GS2J3aFdyN3lpMzRYRHh6RDY1RnktNm95REl6NFVrQVRRanp6aDVfWmFhaUtBZUxIU2M2UERWaVd6amFYWXpBSnpRY19oUlJKR1ByVFFRYWhiM3pzNGxGZzU0ZzdSREp5Nmk0WlpDdFB6WUxrYnk5TkFuRTB4SDhWNVdjd3Y5YTZGcldEMXctX1hqZnJ3NUV2Z2hiTVFybFFjcmxRXw?oc=5": "2026-12-15T17:01:56+00:00",
+  "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOUHhfRWNpVXBNMzdHb2JtV0g5WkNXekV5VjM5T2NIMXJhbFJUdUJjRWhZMGtVVXR3UVEzTU5kd2tHOWZtVzgwN3p0SmEwRzJyVmVPR2cwU1RfV0xBVVlnYXJDNUtiTEZFZ2pzcExGYnV6X2s3STI3UDJhMEpHN2lYd0xqYkZoQXlfUERSUnVhc0JfS1UxNXk0dGVjbjJTVHpRX1JZWEJLRFJraV9xcl9fV3RIUU5VVHRCZWhBU3FEZDRlR0Uxcnk3enRiZlhMQk5DX0I5NnY2OXBNMzFv?oc=5": "2026-12-22T19:37:12+00:00",
+  "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQcnF3b19OR1Q1bk0zSHdKclpCUlNXS1JnTFVFcEFmbTZTWWJQb1RSWHpjME0zZ0RYdUJqTy1ET1dKZmRueUFPbUx0RVdaNXZjUnc5UFFEYWktRlNEY01LcXd0S2l5cHBKUWt3OHJxVzBkNUl0WlRIN2ZSWkx1VFlvUkRmVC1GdEdUX3c1S2FjTFVmZnphTkJocnFEUkJ2R2VqQi05WjhLT3M1RjdrRDhQSUJRQWs0UkdPRkpGd1JSQ3ZyUXV4U1F4dTRuaXFYd2FFcUV5N1pseG1YYmVf?oc=5": "2026-12-22T19:37:12+00:00",
   "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOV0lOWWR4TFV4ckR1M3ZPZFJ4SHlRMlp5T0F4N3lWVEkxX3dzeld2UWlFU2JodEZHYjVoQ1Z5dU01RWhHZm9kbloxMmdic19OeWFJQXQyX2VnM3VVYnZmNWF6RDNqdkJYT1pSTVdEdjZqZEViQnRJbmV3WEtPa0tUejV5ZVVMcDVuWWFFZ1RkU2s2dU50aUQ0TW5qU3EtMjFRZmpyTWR6elVXcEFaSzRRUkJEWllRWXFiNXVfOEtqRW5pYzltX2k5bmFNOU0yU2MtNFZSQlF6M0JyaWhXZUNR0gHkAUFVX3lxTE5oS1J4czRlbFNuaHZaTnlaRmJqVlF3dS1ISkZQTUpULXlaWE1VNFJ2NmNTRW02Wm5DNE9uN2lhUFV1WXdjdVctbWRUdWxXRy0zT1NLZ2tZejRZekRsWkNxZW81Q2lleEdwVTBzQ0s3eVFwVi1wdDdrUTBBZWJmQUFFcUlTcFNWWkpGNXBuWEVYVmFqXzRLMVJwdkgyLXVaMURvZVlzUmJUMFA2LUlkUDlONVUyVUUxTlNlVUtrMzVrTW5GS2k0d2xSZ1dWajlqR0ljVVI4UWFOVnJGRS1hRkRzY1pCMw?oc=5": "2026-12-20T00:01:39+00:00",
   "https://news.google.com/rss/articles/CBMi4wFBVV95cUxORmw3QlpxdGd5TWdjcUE1OHdFV0pmMFpVRmwzNDhVWlNrY1ctRVd4emZhSThfcmdZNHRPam5tNUxzalNDdkM4Q3pNbEhMT2dKQklJVmhpakdXTUFZR2pybTBXbzFpb1FHWTQ5b2JfbHVRam9OVkxtemU4c0syQVZLY29qVHEtU3FiSU1uSk5XRkRjcnFwVVlpTHZuLXljX1U4b3J5MmRBU2xrc1NqakhUeXBKM1ZVMU9CMW9wLVFnNEx0UkRwb1U3X1k0aG01bHJRYm1aelhGTDZ5MGNzZlQ0THdkYw?oc=5": "2026-12-20T20:17:02+00:00",
   "https://news.google.com/rss/articles/CBMiO0FVX3lxTE5YZmZlN3dVbUZ2MDRTWTBDTHF0UXFrYmtFRDl5dTFDZ09uUm9HSEUzczFxa0FkSkl4QmlZ?oc=5": "2026-12-20T16:18:14+00:00",
@@ -76,6 +115,7 @@
   "https://news.google.com/rss/articles/CBMiygFBVV95cUxPdHJmbnNuTHhXMW9uRVFuTk5xZzFlZzlXQVZwY2xseFJOa0Y4ZjZmRkdzZmVROWdDaDM1ZFJ5Z2Zwc0EyXy1UTEFDZFFfZk5KNFFnbE5OU2FKMm9tY254Y0wzbk9lWGhzeDNkVVd4cUdtRGpLNmx6UFFiSUU3ZWN0ZVF3c0FMMDZ6TjlZbUZOMldQcDVUUjU4Ukd2ak9EUnRwSjBiQU9ya1JHYzE4T2hhXzBFOVVIMVhUdWRkbEZrelZmY1Z5ZjJjLXJn?oc=5": "2026-12-22T12:03:19+00:00",
   "https://news.google.com/rss/articles/CBMiywFBVV95cUxNR0traWtVbzdZckdPSTZoVEVLS2JsMTduU1pRNDVfYTFWZUp0RXVzX3gyZlFwMFNRTGVoNy1PM2hTRk43WjdBdUtvNkVOckt4eGl3ajBnNmZFUzBhOUdRbENsNWh2eXFRb3RrUDRkOEJRaGEyZUdWaFNFTmFzUnhwNjhwR0xrek40dzhWUlc4ejN5LXM2V2k1R1NnUzgxeEFMdk1OcW9maEdRcnZHWWxscENaQmFUVkNrWDUxY18wN1NNWlBjT3FiUVZiUdIB0AFBVV95cUxPMmt6ZjB6bHNKQVU5SXVvR0RUbXZDMGM2cC1IVnAtUVBLa1lGd2JOWXRNYlRBQjBiRTIwVm43aG1sOGpJNzNINHM0cF9aUzlFeHFETF9NWGlsU1dvQTFzQkxLTjlBTGo3ZERKOEhYYzFWQXpYb0MyQUlaaGdVR2xIN2lvTjNQNkI2OGJLSVgwMjE5TEN5ajZxekZ5M3ZpMkRDazRPTGpFZWxSQXNXNXkyM0ZKQURuQWN0ZXJqV3V1ZDlSN2FyYzhOMGpkdFJnU01N?oc=5": "2026-12-22T12:03:19+00:00",
   "https://news.google.com/rss/articles/CBMiywFBVV95cUxPRGxWYmprUlE1WVRLQzJnZ2dKWUtGNXktM3oyenRCMF9EUm0wUHFuSXpmYVA4ZW9PQnppZ0pVdVFaeDZvUG1BWlpNemFYV3MwRkJndFNrNVN1RlNvc3JXNjBTOHFuVzVOckpIc2NIWWRXUFhvbXI2clZIenp2eXpWclhOcUdFR1Vyajl1eU9Wbmp2dldBWkhpa0w2cnI3YXh5bW9mb3pVR05sZ1hBU3ZOSTd4T0VCYlpsaGZUQmI4ejVNV1VpTmhSUDZXY9IB0AFBVV95cUxQNnhNWXl6WDFBM2NzUENpaGloVGdBVmJubXdzaG9ybHhkTHFuOEJ6enBiX09BcjlCV0ZrYWxxa1JNVmF1RklrQVQtdU4zVjJmU0s2YjBObWE3ZU9oUGliQjhaR3pwZlRMczIxaTEzamd3a05kbURscHpfWWlLVy16ZWRjdGZMVXVaaG1YdHZqdDRsRGNUT0RyZ1J0MW9JUlllRWFPaXRsNk1tamg4WUpKd3pITzhpRnJkN3AxbG1nemt5UTNLOUxoZGNhTEFITmpJ?oc=5": "2026-12-20T16:18:14+00:00",
+  "https://news.google.com/rss/articles/CBMiywFBVV95cUxPSl9pemdyemhwNFNLT0wxMHVYdlpTb2FKV3kwbjJJMmtWVlRBVXRmTVBoMEw3SnpuekIwSjk5VGUyMWVJaGs1Ui11b1dJQ1dvdEU3WEpBcHFxVnhWbEVka3NHalVWNjJRVVBHZi1Ub2pwUEh3MlRZbmZsR1NRLWwxN1FWS2VJY2ZVXzlSd3hwbHFnOFZadjc5NlZwWW9UYXdqWHVndndDTHZSM1JSdGRDSWtFWHNqMkJYTkJfM1VNTlJkQ2M3OGdUcHR3ONIB2AFBVV95cUxQNTlNSkJwYWRVOWUyLWUzS3N1ME5QWWs3aldWRlo2MWNxRG5XUkIySE5WcnhjRXJNNjBibVRuTlR0SHl4a0oyckZERFJvOUVkeUZUNWNNbVZsVUZpaHhwbFBHQ3B6OUxxbGI4NnU2YWtmSkYtX296elo0OGEtQlcwdVhjWmV1Ni01VHdFdlpaRUJnQS1aQ1RhSlRPYmk4WFRCa0FZampna1pfM1AwaV8yOVl2QWdZUlR6dmJZWXNoazVDLUU2ZjMxN0JTN3NCUUN5dGZyaEZxeXE?oc=5": "2026-12-22T19:37:12+00:00",
   "https://news.google.com/rss/articles/CBMiywFBVV95cUxPeUtYLUUxajZRWmZYSlRRcHUyd0tXbXpTUEQwSFJFc2FjRVFWZUdBd1NsNmNYYVhjQWxfQ2YyT3A4d3JKNUowd2lGUHhXNTM1ODZ1ZHF0UW9QQS1jUnpzZzZJUjliV0dWd3FXNXMyREtvNTJaWi1TckV3bWIzTkdzU0lSMmt4ajk5UUVZekdMVF9GZmtjeVQ4cFBtMUdxR3JYMm9uSVlyZU1sS2hhMEVxTWJLS0pOZUlKdXJ6YVlQRFpsRXZaaXplMXpRdw?oc=5": "2026-12-09T17:20:04+00:00",
   "https://thehackernews.com/2026/11/vmware-vcenter-hit-by-another-critical.html": "2026-11-24T23:15:43+00:00",
   "https://thehackernews.com/2026/11/weekly-recap-vmware-0-day-java4shell.html": "2026-11-24T02:34:02+00:00",
@@ -84,6 +124,7 @@
   "https://thehackernews.com/2026/12/recap-microsoft-iis-0-day-iphone.html": "2026-12-15T17:01:56+00:00",
   "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html": "2026-12-11T15:47:22+00:00",
   "https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html": "2026-12-08T05:25:23+00:00",
+  "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/": "2026-12-22T19:37:12+00:00",
   "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/": "2026-12-11T15:47:22+00:00",
   "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/": "2026-12-07T16:13:36+00:00",
   "https://www.bleepingcomputer.com/news/security/remus-malware-steals-gmail-messages-via-fake-google-sheets-extension/": "2026-11-27T02:23:30+00:00",
