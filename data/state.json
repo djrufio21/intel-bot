@@ -1,43 +1,6 @@
 {
- "held": [
-  {
-   "detail": "Apple has released security updates to fix a high-severity zero-day flaw exploited in \"extremely sophisticated\" targeted attacks against iOS devices. [...]",
-   "icon": "\ud83d\udfe0",
-   "id": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/",
-   "link": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/",
-   "rule": "Zero-day in a major vendor",
-   "source": "BleepingComputer",
-   "title": "Apple patches MobileBackup zero-day flaw exploited in attacks"
-  },
-  {
-   "detail": "",
-   "icon": "\ud83d\udfe0",
-   "id": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPSl9pemdyemhwNFNLT0wxMHVYdlpTb2FKV3kwbjJJMmtWVlRBVXRmTVBoMEw3SnpuekIwSjk5VGUyMWVJaGs1Ui11b1dJQ1dvdEU3WEpBcHFxVnhWbEVka3NHalVWNjJRVVBHZi1Ub2pwUEh3MlRZbmZsR1NRLWwxN1FWS2VJY2ZVXzlSd3hwbHFnOFZadjc5NlZwWW9UYXdqWHVndndDTHZSM1JSdGRDSWtFWHNqMkJYTkJfM1VNTlJkQ2M3OGdUcHR3ONIB2AFBVV95cUxQNTlNSkJwYWRVOWUyLWUzS3N1ME5QWWs3aldWRlo2MWNxRG5XUkIySE5WcnhjRXJNNjBibVRuTlR0SHl4a0oyckZERFJvOUVkeUZUNWNNbVZsVUZpaHhwbFBHQ3B6OUxxbGI4NnU2YWtmSkYtX296elo0OGEtQlcwdVhjWmV1Ni01VHdFdlpaRUJnQS1aQ1RhSlRPYmk4WFRCa0FZampna1pfM1AwaV8yOVl2QWdZUlR6dmJZWXNoazVDLUU2ZjMxN0JTN3NCUUN5dGZyaEZxeXE?oc=5",
-   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPSl9pemdyemhwNFNLT0wxMHVYdlpTb2FKV3kwbjJJMmtWVlRBVXRmTVBoMEw3SnpuekIwSjk5VGUyMWVJaGs1Ui11b1dJQ1dvdEU3WEpBcHFxVnhWbEVka3NHalVWNjJRVVBHZi1Ub2pwUEh3MlRZbmZsR1NRLWwxN1FWS2VJY2ZVXzlSd3hwbHFnOFZadjc5NlZwWW9UYXdqWHVndndDTHZSM1JSdGRDSWtFWHNqMkJYTkJfM1VNTlJkQ2M3OGdUcHR3ONIB2AFBVV95cUxQNTlNSkJwYWRVOWUyLWUzS3N1ME5QWWs3aldWRlo2MWNxRG5XUkIySE5WcnhjRXJNNjBibVRuTlR0SHl4a0oyckZERFJvOUVkeUZUNWNNbVZsVUZpaHhwbFBHQ3B6OUxxbGI4NnU2YWtmSkYtX296elo0OGEtQlcwdVhjWmV1Ni01VHdFdlpaRUJnQS1aQ1RhSlRPYmk4WFRCa0FZampna1pfM1AwaV8yOVl2QWdZUlR6dmJZWXNoazVDLUU2ZjMxN0JTN3NCUUN5dGZyaEZxeXE?oc=5",
-   "rule": "Attack on an APAC telco or bank",
-   "source": "Fortune India",
-   "title": "Cyberattacks hit Bank of India, Welspun, and Renuka Sugars amid rising digital threats"
-  },
-  {
-   "detail": "",
-   "icon": "\ud83d\udfe0",
-   "id": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOUHhfRWNpVXBNMzdHb2JtV0g5WkNXekV5VjM5T2NIMXJhbFJUdUJjRWhZMGtVVXR3UVEzTU5kd2tHOWZtVzgwN3p0SmEwRzJyVmVPR2cwU1RfV0xBVVlnYXJDNUtiTEZFZ2pzcExGYnV6X2s3STI3UDJhMEpHN2lYd0xqYkZoQXlfUERSUnVhc0JfS1UxNXk0dGVjbjJTVHpRX1JZWEJLRFJraV9xcl9fV3RIUU5VVHRCZWhBU3FEZDRlR0Uxcnk3enRiZlhMQk5DX0I5NnY2OXBNMzFv?oc=5",
-   "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOUHhfRWNpVXBNMzdHb2JtV0g5WkNXekV5VjM5T2NIMXJhbFJUdUJjRWhZMGtVVXR3UVEzTU5kd2tHOWZtVzgwN3p0SmEwRzJyVmVPR2cwU1RfV0xBVVlnYXJDNUtiTEZFZ2pzcExGYnV6X2s3STI3UDJhMEpHN2lYd0xqYkZoQXlfUERSUnVhc0JfS1UxNXk0dGVjbjJTVHpRX1JZWEJLRFJraV9xcl9fV3RIUU5VVHRCZWhBU3FEZDRlR0Uxcnk3enRiZlhMQk5DX0I5NnY2OXBNMzFv?oc=5",
-   "rule": "Attack on an APAC telco or bank",
-   "source": "CXOToday.com",
-   "title": "India\u2019s Ransomware Surge, Victims Jump 266% in 2026 as Attackers Target IT, BFSI, and Payment Apps: Cyble Research"
-  },
-  {
-   "detail": "",
-   "icon": "\ud83d\udfe0",
-   "id": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQcnF3b19OR1Q1bk0zSHdKclpCUlNXS1JnTFVFcEFmbTZTWWJQb1RSWHpjME0zZ0RYdUJqTy1ET1dKZmRueUFPbUx0RVdaNXZjUnc5UFFEYWktRlNEY01LcXd0S2l5cHBKUWt3OHJxVzBkNUl0WlRIN2ZSWkx1VFlvUkRmVC1GdEdUX3c1S2FjTFVmZnphTkJocnFEUkJ2R2VqQi05WjhLT3M1RjdrRDhQSUJRQWs0UkdPRkpGd1JSQ3ZyUXV4U1F4dTRuaXFYd2FFcUV5N1pseG1YYmVf?oc=5",
-   "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQcnF3b19OR1Q1bk0zSHdKclpCUlNXS1JnTFVFcEFmbTZTWWJQb1RSWHpjME0zZ0RYdUJqTy1ET1dKZmRueUFPbUx0RVdaNXZjUnc5UFFEYWktRlNEY01LcXd0S2l5cHBKUWt3OHJxVzBkNUl0WlRIN2ZSWkx1VFlvUkRmVC1GdEdUX3c1S2FjTFVmZnphTkJocnFEUkJ2R2VqQi05WjhLT3M1RjdrRDhQSUJRQWs0UkdPRkpGd1JSQ3ZyUXV4U1F4dTRuaXFYd2FFcUV5N1pseG1YYmVf?oc=5",
-   "rule": "Attack on an APAC telco or bank",
-   "source": "www.mcgoo.com.au",
-   "title": "Cyberattack Wave Hits Australia Before Christmas: Banks Cancel Staff Leave as Albanese Warns Attacks Are Getting Faster"
-  }
- ],
- "last_morning": "2026-12-22",
+ "held": [],
+ "last_morning": "2026-12-23",
  "seeded": "2026-10-16T10:35:53+00:00",
  "sent": {
   "CVE-2022-0342": "2026-12-17T07:44:48+00:00",
