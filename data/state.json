@@ -1,16 +1,6 @@
 {
- "held": [
-  {
-   "detail": "",
-   "icon": "\ud83d\udfe0",
-   "id": "https://news.google.com/rss/articles/CBMinwFBVV95cUxONGNFaVg0cnBRWHdTZXBKSGpmWm1MNHlmdWhTME4tRkFQNFBwQ0h2QW4tRVVaeEZJckZqOE4yNDU0dXotX0ppN0U3dUIxQmZ3Q01mV0kyUlRWR25Wa1RCM2RLZDlrVG5WTVlBMl9wblFEQzlmQzFrMW5zaXFYdUFIT0l3QWZZMHhoOWhGajg4d21tR0hlMURMUm94S3FXVWM?oc=5",
-   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxONGNFaVg0cnBRWHdTZXBKSGpmWm1MNHlmdWhTME4tRkFQNFBwQ0h2QW4tRVVaeEZJckZqOE4yNDU0dXotX0ppN0U3dUIxQmZ3Q01mV0kyUlRWR25Wa1RCM2RLZDlrVG5WTVlBMl9wblFEQzlmQzFrMW5zaXFYdUFIT0l3QWZZMHhoOWhGajg4d21tR0hlMURMUm94S3FXVWM?oc=5",
-   "rule": "Attack on an APAC telco or bank",
-   "source": "China Labour Bulletin",
-   "title": "Singapore's MAS puts financial sector on heightened alert amid global cyberattack rise"
-  }
- ],
- "last_morning": "2026-12-23",
+ "held": [],
+ "last_morning": "2026-12-24",
  "seeded": "2026-10-16T10:35:53+00:00",
  "sent": {
   "CVE-2022-0342": "2026-12-17T07:44:48+00:00",
@@ -94,7 +84,6 @@
   "https://news.google.com/rss/articles/CBMiywFBVV95cUxPSl9pemdyemhwNFNLT0wxMHVYdlpTb2FKV3kwbjJJMmtWVlRBVXRmTVBoMEw3SnpuekIwSjk5VGUyMWVJaGs1Ui11b1dJQ1dvdEU3WEpBcHFxVnhWbEVka3NHalVWNjJRVVBHZi1Ub2pwUEh3MlRZbmZsR1NRLWwxN1FWS2VJY2ZVXzlSd3hwbHFnOFZadjc5NlZwWW9UYXdqWHVndndDTHZSM1JSdGRDSWtFWHNqMkJYTkJfM1VNTlJkQ2M3OGdUcHR3ONIB2AFBVV95cUxQNTlNSkJwYWRVOWUyLWUzS3N1ME5QWWs3aldWRlo2MWNxRG5XUkIySE5WcnhjRXJNNjBibVRuTlR0SHl4a0oyckZERFJvOUVkeUZUNWNNbVZsVUZpaHhwbFBHQ3B6OUxxbGI4NnU2YWtmSkYtX296elo0OGEtQlcwdVhjWmV1Ni01VHdFdlpaRUJnQS1aQ1RhSlRPYmk4WFRCa0FZampna1pfM1AwaV8yOVl2QWdZUlR6dmJZWXNoazVDLUU2ZjMxN0JTN3NCUUN5dGZyaEZxeXE?oc=5": "2026-12-22T19:37:12+00:00",
   "https://news.google.com/rss/articles/CBMiywFBVV95cUxPeUtYLUUxajZRWmZYSlRRcHUyd0tXbXpTUEQwSFJFc2FjRVFWZUdBd1NsNmNYYVhjQWxfQ2YyT3A4d3JKNUowd2lGUHhXNTM1ODZ1ZHF0UW9QQS1jUnpzZzZJUjliV0dWd3FXNXMyREtvNTJaWi1TckV3bWIzTkdzU0lSMmt4ajk5UUVZekdMVF9GZmtjeVQ4cFBtMUdxR3JYMm9uSVlyZU1sS2hhMEVxTWJLS0pOZUlKdXJ6YVlQRFpsRXZaaXplMXpRdw?oc=5": "2026-12-09T17:20:04+00:00",
   "https://thehackernews.com/2026/11/vmware-vcenter-hit-by-another-critical.html": "2026-11-24T23:15:43+00:00",
-  "https://thehackernews.com/2026/11/weekly-recap-vmware-0-day-java4shell.html": "2026-11-24T02:34:02+00:00",
   "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html": "2026-12-22T12:03:19+00:00",
   "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html": "2026-12-07T16:13:36+00:00",
   "https://thehackernews.com/2026/12/recap-microsoft-iis-0-day-iphone.html": "2026-12-15T17:01:56+00:00",
