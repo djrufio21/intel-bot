@@ -1,34 +1,6 @@
 {
- "held": [
-  {
-   "detail": "",
-   "icon": "\ud83d\udfe0",
-   "id": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQRHVTaUdEamtzRi1aNXFCcWpoY18xRUJvMlpkUnZRcVJXa1o2TUF2VTRFWmlyQkJiSUdZdDVkbFNjZUJ6dExwTlgzTTB4Ylk1NF9URjMwS3RONkdzWEZYTEY0MkhJY1h5UGhxcXF4amRsbVNmblE0LUx4MGg5ZjhpRFZ2U0tJOEJfQUQwc2tYM0RuVmlCYllvMjFDSUxvdGVZWXhDQ0tad0oydElGbGM1Vld3OWtielNhVWJGUg?oc=5",
-   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQRHVTaUdEamtzRi1aNXFCcWpoY18xRUJvMlpkUnZRcVJXa1o2TUF2VTRFWmlyQkJiSUdZdDVkbFNjZUJ6dExwTlgzTTB4Ylk1NF9URjMwS3RONkdzWEZYTEY0MkhJY1h5UGhxcXF4amRsbVNmblE0LUx4MGg5ZjhpRFZ2U0tJOEJfQUQwc2tYM0RuVmlCYllvMjFDSUxvdGVZWXhDQ0tad0oydElGbGM1Vld3OWtielNhVWJGUg?oc=5",
-   "rule": "Attack on an APAC telco or bank",
-   "source": "LinkedIn",
-   "title": "RBI wants India's banks to prepare for quantum hackers. Here's the challenge - CNBC TV18"
-  },
-  {
-   "detail": "",
-   "icon": "\ud83d\udfe0",
-   "id": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNWUZKQURKQl9SZWxpWnVuSTRmTzZ0dWlrMndUTmFrRGVUQzdFTG9NWlJQN1BNRHR4UUd5Z1JvMGMyLWFtSGNDRmVIRFJQYU1hdWUtVUFjTFhKWFRTaXM4RXV6MS1IbVdKdHBUdFUxM1ZBUU8wNFk0RHJSeGdkVTdUN3N2eEFfcE9OcEFWUDR4dXRSUThaTzFZSURzSDJmaTN2NGQ0aDlQZmZWY3o4OGRtSQ?oc=5",
-   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNWUZKQURKQl9SZWxpWnVuSTRmTzZ0dWlrMndUTmFrRGVUQzdFTG9NWlJQN1BNRHR4UUd5Z1JvMGMyLWFtSGNDRmVIRFJQYU1hdWUtVUFjTFhKWFRTaXM4RXV6MS1IbVdKdHBUdFUxM1ZBUU8wNFk0RHJSeGdkVTdUN3N2eEFfcE9OcEFWUDR4dXRSUThaTzFZSURzSDJmaTN2NGQ0aDlQZmZWY3o4OGRtSQ?oc=5",
-   "rule": "Attack on an APAC telco or bank",
-   "source": "The Live Nagpur",
-   "title": "Bank of India Halts Online Fund Transfers Following Suspected Cyberattack"
-  },
-  {
-   "detail": "",
-   "icon": "\ud83d\udfe0",
-   "id": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNY2Y1UWpLdkpkVElULUpjMExjVlEzWUJ3TzlZRTQxQ1VCMzBoalFobUVDV19TRXRVQ3dTM3VJazhCWC1yNmFLT2FiRGRqUVlHUmRiU3hKY3BsMUdLOU9FTlJCenE4bjZTVFF0dmh5SlJ2YWRkUzNDYW1zV2hjMW9mTjczRFctTlNjUzloTlhXQlgyZUhkN01yWFI2NnVYZVB3Ymx4cVVyNkhEanNuQnFNRmZTRjJaSS1MU2dYM2hrTlRzYkZSVHpzYjR3?oc=5",
-   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNY2Y1UWpLdkpkVElULUpjMExjVlEzWUJ3TzlZRTQxQ1VCMzBoalFobUVDV19TRXRVQ3dTM3VJazhCWC1yNmFLT2FiRGRqUVlHUmRiU3hKY3BsMUdLOU9FTlJCenE4bjZTVFF0dmh5SlJ2YWRkUzNDYW1zV2hjMW9mTjczRFctTlNjUzloTlhXQlgyZUhkN01yWFI2NnVYZVB3Ymx4cVVyNkhEanNuQnFNRmZTRjJaSS1MU2dYM2hrTlRzYkZSVHpzYjR3?oc=5",
-   "rule": "Attack on an APAC telco or bank",
-   "source": "The Hans India",
-   "title": "Bank of India temporarily suspends digital banking services amid cyberattack threats"
-  }
- ],
- "last_morning": "2026-12-24",
+ "held": [],
+ "last_morning": "2026-12-25",
  "seeded": "2026-10-16T10:35:53+00:00",
  "sent": {
   "CVE-2022-0342": "2026-12-17T07:44:48+00:00",
