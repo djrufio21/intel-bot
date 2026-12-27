@@ -1,34 +1,6 @@
 {
- "held": [
-  {
-   "detail": "",
-   "icon": "\ud83d\udfe0",
-   "id": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQak9PSDJYT29ubjVScy0xSkN3T3pnSlFnNm9tMVdDdmxDN0steEl2bXRNRkRXLTNkSGZma3FtcWZmeW1QMFZUVk1jWGR1YUlOdUt4aVpLNUE2X0dOYVpGUmNjTm8yaFAyaC1aWHhxclZPampfY3F1Y0twQWJCYWRiSXY3WllzUzFDdjUxdXM1UEtZVG56VXE5M214b2oxaUQ3bkVZeFZwWXFyaTk4VUFiNUVNYnQxekkzbkxKT0F1R0FnczBnS2tYTTFTcw?oc=5",
-   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQak9PSDJYT29ubjVScy0xSkN3T3pnSlFnNm9tMVdDdmxDN0steEl2bXRNRkRXLTNkSGZma3FtcWZmeW1QMFZUVk1jWGR1YUlOdUt4aVpLNUE2X0dOYVpGUmNjTm8yaFAyaC1aWHhxclZPampfY3F1Y0twQWJCYWRiSXY3WllzUzFDdjUxdXM1UEtZVG56VXE5M214b2oxaUQ3bkVZeFZwWXFyaTk4VUFiNUVNYnQxekkzbkxKT0F1R0FnczBnS2tYTTFTcw?oc=5",
-   "rule": "Attack on an APAC telco or bank",
-   "source": "Gallinews",
-   "title": "Bank Of India Par Cyberattack Ki Koshish; Internet Banking, Mobile Transactions Aur QR Payments Temporary Band"
-  },
-  {
-   "detail": "",
-   "icon": "\ud83d\udfe0",
-   "id": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQaHFhMk94R1ZVcjhQYjY3RkVka25rdFE2SXIzczhSbFhnOHFpbzJHR0sxeldyNElFSnN6NVhsUkFreG5MYjVIVE5PZlRaeWRkcEpBTDNKc3ZYRFdTcEFVTHJlVFFWa0RieDlOSnZ1eTJYcjdtdi1CdXk1NHQ0UlFMTW1XSHpOZ0xIYTBPWXlHclRUVDJveUZUamV3Z0JRSENPN1ZpdVM0M01pamtqVTFyb3hxUzRVYUs0NFEzWF9DWlVMQQ?oc=5",
-   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQaHFhMk94R1ZVcjhQYjY3RkVka25rdFE2SXIzczhSbFhnOHFpbzJHR0sxeldyNElFSnN6NVhsUkFreG5MYjVIVE5PZlRaeWRkcEpBTDNKc3ZYRFdTcEFVTHJlVFFWa0RieDlOSnZ1eTJYcjdtdi1CdXk1NHQ0UlFMTW1XSHpOZ0xIYTBPWXlHclRUVDJveUZUamV3Z0JRSENPN1ZpdVM0M01pamtqVTFyb3hxUzRVYUs0NFEzWF9DWlVMQQ?oc=5",
-   "rule": "Attack on an APAC telco or bank",
-   "source": "Industry Odisha",
-   "title": "Bank of India cyberattack scare: BOI warns of possible customer credential exposure, suspends digital transactions"
-  },
-  {
-   "detail": "",
-   "icon": "\ud83d\udfe0",
-   "id": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNSjhjMklRTFJJd0NEY3VnVVhzZUxqZUxPTWxObTU3UDVXWVdldGRsZzlEUXExSjVpTVdRVUM5ZnB1Z25PUGthRlhYOVpPbklZeDkyazE5Q20zLWhqcVVKbUpJWmhpaHJtdnJELXphNG5jUTUwRFBXeExJMWJHX1JWWFRSMDBpTGM?oc=5",
-   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNSjhjMklRTFJJd0NEY3VnVVhzZUxqZUxPTWxObTU3UDVXWVdldGRsZzlEUXExSjVpTVdRVUM5ZnB1Z25PUGthRlhYOVpPbklZeDkyazE5Q20zLWhqcVVKbUpJWmhpaHJtdnJELXphNG5jUTUwRFBXeExJMWJHX1JWWFRSMDBpTGM?oc=5",
-   "rule": "Attack on an APAC telco or bank",
-   "source": "The 420.in",
-   "title": "Japan Post Bank Suspends International Remittance Service After Customer Data Breach"
-  }
- ],
- "last_morning": "2026-12-26",
+ "held": [],
+ "last_morning": "2026-12-27",
  "seeded": "2026-10-16T10:35:53+00:00",
  "sent": {
   "CVE-2022-0342": "2026-12-17T07:44:48+00:00",
@@ -134,7 +106,6 @@
   "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/": "2026-12-22T19:37:12+00:00",
   "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/": "2026-12-11T15:47:22+00:00",
   "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/": "2026-12-07T16:13:36+00:00",
-  "https://www.bleepingcomputer.com/news/security/remus-malware-steals-gmail-messages-via-fake-google-sheets-extension/": "2026-11-27T02:23:30+00:00",
   "https://www.darkreading.com/cyberattacks-data-breaches/south-korea-singapore-hong-kong-scramble-financial-breaches": "2026-12-09T17:20:04+00:00",
   "https://www.darkreading.com/vulnerabilities-threats/attackers-critical-microsoft-exchange-zero-day": "2026-12-08T05:25:23+00:00",
   "https://www.darkreading.com/vulnerabilities-threats/microsoft-2026-1300-patch-tuesday-fixes": "2026-12-09T02:54:01+00:00",
