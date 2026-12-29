@@ -1,43 +1,6 @@
 {
- "held": [
-  {
-   "detail": "",
-   "icon": "\ud83d\udfe0",
-   "id": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE45UzdWNS1yNzdseEpwMU5ZVVdJQXMwM1hqNklOem5XUFlsOHNuV0FpdXdyNGNFZEFZLWg2VjlYSGpxMlRXc19ZMEE2VDBibWxI?oc=5",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE45UzdWNS1yNzdseEpwMU5ZVVdJQXMwM1hqNklOem5XUFlsOHNuV0FpdXdyNGNFZEFZLWg2VjlYSGpxMlRXc19ZMEE2VDBibWxI?oc=5",
-   "rule": "Attack on an APAC telco or bank",
-   "source": "The Edge Malaysia",
-   "title": "Maybank Singapore's banking platform hit by cyberattack, resulting in S$227,000 in unauthorised fund transfers"
-  },
-  {
-   "detail": "",
-   "icon": "\ud83d\udfe0",
-   "id": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNXzJMSEtSS0VhTUZXMlJkWVEyZG1OWEZiTFBGWlVOd3BMWmxWUHZTNkFhQmEtQ1dONEh1VENyTDVWWFdxVUVkNngzMmtVZlBBSjM2OERaMjYwUDFQSUJCWXdCMXJjdXQ1dFpHSkdTWWUxZjMyWHVWcmpaT19fNnZQNHQyby0tSkZTZXFIOGtNQk53MzBpZGRJenRNRlp6RWE2ZFlkeU9yR255UUlwNUREektDeWVYT01YVC1OYVdGOVZBU0IwWkREemxjNWsyN1BGLUQzTTlDczhoZw?oc=5",
-   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNXzJMSEtSS0VhTUZXMlJkWVEyZG1OWEZiTFBGWlVOd3BMWmxWUHZTNkFhQmEtQ1dONEh1VENyTDVWWFdxVUVkNngzMmtVZlBBSjM2OERaMjYwUDFQSUJCWXdCMXJjdXQ1dFpHSkdTWWUxZjMyWHVWcmpaT19fNnZQNHQyby0tSkZTZXFIOGtNQk53MzBpZGRJenRNRlp6RWE2ZFlkeU9yR255UUlwNUREektDeWVYT01YVC1OYVdGOVZBU0IwWkREemxjNWsyN1BGLUQzTTlDczhoZw?oc=5",
-   "rule": "Attack on an APAC telco or bank",
-   "source": "megaproject.com",
-   "title": "Maybank restricts Singapore web banking after cyberattack triggers SUSD 227,000 in \u2018unauthorised transfers\u2019"
-  },
-  {
-   "detail": "",
-   "icon": "\ud83d\udfe0",
-   "id": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNZE54Ylg2R0FleHZob2pmV3FQX2dGX21IbWU5XzM5dllJNk5aSG9WeERPSXo3VjZBc2JoOW13N2NWa3IwdTcydnIyQVV2UDBfV2l2TEdtTUx3NXpIOVQ0S1NESWxIck92c09yNzVYclpjSVlaTG9GUmN1Qy01SVkxY1M4bHRKMVA5a1ZXNjJUZDQxNHRVU2lqUmwtZw?oc=5",
-   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNZE54Ylg2R0FleHZob2pmV3FQX2dGX21IbWU5XzM5dllJNk5aSG9WeERPSXo3VjZBc2JoOW13N2NWa3IwdTcydnIyQVV2UDBfV2l2TEdtTUx3NXpIOVQ0S1NESWxIck92c09yNzVYclpjSVlaTG9GUmN1Qy01SVkxY1M4bHRKMVA5a1ZXNjJUZDQxNHRVU2lqUmwtZw?oc=5",
-   "rule": "Attack on an APAC telco or bank",
-   "source": "LinkedIn",
-   "title": "Hackers Drain Singapore Bank Accounts Highlighting Growing Threat to Digital Money"
-  },
-  {
-   "detail": "",
-   "icon": "\ud83d\udfe0",
-   "id": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNekI0MHFfbUVHalhZN3dlRG5xVnN5dk9IWEtMdm5zMVF0clBicklnaWkzcVZORVgtcFhqSW5HYkRLekkzQkR1bEE1M0F1M1dFM01EOVUwWTltVUQya1pKNmxieGNfNXd1RVl6R05rX2FlckZSQmlUdjBQdElGNklGWEpCTUtoQ005TF9ITTFVNlh6c0gxYmdFRGJ4TktuUG16aDlka3Q3eGx1WjFSYUE4NVEtUUhsTlkwWHc?oc=5",
-   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNekI0MHFfbUVHalhZN3dlRG5xVnN5dk9IWEtMdm5zMVF0clBicklnaWkzcVZORVgtcFhqSW5HYkRLekkzQkR1bEE1M0F1M1dFM01EOVUwWTltVUQya1pKNmxieGNfNXd1RVl6R05rX2FlckZSQmlUdjBQdElGNklGWEpCTUtoQ005TF9ITTFVNlh6c0gxYmdFRGJ4TktuUG16aDlka3Q3eGx1WjFSYUE4NVEtUUhsTlkwWHc?oc=5",
-   "rule": "Attack on an APAC telco or bank",
-   "source": "CoinCodex",
-   "title": "Malaysia's Maybank Singapore Cyberattack Hits 1,160 Customers, Triggers S$227K Losses"
-  }
- ],
- "last_morning": "2026-12-28",
+ "held": [],
+ "last_morning": "2026-12-29",
  "seeded": "2026-10-16T10:35:53+00:00",
  "sent": {
   "CVE-2022-0342": "2026-12-17T07:44:48+00:00",
