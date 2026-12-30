@@ -1,25 +1,6 @@
 {
- "held": [
-  {
-   "detail": "",
-   "icon": "\ud83d\udfe0",
-   "id": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOVFFsSUIyX3pUSFEwUzRrcVM1REJOSjRkYTJTS3ZDa042N2s5UjVZaUJBY3BrYW02bVRLM3Yxd3hpa2tBSXJwMV9EbHBjdG5DVkwwZkFWMXUtYjZNLXBHNEpGcXl5Wk9rMEdOMVVRMGQ5Sk1TdDNCdXpwaTNsS1VaRWpmZWtOSDZFbXB6MWpnT1dhSDFoTGdiTHplYmpsd1lfeE1QX0IwZHIxaFhFeGRIM3JZbjVDXy16OUE?oc=5",
-   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOVFFsSUIyX3pUSFEwUzRrcVM1REJOSjRkYTJTS3ZDa042N2s5UjVZaUJBY3BrYW02bVRLM3Yxd3hpa2tBSXJwMV9EbHBjdG5DVkwwZkFWMXUtYjZNLXBHNEpGcXl5Wk9rMEdOMVVRMGQ5Sk1TdDNCdXpwaTNsS1VaRWpmZWtOSDZFbXB6MWpnT1dhSDFoTGdiTHplYmpsd1lfeE1QX0IwZHIxaFhFeGRIM3JZbjVDXy16OUE?oc=5",
-   "rule": "Attack on an APAC telco or bank",
-   "source": "The Sun Malaysia",
-   "title": "Cyberattack compromises data of 494,000 customers at Singapore lottery operator"
-  },
-  {
-   "detail": "",
-   "icon": "\ud83d\udfe0",
-   "id": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPd3MtOVhDNnlqek8tWTNvWjJtRmJEa3hTMTM5Ykdpa0s3SUUxci1EN0dlZjBFSzg2V25MVW1RckhaVVU0TjNsVThnN2tzRlloalZKVmJyblBFaHZwazFJYW5CTllzTWFvMVRidlAtYU5EdW1XMjZLQ3NnUHhFcmp2TVJ3bG8wcFRXSUY2UEVId2Z5SXFJcGlUMjR6UU1MMVRoWmNfUXVJX2l2eUZobWVZNmVxQjBDQm55cERiVjRpdC0wekZPMmFz?oc=5",
-   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPd3MtOVhDNnlqek8tWTNvWjJtRmJEa3hTMTM5Ykdpa0s3SUUxci1EN0dlZjBFSzg2V25MVW1RckhaVVU0TjNsVThnN2tzRlloalZKVmJyblBFaHZwazFJYW5CTllzTWFvMVRidlAtYU5EdW1XMjZLQ3NnUHhFcmp2TVJ3bG8wcFRXSUY2UEVId2Z5SXFJcGlUMjR6UU1MMVRoWmNfUXVJX2l2eUZobWVZNmVxQjBDQm55cERiVjRpdC0wekZPMmFz?oc=5",
-   "rule": "Attack on an APAC telco or bank",
-   "source": "Tekedia",
-   "title": "Maybank restricts Singapore online banking after cyberattack triggers S$227,000 in unauthorised transfers"
-  }
- ],
- "last_morning": "2026-12-29",
+ "held": [],
+ "last_morning": "2026-12-30",
  "seeded": "2026-10-16T10:35:53+00:00",
  "sent": {
   "CVE-2022-0342": "2026-12-17T07:44:48+00:00",
