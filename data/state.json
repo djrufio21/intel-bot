@@ -1,5 +1,51 @@
 {
- "held": [],
+ "held": [
+  {
+   "detail": "Other noteworthy stories that might have slipped under the radar: Pentagon unveils new cyber strategy, ZeroTier hacked via suspected zero-day, Google adds cryptanalysis safeguards. The post In Other News: Anthropic Foils Cyberattacks\u2026",
+   "icon": "\ud83d\udfe0",
+   "id": "https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/",
+   "link": "https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/",
+   "rule": "Zero-day in a major vendor",
+   "source": "SecurityWeek",
+   "title": "In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor"
+  },
+  {
+   "detail": "",
+   "icon": "\ud83d\udfe0",
+   "id": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZ0F3NWVTYjliUHllclM2SEhHcWU2T3c3VUhxRFlvV041c0pFSldSZEhnTm9uSEpKeWFTQV8yM0lJQVJjRUJEVlZWLTF5aEtQc0hINFZvc2lHRVNiV1hIeW5TYzV0UGlIV2FaZjFYaThmVjFlemNoZ3BsazVubkdZc003bkFFaXNxQ2JhbTRvaHk3cGtTdHJNN0xHVG9oWVRaUmhOSkd1WGNjd1RRbWlsZHVjS1Ezc3Z2ZnRNedIBwgFBVV95cUxOdzdlaHNsa29YTlh5RVlpeGpITWJ3R0oydWVBbExKQjdzR2xoZU5SWXd2WkZuWFlZX1NVR3kyRjNGSDdXdXQtdG52ZnBfNVRjZzd3UDhtVXI5RXFLUWFESFYtOVlzTHpyN0ZaT1Y2WERwZG1yZkQ5RGp1UFBSUlFnd0MwVTZweTUxUW5CWHQzWHB0R2l5QzB5NUR4ZXgxbWx1ckRsLXh6ZGtjZmlMbm56OVdTRDBYLXozVGJOT3JWWkFZQQ?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZ0F3NWVTYjliUHllclM2SEhHcWU2T3c3VUhxRFlvV041c0pFSldSZEhnTm9uSEpKeWFTQV8yM0lJQVJjRUJEVlZWLTF5aEtQc0hINFZvc2lHRVNiV1hIeW5TYzV0UGlIV2FaZjFYaThmVjFlemNoZ3BsazVubkdZc003bkFFaXNxQ2JhbTRvaHk3cGtTdHJNN0xHVG9oWVRaUmhOSkd1WGNjd1RRbWlsZHVjS1Ezc3Z2ZnRNedIBwgFBVV95cUxOdzdlaHNsa29YTlh5RVlpeGpITWJ3R0oydWVBbExKQjdzR2xoZU5SWXd2WkZuWFlZX1NVR3kyRjNGSDdXdXQtdG52ZnBfNVRjZzd3UDhtVXI5RXFLUWFESFYtOVlzTHpyN0ZaT1Y2WERwZG1yZkQ5RGp1UFBSUlFnd0MwVTZweTUxUW5CWHQzWHB0R2l5QzB5NUR4ZXgxbWx1ckRsLXh6ZGtjZmlMbm56OVdTRDBYLXozVGJOT3JWWkFZQQ?oc=5",
+   "rule": "Attack on an APAC telco or bank",
+   "source": "Gulf Times",
+   "title": "India asks banks to simulate cyberattacks as 'AI-powered threats mount' | Gulf Times"
+  },
+  {
+   "detail": "",
+   "icon": "\ud83d\udfe0",
+   "id": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPdVZUcGJjcDRYMU5fUXhTdEJnQVRZM1Q4MDhrNGdtRVozSVdWdEdCRC1MbUViYlMwOUllaE5WLXhLdXpKTUFPaDFkaG5MWkNFMlZ5S1l0YTNXcUxwaVBvVkFJYjVENGIzNl9WUVA1RFBWZjBXdW9CZ0s0SXAycmVoaUFRdVp4SjdjVnIwVFpqSjZuV0F6OXRJY01hYXE2UDlzSjB1b3ZrTl9wa2pHQ2hjQ2xSdnVrZ0ZQN1pON1NzajJwSHhNeVE?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPdVZUcGJjcDRYMU5fUXhTdEJnQVRZM1Q4MDhrNGdtRVozSVdWdEdCRC1MbUViYlMwOUllaE5WLXhLdXpKTUFPaDFkaG5MWkNFMlZ5S1l0YTNXcUxwaVBvVkFJYjVENGIzNl9WUVA1RFBWZjBXdW9CZ0s0SXAycmVoaUFRdVp4SjdjVnIwVFpqSjZuV0F6OXRJY01hYXE2UDlzSjB1b3ZrTl9wa2pHQ2hjQ2xSdnVrZ0ZQN1pON1NzajJwSHhNeVE?oc=5",
+   "rule": "Attack on an APAC telco or bank",
+   "source": "Thekanal",
+   "title": "Bank of India Loses \u20b95.22 Crore in Cyber Fraud as Hackers Exploit Authentication Loophole"
+  },
+  {
+   "detail": "",
+   "icon": "\ud83d\udfe0",
+   "id": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQYzdFY2dNVEJBdm9zWjBJRlU5MTlYLVJRZUY2WWx0STR5aElNdTVfbEt0TW1nMXNnRGluS0VZRFhSM0ttbzl6RTA0UlZMOEphc2tTQkw0U3lhSS1HSmYtcHBqS3lhYlVCLTB0U1hrazNtQTFxeE05S24zVUlJU21ZWWlVYXBJMjBncHdudk0xWU1DVWFvXzhkY1g0ZmpDZTlIS01INUxGQUZiZ3dBRERvRDZta0Zwc3pwQV9JamlyNGxqZTQ?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQYzdFY2dNVEJBdm9zWjBJRlU5MTlYLVJRZUY2WWx0STR5aElNdTVfbEt0TW1nMXNnRGluS0VZRFhSM0ttbzl6RTA0UlZMOEphc2tTQkw0U3lhSS1HSmYtcHBqS3lhYlVCLTB0U1hrazNtQTFxeE05S24zVUlJU21ZWWlVYXBJMjBncHdudk0xWU1DVWFvXzhkY1g0ZmpDZTlIS01INUxGQUZiZ3dBRERvRDZta0Zwc3pwQV9JamlyNGxqZTQ?oc=5",
+   "rule": "Attack on an APAC telco or bank",
+   "source": "The Straits Times",
+   "title": "Singapore banking body\u2019s pledge to cover cyberattack losses welcome, but execution is key"
+  },
+  {
+   "detail": "",
+   "icon": "\ud83d\udfe0",
+   "id": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOcDZvTEViaW15ekF4YlZqdnAyUWFvLV9EajFjNWtoY1hjQkJFWG5yanlhNktpSXdpekxUaXpzZmprVHNaWFNiX2tSS2lUNVhldlp3a1IwV3NyQXozN2s1YXAtOTZjVXFOV2dSSjlIX3dXaTRBUmJCanlEcmlqTzFLM2ZWYjJHNGhOOE9LdHEtZlFkbDMwTGlEZzllOXU0R0g0YnIyel9n?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOcDZvTEViaW15ekF4YlZqdnAyUWFvLV9EajFjNWtoY1hjQkJFWG5yanlhNktpSXdpekxUaXpzZmprVHNaWFNiX2tSS2lUNVhldlp3a1IwV3NyQXozN2s1YXAtOTZjVXFOV2dSSjlIX3dXaTRBUmJCanlEcmlqTzFLM2ZWYjJHNGhOOE9LdHEtZlFkbDMwTGlEZzllOXU0R0g0YnIyel9n?oc=5",
+   "rule": "Attack on an APAC telco or bank",
+   "source": "Analytics India Magazine",
+   "title": "India\u2019s Banks are Losing to Hackers in the Race Against Time"
+  }
+ ],
  "last_morning": "2026-12-31",
  "seeded": "2026-10-16T10:35:53+00:00",
  "sent": {
@@ -90,6 +136,7 @@
   "https://news.google.com/rss/articles/CBMiowFBVV95cUxNTUljMDFRR0VkdkNnNlBhWksyZHQwemUta0hVaDdCS2VtaDVRM1g3N25sTDFTX05FNWtmVFBmU20zVlUyOS1RU1pLRm8tckVCME5nZDQyMnQ3U3hVbmtNYXlaeXlVZUxneEx3OHY3WEl0Rm45bXFwa2VuTlBCXzdKdTlQdzRabkNZRWp5TTI1U3dyQVllX1N5c2J1UGsySVNlOFhn?oc=5": "2026-12-13T13:50:58+00:00",
   "https://news.google.com/rss/articles/CBMiowFBVV95cUxQMlpqVE5zLVlJMkZHMkpGeWZjUzZzdkpHeWdwb09saTlycjROQ3FuZVJDMmJfU0xGc3Azd3BnZ2xOeHNkUmdPZzNwVUk1SUlmNTJZSElrMms2dGtjZlRWQUVOdUlJdDJTS2xPLXVWbFN5SThFUzI2TExhS2p4TVh2LVprTzkzdk1oOEZjckZkQnJidzRvbzRyNmJCYkJ5TGdINkhN?oc=5": "2026-12-21T23:14:38+00:00",
   "https://news.google.com/rss/articles/CBMipAFBVV95cUxPNGxtenowMUlvS0dRNEp6TEE5NWdzNVh2QTdXelJXbFk2dnBfZkVXNXdRbDZmVFUyc3BQUjE2U3RsWWw1eXdSNlNSUndtZ1lYbHBMY1R2ZU5ZNWxaTUluTkhNdjA0N2s3UUM3aHgzZjEySnhTMndnZ3JMdTl5NHJIcWZ6S1I0Y0FhdzRlRXFBdnRBQXl0a3RXMkRMNlhkNUp2eE95aQ?oc=5": "2026-12-21T23:14:38+00:00",
+  "https://news.google.com/rss/articles/CBMipgFBVV95cUxOcDZvTEViaW15ekF4YlZqdnAyUWFvLV9EajFjNWtoY1hjQkJFWG5yanlhNktpSXdpekxUaXpzZmprVHNaWFNiX2tSS2lUNVhldlp3a1IwV3NyQXozN2s1YXAtOTZjVXFOV2dSSjlIX3dXaTRBUmJCanlEcmlqTzFLM2ZWYjJHNGhOOE9LdHEtZlFkbDMwTGlEZzllOXU0R0g0YnIyel9n?oc=5": "2026-12-31T15:43:17+00:00",
   "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPdm1Cd2pVQkFqdjltYXpHTWNjMDVoMG9nenJ0cnFiblVvSktFemxyTE1EU3BsM1BGVnJveEFGWWJ6UDBwcXBkVEhiSlgzck1aVHdybGN5Rms4TWVlakpQMkVkUmx3ZU1ZbGRaQjY0RU14ZVpaV0V6VXlXQmRfekQ5YWtHZldjQW1sTlAxZDhzd2tvVFRpM3VOdFN1Z2h1NG5xWmVaQWR5NFI?oc=5": "2026-12-25T01:46:07+00:00",
   "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRTMxSVY4ZWRJQThwS2poYUhadlY4MnJrZWRVOWRMaFVEZllTOVJuS2Rib1dId0IxTTNtMFk0bXBNVWdhc1QzOV9fQmVsRWVkaDNFaUdmdjZWNkFBUzQ1MUxQejRiOFZDNDhsOUNZRXI0a25TZVFyZlB1cjFia3JBdWZHVW1wRXJLbm01bkR3STBlN3F5ZEdlcmt2VEFmV0MyY2lDeHlnbjdLeWc?oc=5": "2026-12-28T03:16:35+00:00",
   "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNSy00OTlGRGdKcS01Sy12ajliam1KclIxRk1zZ0VnZ1JjS1JBVE5IZVNhbkg2MlBtOGFZM0VTdkdPLU5DcnZEdjZ3ejM5ZW82MERtTllhQlVib2tzTXAtNVlaZHJWQzh0N0ludVR0a1M4VFZYX1piUV9sVE1Eal9uWlkzQVppdkZsazVQazRMQ2Z1dXBCVjJJSGVfOUM4NzBKWWVjMUlHWk5sRzDSAbABQVVfeXFMTzA3aEJ4cWtPbWR1c1JWZTZLM0VLSmJPaWRGZEx5OFEtaFk1anJHbmNlYWxZVmRPaF9hS1hsOElPLWZzblc5RkNaMVU2V05jZXptZGdRblVTcExwRkRDQnRfQ2htdXF5cDd5YW5vS2htTnNjR3IwVEZZUkJobmZ4d3JrVERDendVcDV2d0FIUE1IRjdScTR1ZlJwTDBuY1RxS0k0V2ZNMGVWT1MzUlB5N0c?oc=5": "2026-12-20T16:18:14+00:00",
@@ -110,6 +157,7 @@
   "https://news.google.com/rss/articles/CBMiugFBVV95cUxOVFFsSUIyX3pUSFEwUzRrcVM1REJOSjRkYTJTS3ZDa042N2s5UjVZaUJBY3BrYW02bVRLM3Yxd3hpa2tBSXJwMV9EbHBjdG5DVkwwZkFWMXUtYjZNLXBHNEpGcXl5Wk9rMEdOMVVRMGQ5Sk1TdDNCdXpwaTNsS1VaRWpmZWtOSDZFbXB6MWpnT1dhSDFoTGdiTHplYmpsd1lfeE1QX0IwZHIxaFhFeGRIM3JZbjVDXy16OUE?oc=5": "2026-12-29T21:31:34+00:00",
   "https://news.google.com/rss/articles/CBMiuwFBVV95cUxObU53R2FEQ0FJXzZsSjBNaUhKSkpVZlp5dHlxVjl5cEdMOHdyZmE3WUtueGhyN2RTd1ZtY29MaTBTNmFlX0ZGdV9sa0hnS2sxVnlLeXpqVW9IUlhuSnJZNmlsUEJWcVBLYURuNnhHM2xQalRCNjctZmowTmZPMDE5THBjZWxqcGJMeE9MeWtyNVZMdGhYZHpuUlBQVC1xWENkQ0RiYWFjMS10TUFEZ01HR3dNdVlqTWpLN0ZR0gHDAUFVX3lxTE91WVNaRi11ejdBMW9QNmhkMFhhUEV0b3RSZFEtYTY0R011a1VRNktxSF80VUVPRk5VR1habk9YSE02dVhlX1lYUmFiVHQ2R3RwSDZFTXh2aHJHZmthYkxGZVVxNkdNeUI0NjVycGs0LVhIZE5LMVRmLXlDakY1MzVvZ3JvMmlPMWJ0WnVvaHhleVA5b1dzQ0lib3dOcmtHb0lCSk5Cb1VRaTVsTUZCTHNEa3FYcDRZLWFWZ3Z3U05HZlhvYw?oc=5": "2026-12-30T09:51:55+00:00",
   "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPNlZOXzVhY1AzdkpuamkxVHZfbWdQYnczc3VUNk5PRkhzYkdValFySjhESmUzSjZpMnRtMWVxZFVPMmlCc3dJOG9Ccm5uOXk2bHBfaXBveGZPS1EzUk5YMHJrUWxqRVRFd2FKSlF6emxfWjFBcUJ0YlBUcWdxRGh4SWJmTkRZUUJFV0FlYkhUTXpZNkQxNTJSd0pZcTNaVVBFMnIzWDFKVDZIbzI2UXZGaG9XUk82bjFOaXc4?oc=5": "2026-12-14T05:18:26+00:00",
+  "https://news.google.com/rss/articles/CBMivAFBVV95cUxNZ0F3NWVTYjliUHllclM2SEhHcWU2T3c3VUhxRFlvV041c0pFSldSZEhnTm9uSEpKeWFTQV8yM0lJQVJjRUJEVlZWLTF5aEtQc0hINFZvc2lHRVNiV1hIeW5TYzV0UGlIV2FaZjFYaThmVjFlemNoZ3BsazVubkdZc003bkFFaXNxQ2JhbTRvaHk3cGtTdHJNN0xHVG9oWVRaUmhOSkd1WGNjd1RRbWlsZHVjS1Ezc3Z2ZnRNedIBwgFBVV95cUxOdzdlaHNsa29YTlh5RVlpeGpITWJ3R0oydWVBbExKQjdzR2xoZU5SWXd2WkZuWFlZX1NVR3kyRjNGSDdXdXQtdG52ZnBfNVRjZzd3UDhtVXI5RXFLUWFESFYtOVlzTHpyN0ZaT1Y2WERwZG1yZkQ5RGp1UFBSUlFnd0MwVTZweTUxUW5CWHQzWHB0R2l5QzB5NUR4ZXgxbWx1ckRsLXh6ZGtjZmlMbm56OVdTRDBYLXozVGJOT3JWWkFZQQ?oc=5": "2026-12-31T15:43:17+00:00",
   "https://news.google.com/rss/articles/CBMivAFBVV95cUxQRHVTaUdEamtzRi1aNXFCcWpoY18xRUJvMlpkUnZRcVJXa1o2TUF2VTRFWmlyQkJiSUdZdDVkbFNjZUJ6dExwTlgzTTB4Ylk1NF9URjMwS3RONkdzWEZYTEY0MkhJY1h5UGhxcXF4amRsbVNmblE0LUx4MGg5ZjhpRFZ2U0tJOEJfQUQwc2tYM0RuVmlCYllvMjFDSUxvdGVZWXhDQ0tad0oydElGbGM1Vld3OWtielNhVWJGUg?oc=5": "2026-12-24T15:54:23+00:00",
   "https://news.google.com/rss/articles/CBMivgFBVV95cUxNVmRZV21jdzZQMHJIelA3V1VDYWdmalpDcDI0VThOSkJVTURaM082R2diVUJocWhSR3VteEJlbDZ0dGxMYkxPa2NzRHltYmNueHhKZEZOR3F2ekU3YVRSaUxKYU9tdzh6b1ZIQ2JIQTNFcHRUR2lqak40MnJSZHZ6elJpSlc3Snh6YzNlcXZ3SmRtT2xuQllmT3JZQ0Z5ZWtONzA0ZjZmMDR4dERub0xlUFA2OW9wdVRxdkpmSlN3?oc=5": "2026-12-19T13:33:43+00:00",
   "https://news.google.com/rss/articles/CBMivwFBVV95cUxPSFJLbUxiUktkWVVsNGwxSlQwMXlQNXllVEtKbWZHWkJ5R09INUJkMFpNZzZNTDZVMVlRdUpBcVM1OVNvdVZWVktkVllBXzhpQ080NzB6RG9SVjJHMFg0ZzctY3lXSUVKbjNsUGxjR3NUWHh1dFRPZFByQklhSXBTd0s4WUk0ckZpejhzQmxTSExnQ0lBdVVKeUtVMGJfN0hWeUdvc2lJSzczcHQ4TDJ1SHM1aHVfZHJLQzdyREdXUdIBxAFBVV95cUxQeXNQNkZhOW5rbW4xMy1Fd21RRjJFWkxIYjIzZlZCbGlKSHl5MEFzM1ZjbU5SVEVoMW9mbWpWUFhjeGpyeXdnZ1NOcmZCLXowRklLTG1oQks5UDVoUzlqNU9KRFZNbUxJQ20taWVueDJIc3dYX09DdlRESFZPQWNvVkN6cjlxZjhKbm9jOGNuVmZMVFQ1UzJ4czBYblJ2QjdyaW1FTEVJV1FiT1J6YmdRN3RBVTJGTjJaOU42M0VnbU1oVFNu?oc=5": "2026-12-24T00:46:43+00:00",
@@ -123,8 +171,10 @@
   "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQUmR4SWlaM0tXd2lIMWhNODgwdmk0RjQ3OWt4NnpPckdwa3YwQlVRM0VveHBwMHhmTE1ydEtBY2hOc1VBbktFN0tPTWh3Q0dEN2hsWDZYNk8xSTlnOW1Cekd2OXBDOEJWaE9RQVFsUVVPbkptODhaQ2xNdkJkSzRrT0RlU196M0JtOS16UVNTdjF6cGtkTmRORF9lOVhRQ2NOdDN2TkdTeVJOZ0tSdm1ZZ21hVTBqdllxLXJVSzI5RnRfQQ?oc=5": "2026-12-28T03:16:35+00:00",
   "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQaHFhMk94R1ZVcjhQYjY3RkVka25rdFE2SXIzczhSbFhnOHFpbzJHR0sxeldyNElFSnN6NVhsUkFreG5MYjVIVE5PZlRaeWRkcEpBTDNKc3ZYRFdTcEFVTHJlVFFWa0RieDlOSnZ1eTJYcjdtdi1CdXk1NHQ0UlFMTW1XSHpOZ0xIYTBPWXlHclRUVDJveUZUamV3Z0JRSENPN1ZpdVM0M01pamtqVTFyb3hxUzRVYUs0NFEzWF9DWlVMQQ?oc=5": "2026-12-26T15:53:18+00:00",
   "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPU3QyQWpPTnFoaUZ0QkZrOHJDUWppa1poWnVoU2M2Nmotanc0QUJWSHlfdWlWR2hSbXVSNEZ1cWJKQlMyUWtHSzRYY3JvLVhHTmUzdEw5dTQ5X2U2bDVhWWJ4Q1k3MW0wVUtUMFZBQWwzcHZ0UktSTE1UeWpES1hFYUFHQmNTQW4xd0JkRk1oUXB2SDgxTGVPV0ZCckppQ2Jna2EwMWFOYXJmbWpGeDJMVzJ6d0RibTl1RGZaQm44b3NYd2s?oc=5": "2026-12-28T12:23:45+00:00",
+  "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQYzdFY2dNVEJBdm9zWjBJRlU5MTlYLVJRZUY2WWx0STR5aElNdTVfbEt0TW1nMXNnRGluS0VZRFhSM0ttbzl6RTA0UlZMOEphc2tTQkw0U3lhSS1HSmYtcHBqS3lhYlVCLTB0U1hrazNtQTFxeE05S24zVUlJU21ZWWlVYXBJMjBncHdudk0xWU1DVWFvXzhkY1g0ZmpDZTlIS01INUxGQUZiZ3dBRERvRDZta0Zwc3pwQV9JamlyNGxqZTQ?oc=5": "2026-12-31T15:43:17+00:00",
   "https://news.google.com/rss/articles/CBMixAFBVV95cUxNUkNYX2dXaUpXakNJQU9SYjRWbXo2cnhtQmVHYUFNS3A1VE9FWHQyUm9ZclgyeEhWRkhPXzlLZ0JhZW5VdW9VMGpwOHdWVG51YkNjaTYtVldnVXBlNWNILWZQaTlqV1dTdm1PejJpT3VaT3llZXo0aW9WcTlDYzZUOUJuZFNPOXdjM2huZEQ3cFdQSy1pNmYxTDVPR3BOcU9SWElqNW5qUFR1TUszVmJIRTdGTEQxUThMSnlySW02a281SF9f?oc=5": "2026-12-24T00:46:43+00:00",
   "https://news.google.com/rss/articles/CBMixgFBVV95cUxNTUtUQTR6M25jMFBjSDkxSGRiMG9yWS1BRmRDa01ScXpNckZwYTl3R0xKd01jT1dWVTJpMTVERjVvODdoMHU0ZWxRcjBCM3poZ1lfRFU1c1I2T0xMay1LeE5lRmtYTmlFM1lDYU9jSWFadTRXNlcwbmRqN1F5ekVrbWc1eFE2c2pqSGVXUkI3Q2tMUENBb2EzNU1neXBVWjRTWHZfUjZVeThoUTBNanEtcnF4b0tmV053aDBBRGNqY3VkNEhZM1HSAcsBQVVfeXFMT1BkNFRwYk0yLTgzVTg2MzlBeXBsWTIyN1VxdDZoUGFrVTQ1ck1CSjZxQ1U3YTd0U2pXdVdOM3U4NjlJTExKNF9sTVFXb3FZb3JZdklzdEJJcFc5d0ZCZGw4T1J4N3lCeFJhZld6VzIyMTN0V1ltZjVQWFVqTTJBRk5DRkEzT0E1YnVBRGEyV0szT3JwbzJveF91Vk9NSXpCVTY2SXJiYlF4OEtvLVlycnB2YVRWRlBzMWh0SklsMG1xeEhCaGVVajhPWXc?oc=5": "2026-12-26T02:37:30+00:00",
+  "https://news.google.com/rss/articles/CBMixgFBVV95cUxPdVZUcGJjcDRYMU5fUXhTdEJnQVRZM1Q4MDhrNGdtRVozSVdWdEdCRC1MbUViYlMwOUllaE5WLXhLdXpKTUFPaDFkaG5MWkNFMlZ5S1l0YTNXcUxwaVBvVkFJYjVENGIzNl9WUVA1RFBWZjBXdW9CZ0s0SXAycmVoaUFRdVp4SjdjVnIwVFpqSjZuV0F6OXRJY01hYXE2UDlzSjB1b3ZrTl9wa2pHQ2hjQ2xSdnVrZ0ZQN1pON1NzajJwSHhNeVE?oc=5": "2026-12-31T15:43:17+00:00",
   "https://news.google.com/rss/articles/CBMixwFBVV95cUxNX0d5NDdEdUpJV3lNejR0N0JkTTlUVTRENXRFSDdvNnYxSENmUDI1dVJwb040b1QwZWJwSmNqcWI2emZBa1lnaFRPN1pXbkh4ZkVubmRoY05wYktxdXVSemdWSzE5Rk5RRHpNVWo5QWJsaVpxMTFrcm5wSUpnMWhFdGJ1cldpcUlMWl9GNXZUTGg2X2ZDNC1aNkg5VExHb3k3eFc5d0QzUHpDWnl4dHA2ZlZtaVB4Y2J2d29FeEhnM3pLVG80S19R?oc=5": "2026-12-27T23:14:36+00:00",
   "https://news.google.com/rss/articles/CBMixwFBVV95cUxPd3MtOVhDNnlqek8tWTNvWjJtRmJEa3hTMTM5Ykdpa0s3SUUxci1EN0dlZjBFSzg2V25MVW1RckhaVVU0TjNsVThnN2tzRlloalZKVmJyblBFaHZwazFJYW5CTllzTWFvMVRidlAtYU5EdW1XMjZLQ3NnUHhFcmp2TVJ3bG8wcFRXSUY2UEVId2Z5SXFJcGlUMjR6UU1MMVRoWmNfUXVJX2l2eUZobWVZNmVxQjBDQm55cERiVjRpdC0wekZPMmFz?oc=5": "2026-12-29T21:31:34+00:00",
   "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNQ0hIRVRHM011clo2TjhyUmd0N0JQRTFmTjNuVFc2bTJCYUlkZ1BZeUplTm1zTmdrM3Z5U0ppVzJpOURqTEFlS3ZQeWlnVXBLMm95N2dBVHZMc2hqU1Fwb0hibHZJSHpHOHYyU2duS0ZGbkg4WWFSNE4tMkVOWkRTYVRzTU5hTlFzb3RxTllOZTlta0trRjZ5UlRmWVd0ZURkTmZDM1BKWU1mZWFBSTB3enAwYkxSTzhtNTdXdTdXRkJZenhmalQxZg?oc=5": "2026-12-30T09:51:55+00:00",
@@ -151,6 +201,7 @@
   "https://www.darkreading.com/vulnerabilities-threats/microsoft-2026-1300-patch-tuesday-fixes": "2026-12-09T02:54:01+00:00",
   "https://www.securityweek.com/apple-resolves-ios-zero-day-linked-to-highly-targeted-attack/": "2026-12-22T12:03:19+00:00",
   "https://www.securityweek.com/australia-post-data-breach-impacts-5-3-million-people/": "2026-12-10T07:06:18+00:00",
+  "https://www.securityweek.com/in-other-news-anthropic-foils-cyberattacks-100k-starlink-hack-linux-backdoor/": "2026-12-31T15:43:17+00:00",
   "https://www.securityweek.com/microsofts-december-patches-fix-1300-flaws-but-not-the-exchange-zero-day/": "2026-12-09T02:54:01+00:00"
  }
 }
