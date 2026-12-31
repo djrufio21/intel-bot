@@ -1,52 +1,6 @@
 {
- "held": [
-  {
-   "detail": "",
-   "icon": "\ud83d\udfe0",
-   "id": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPYUxfUl9yTHFjd0RYYl9aRFlVaFRkR0dNOE5icWdKRjNMSjJlVTEtWFhXa2F0SVFTVzhrQ3Y0bDNoamtIaHhkelhrRnB6ZENDOTc3TklGTWlkSW96Vmd1M0xyT3ItSzJ2dmtUb050ckJwNk1yVGNqOEpXcGRVaHhSZVh2Z2FyQXJZX0s0akV2dGNvR3FwSlZpQzBua0F6MTFjeER6a1UxTzltM3FTX1RSSldGMUh0Wno2UG5wZ0xnTFQ?oc=5",
-   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPYUxfUl9yTHFjd0RYYl9aRFlVaFRkR0dNOE5icWdKRjNMSjJlVTEtWFhXa2F0SVFTVzhrQ3Y0bDNoamtIaHhkelhrRnB6ZENDOTc3TklGTWlkSW96Vmd1M0xyT3ItSzJ2dmtUb050ckJwNk1yVGNqOEpXcGRVaHhSZVh2Z2FyQXJZX0s0akV2dGNvR3FwSlZpQzBua0F6MTFjeER6a1UxTzltM3FTX1RSSldGMUh0Wno2UG5wZ0xnTFQ?oc=5",
-   "rule": "Attack on an APAC telco or bank",
-   "source": "The Edge Singapore",
-   "title": "Maybank Singapore\u2019s cyberattack exploited two flaws in web banking security"
-  },
-  {
-   "detail": "",
-   "icon": "\ud83d\udfe0",
-   "id": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9GbUJpaURNMjk1TS1yOXdOcXNmLU94Z3BwZ3g2dVBoN21zaXFaMzRNcTc2RXotQ0xjWEFfMTY3TTZrQU4xUmlTMVNucUhQNFdO?oc=5",
-   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9GbUJpaURNMjk1TS1yOXdOcXNmLU94Z3BwZ3g2dVBoN21zaXFaMzRNcTc2RXotQ0xjWEFfMTY3TTZrQU4xUmlTMVNucUhQNFdO?oc=5",
-   "rule": "Attack on an APAC telco or bank",
-   "source": "The Edge Malaysia",
-   "title": "Maybank Singapore cyberattack caused by authentication flaws, central bank says"
-  },
-  {
-   "detail": "",
-   "icon": "\ud83d\udfe0",
-   "id": "https://news.google.com/rss/articles/CBMiSkFVX3lxTFB5b1JXaWtXSDZhOUtjc0xPS1JyanhaUEd2WlpoTU5GMDNZTUpBUjZUVXVBeTRHNkVBS0VsYmJEWE9sWU53V0U2ODBR?oc=5",
-   "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTFB5b1JXaWtXSDZhOUtjc0xPS1JyanhaUEd2WlpoTU5GMDNZTUpBUjZUVXVBeTRHNkVBS0VsYmJEWE9sWU53V0U2ODBR?oc=5",
-   "rule": "Attack on an APAC telco or bank",
-   "source": "Daily Observer",
-   "title": "Hackers steal Rs 5.22 crore from 67 Bank of India customers"
-  },
-  {
-   "detail": "",
-   "icon": "\ud83d\udfe0",
-   "id": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNd2lyaWdmN3prUUdvLXFOd3VpUXJTNDhGV1FQN05FQVJpLXFySUJKZWxYWi1vejRNSWwyU2syTjdZNWlqS3c2bk8tRW15RnZoWGxmOVlaT3hESGw1ZXhXZmJ0b2xRX3R0YkVobEc2MDk2VHQ3TjVyU1RaZnI2SFdUR3dLWU9LanFVM0k0?oc=5",
-   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNd2lyaWdmN3prUUdvLXFOd3VpUXJTNDhGV1FQN05FQVJpLXFySUJKZWxYWi1vejRNSWwyU2syTjdZNWlqS3c2bk8tRW15RnZoWGxmOVlaT3hESGw1ZXhXZmJ0b2xRX3R0YkVobEc2MDk2VHQ3TjVyU1RaZnI2SFdUR3dLWU9LanFVM0k0?oc=5",
-   "rule": "Attack on an APAC telco or bank",
-   "source": "The Straits Times",
-   "title": "Maybank Singapore cyberattack: CSA"
-  },
-  {
-   "detail": "",
-   "icon": "\ud83d\udfe0",
-   "id": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQZ0tLdVZZUHNQbkV4bm5tRHMya2NGQXVYRC1YUVhBMFEyRHhaMWpyUlFNbFFjaERiaHB1RDRGWmE0MXl1S0FFVGJ6cVRFNnFoUDlSQXN4bEt3TUtTSmxqX2NvcFQ1NjloVThaeHVjdmsyeHYwcFMtUzRfcFJ4ZF9UOGg4bXhUYmo5S1lib3E1cjg1QU9fbDBNRw?oc=5",
-   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQZ0tLdVZZUHNQbkV4bm5tRHMya2NGQXVYRC1YUVhBMFEyRHhaMWpyUlFNbFFjaERiaHB1RDRGWmE0MXl1S0FFVGJ6cVRFNnFoUDlSQXN4bEt3TUtTSmxqX2NvcFQ1NjloVThaeHVjdmsyeHYwcFMtUzRfcFJ4ZF9UOGg4bXhUYmo5S1lib3E1cjg1QU9fbDBNRw?oc=5",
-   "rule": "Attack on an APAC telco or bank",
-   "source": "https://www.misslobang.com/",
-   "title": "Singapore Banks Will Compensate Cyberattack Losses: What ABS Promised, and the Limits That May Change"
-  }
- ],
- "last_morning": "2026-12-30",
+ "held": [],
+ "last_morning": "2026-12-31",
  "seeded": "2026-10-16T10:35:53+00:00",
  "sent": {
   "CVE-2022-0342": "2026-12-17T07:44:48+00:00",
